@@ -19,7 +19,7 @@ Báðar skrárnar eru í [nýjustu útgáfunni](https://github.com/seraphofwind/
 
 **Í síma eða spjaldtölvu:** Android 11 eða nýrra, 64 bita ARM, sem á við um nær alla síma síðustu ára
 
-1. Sæktu **Lesandi.apk** (um APKMB MB) í símann og opnaðu skrána. Android spyr einu sinni hvort vafrinn eða skráaforritið megi setja upp forrit. Leyfðu það og veldu síðan uppsetningu.
+1. Sæktu **Lesandi.apk** (um 126 MB) í símann og opnaðu skrána. Android spyr einu sinni hvort vafrinn eða skráaforritið megi setja upp forrit. Leyfðu það og veldu síðan uppsetningu.
 2. Opnaðu Lesandi, ýttu á **+** og veldu bók, eða deildu bók til Lesanda úr öðru forriti. Lesandi geymir sitt eigið eintak.
 
 ![Lesandi í síma](docs/phone.webp)

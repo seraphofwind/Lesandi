@@ -19,7 +19,7 @@ Both files are in the [latest release](https://github.com/seraphofwind/Lesandi/r
 
 **On a phone or tablet:** Android 11 or newer, 64-bit ARM, which is nearly every phone from the last years
 
-1. Download **Lesandi.apk** (about APKMB MB) on the phone and open it. Android asks once whether your browser or file app may install apps. Allow it, then choose **Install**.
+1. Download **Lesandi.apk** (about 126 MB) on the phone and open it. Android asks once whether your browser or file app may install apps. Allow it, then choose **Install**.
 2. Open Lesandi, press **+** and choose a book, or share a book to Lesandi from another app. It keeps its own copy.
 
 ![Lesandi on a phone](docs/phone.webp)
