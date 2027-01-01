@@ -1,0 +1,12 @@
+/data/
+/models/
+/engine/
+/downloads/
+/python/
+/runtime/
+/dist/
+/lab/
+/progress.md
+__pycache__/
+*.pt
+*.log
