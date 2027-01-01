@@ -14,7 +14,7 @@ Báðar skrárnar eru í [nýjustu útgáfunni](https://github.com/seraphofwind/
 
 **Í tölvu:** Windows 10 eða 11, 64 bita
 
-1. Sæktu **Lesandi-Setup-Small.exe** (um 156 MB) og keyrðu skrána. Windows gæti sýnt viðvörunina „Windows protected your PC“ af því að uppsetningarskráin er ekki undirrituð. Veldu þá **More info** og síðan **Run anyway**.
+1. Sæktu **Lesandi.exe** (um 156 MB) og keyrðu skrána. Windows gæti sýnt viðvörunina „Windows protected your PC“ af því að uppsetningarskráin er ekki undirrituð. Veldu þá **More info** og síðan **Run anyway**.
 2. Opnaðu Lesandi, bættu við bók og veldu **Hlusta**.
 
 **Í síma eða spjaldtölvu:** Android 11 eða nýrra, 64 bita ARM, sem á við um nær alla síma síðustu ára
@@ -70,7 +70,7 @@ python build/build.py small
 python build/build.py full
 ```
 
-Skipanirnar búa til `dist/Lesandi-Setup-Small.exe` og `dist/Lesandi-Setup.exe` (1,1 GB) með sjö röddum á fimm tungumálum.
+Skipanirnar búa til `dist/Lesandi.exe` og `dist/Lesandi-Setup.exe` (1,1 GB) með sjö röddum á fimm tungumálum.
 
 Fyrir símann þarf Python 3.14, Java-þróunarpakka (JDK) og Android SDK:
 

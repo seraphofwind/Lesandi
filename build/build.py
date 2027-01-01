@@ -1,4 +1,4 @@
-"""Builds dist/Lesandi-Setup.exe, with seven voices, or dist/Lesandi-Setup-Small.exe, with one light voice model. In both, all other voices can be downloaded in the app.
+"""Builds dist/Lesandi-Setup.exe, with seven voices, or dist/Lesandi.exe, with one light voice model. In both, all other voices can be downloaded in the app.
 Needs Windows, Python 3.12 with pip, and Inno Setup 6. Run: python build/build.py [full | small]"""
 import glob, hashlib, os, shutil, subprocess, sys, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DIST = os.path.join(ROOT, 'dist'); STAGE = os.path.join(DIST, 'stage'); PY = os.path.join(STAGE, 'python')
@@ -48,6 +48,6 @@ subprocess.run([sys.executable, '-m', 'compileall', '-qq', '-f', '-j', '6', '-s'
 
 subprocess.run([r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe', '/nologo', '/target:winexe', '/reference:System.Windows.Forms.dll', '/win32icon:' + at('app', 'icon.ico'), '/out:' + os.path.join(STAGE, 'Lesandi.exe'), at('build', 'Lesandi.cs')], check=True)
 iscc = next(p for p in (os.path.expandvars(r'%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe'), r'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', r'C:\Program Files\Inno Setup 6\ISCC.exe') if os.path.exists(p))
-out = os.path.join(DIST, 'Lesandi-Setup-Small.exe' if EDITION == 'small' else 'Lesandi-Setup.exe')
+out = os.path.join(DIST, 'Lesandi.exe' if EDITION == 'small' else 'Lesandi-Setup.exe')
 subprocess.run([iscc, '/Q', '/DEdition=' + EDITION, '/F' + os.path.basename(out)[:-4], at('build', 'Lesandi.iss')], check=True)
 print(out, round(os.path.getsize(out) / 1e6), 'MB', hashlib.sha256(open(out, 'rb').read()).hexdigest())

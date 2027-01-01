@@ -102,7 +102,7 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var F: TFindRec;
 begin
   Result := '';
-  if not FileExists(ExpandConstant('{app}\Lesandi.exe')) and FindFirst(ExpandConstant('{app}\*'), F) then begin
+  if not FileExists(ExpandConstant('{app}\unins000.exe')) and FindFirst(ExpandConstant('{app}\*'), F) then begin
     repeat
       if (F.Name <> '.') and (F.Name <> '..') and (CompareText(F.Name, 'data') <> 0) then Result := CustomMessage('Used');
     until not FindNext(F);

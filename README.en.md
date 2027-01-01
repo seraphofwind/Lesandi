@@ -14,7 +14,7 @@ Both files are in the [latest release](https://github.com/seraphofwind/Lesandi/r
 
 **On a computer:** Windows 10 or 11, 64-bit
 
-1. Download **Lesandi-Setup-Small.exe** (about 156 MB) and run it. Windows may say "Windows protected your PC", because the installer is not signed. Choose **More info**, then **Run anyway**.
+1. Download **Lesandi.exe** (about 156 MB) and run it. Windows may say "Windows protected your PC", because the installer is not signed. Choose **More info**, then **Run anyway**.
 2. Open Lesandi, add a book and press **Listen**.
 
 **On a phone or tablet:** Android 11 or newer, 64-bit ARM, which is nearly every phone from the last years
@@ -70,7 +70,7 @@ python build/build.py small
 python build/build.py full
 ```
 
-This makes `dist/Lesandi-Setup-Small.exe`, and `dist/Lesandi-Setup.exe` (1.1 GB), which already holds seven voices in five languages.
+This makes `dist/Lesandi.exe`, and `dist/Lesandi-Setup.exe` (1.1 GB), which already holds seven voices in five languages.
 
 For the phone, with Python 3.14, a Java development kit and the Android SDK:
 
