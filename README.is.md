@@ -19,7 +19,7 @@ Báðar skrárnar eru í [nýjustu útgáfunni](https://github.com/seraphofwind/
 
 **Í síma eða spjaldtölvu:** Android 11 eða nýrra, 64 bita ARM, sem á við um nær alla síma síðustu ára
 
-1. Sæktu **Lesandi.apk** (um 192 MB) í símann og opnaðu skrána. Android spyr einu sinni hvort vafrinn eða skráaforritið megi setja upp forrit. Leyfðu það og veldu síðan uppsetningu.
+1. Sæktu **Lesandi.apk** (um 193 MB) í símann og opnaðu skrána. Android spyr einu sinni hvort vafrinn eða skráaforritið megi setja upp forrit. Leyfðu það og veldu síðan uppsetningu.
 2. Opnaðu Lesandi og ýttu á **Finna bækur í símanum**. Leyfðu það einu sinni og þá finnur Lesandi bókaskrárnar þínar sjálfur. Þú getur líka valið bækur, eða deilt bók til Lesanda úr öðru forriti.
 
 Ertu með eldri útgáfu í símanum? Settu nýju skrána upp yfir hana. Bækurnar þínar og staðurinn í þeim haldast.

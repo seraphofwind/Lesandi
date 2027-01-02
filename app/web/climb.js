@@ -89,8 +89,6 @@ const painter=shape=>{
     trunk(k);for(const i of nodes)one(i,true);
     /* A fine line from a day to its label. */
     X.strokeStyle=css(c.line,.8);X.lineWidth=.9;for(const[x1,y1,x2,y2]of c.leads)if(y1>k*H-80&&y1<k0+80){X.beginPath();X.moveTo(x1,k0-y1);X.bezierCurveTo((x1+x2)/2,k0-y1,(x1+x2)/2,k0-y2,x2,k0-y2);X.stroke()}
-    /* The days to come are paler. */
-    const t0=g.y(c.N+.4),t1=g.y(g.end);if(k0>t0){X.globalCompositeOperation='destination-out';const G=X.createLinearGradient(0,k0-t0,0,k0-t1);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(.1,'rgba(0,0,0,.34)');G.addColorStop(1,'rgba(0,0,0,.6)');X.fillStyle=G;X.fillRect(-c.over,0,c.W+2*c.over,Math.min(H,k0-t0))}
     return o.transferToImageBitmap()}
   self.onmessage=e=>{const d=e.data;if(d.c){c=d.c;g=shape(c);if(d.S){S=d.S;F=d.F;K=d.K}}else{const b=tile(d.k,d.L);self.postMessage({k:d.k,v:d.v,b},[b])}}};
 /* ---------- the pictures ---------- */

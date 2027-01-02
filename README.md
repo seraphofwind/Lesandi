@@ -19,7 +19,7 @@ Both files are in the [latest release](https://github.com/seraphofwind/Lesandi/r
 
 **On a phone or tablet:** Android 11 or newer, 64-bit ARM, which is nearly every phone from the last years
 
-1. Download **Lesandi.apk** (about 192 MB) on the phone and open it. Android asks once whether your browser or file app may install apps. Allow it, then choose **Install**.
+1. Download **Lesandi.apk** (about 193 MB) on the phone and open it. Android asks once whether your browser or file app may install apps. Allow it, then choose **Install**.
 2. Open Lesandi and press **Find books on this phone**. Allow it once, and Lesandi finds your book files by itself. You can also choose books, or share a book to Lesandi from another app.
 
 Already have an older version on the phone? Install the new file over it. Your books and your places stay.
