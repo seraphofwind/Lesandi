@@ -23,7 +23,7 @@ Progress|Framvinda|Fremdrift|Edistyminen|进度
 Length|Lengd|Lengde|Pituus|长度
 Rating|Einkunn|Vurdering|Arvosana|评分
 Add your first book|Bættu við fyrstu bókinni|Legg til din første bok|Lisää ensimmäinen kirjasi|添加你的第一本书
-Choose a PDF, an EPUB or a folder of Obsidian notes. Lesandi reads it to you and lights up every word.|Veldu PDF, EPUB eða möppu með Obsidian-glósum. Lesandi les fyrir þig og lýsir upp textann jafnóðum.|Velg en PDF, en EPUB eller en mappe med Obsidian-notater. Lesandi leser for deg og lyser opp teksten underveis.|Valitse PDF, EPUB tai Obsidian-muistiinpanojen kansio. Lesandi lukee sen sinulle ja korostaa tekstiä samalla.|选择 PDF、EPUB 或 Obsidian 笔记文件夹。Lesandi 会为你朗读，并同步高亮文字。
+Choose a book, a Word file, a web page or a folder of Obsidian notes. Lesandi reads it to you and lights up every word.|Veldu bók, Word-skjal, vefsíðu eða möppu með Obsidian-glósum. Lesandi les fyrir þig og lýsir upp textann jafnóðum.|Velg en bok, en Word-fil, en nettside eller en mappe med Obsidian-notater. Lesandi leser for deg og lyser opp teksten underveis.|Valitse kirja, Word-tiedosto, verkkosivu tai kansio, jossa on Obsidian-muistiinpanoja. Lesandi lukee sen sinulle ja korostaa tekstiä samalla.|选择一本书、一个 Word 文档、一个网页或一个 Obsidian 笔记文件夹。Lesandi 会为你朗读，并同步高亮文字。
 Choose books|Velja bækur|Velg bøker|Valitse kirjoja|选择图书
 Choose a folder|Velja möppu|Velg en mappe|Valitse kansio|选择文件夹
 Paste text|Líma texta|Lim inn tekst|Liitä tekstiä|粘贴文本
@@ -44,11 +44,6 @@ No books here. Try another list on the left, or clear the search.|Engar bækur h
 today|í dag|i dag|tänään|今天
 day in a row|dagur í röð|dag på rad|päivä putkeen|天连续收听
 days in a row|dagar í röð|dager på rad|päivää putkeen|天连续收听
-in total|samtals|totalt|yhteensä|总计
-words heard|orð heyrð|ord hørt|sanaa kuultu|个词已听
-books finished|bækur kláraðar|bøker fullført|kirjaa luettu|本书已读完
-Last 30 days|Síðustu 30 dagar|Siste 30 dager|Viimeiset 30 päivää|最近 30 天
-Minutes listened on each of the last 30 days|Mínútur hlustaðar hvern síðustu 30 daga|Minutter lyttet hver av de siste 30 dagene|Kuunnellut minuutit viimeisten 30 päivän ajalta|最近 30 天每天的收听分钟数
 Such as Article on sleep|Til dæmis Grein um svefn|For eksempel Artikkel om søvn|Esimerkiksi Artikkeli unesta|例如：关于睡眠的文章
 Text|Texti|Tekst|Teksti|文字
 Cancel|Hætta við|Avbryt|Peruuta|取消
@@ -56,7 +51,7 @@ Add and open|Bæta við og opna|Legg til og åpne|Lisää ja avaa|添加并打�
 Adding books|Bæti við bókum|Legger til bøker|Lisätään kirjoja|正在添加图书
 {} book ready|{} bók tilbúin|{} bok klar|{} kirja valmis|{} 本书已就绪
 {} books ready|{} bækur tilbúnar|{} bøker klare|{} kirjaa valmiina|{} 本书已就绪
-No PDF, EPUB or notes found there.|Ekkert PDF, EPUB eða glósur fundust þar.|Fant ingen PDF, EPUB eller notater der.|Sieltä ei löytynyt PDF- tai EPUB-tiedostoja eikä muistiinpanoja.|那里没有找到 PDF、EPUB 或笔记。
+No books or notes found there.|Engar bækur eða glósur fundust þar.|Fant ingen bøker eller notater der.|Sieltä ei löytynyt kirjoja eikä muistiinpanoja.|那里没有找到图书或笔记。
 Could not add {}|Ekki tókst að bæta við {}|Kunne ikke legge til {}|Ei voitu lisätä: {}|无法添加 {}
 Book details|Upplýsingar um bók|Bokdetaljer|Kirjan tiedot|图书信息
 Tags, with commas between|Merki, með kommum á milli|Merkelapper, med komma mellom|Tunnisteet pilkuilla erotettuina|标签，用逗号分隔
@@ -79,10 +74,9 @@ Start from the beginning|Byrja frá upphafi|Start fra begynnelsen|Aloita alusta|
 Show the file|Sýna skrána|Vis filen|Näytä tiedosto|显示文件
 Remove from library|Fjarlægja úr safninu|Fjern fra biblioteket|Poista kirjastosta|从书库移除
 Remove this book?|Fjarlægja þessa bók?|Fjerne denne boken?|Poistetaanko tämä kirja?|移除这本书？
-leaves Lesandi, with its bookmarks and notes. The file on your computer stays where it is.|fer úr Lesanda ásamt bókamerkjum og glósum. Skráin á tölvunni þinni verður áfram á sínum stað.|forsvinner fra Lesandi sammen med bokmerker og notater. Filen på datamaskinen blir der den er.|poistuu Lesandista kirjanmerkkeineen ja muistiinpanoineen. Tietokoneellasi oleva tiedosto pysyy paikallaan.|将从 Lesandi 中移除，包括书签和笔记。电脑上的文件保持不变。
 Keep it|Halda henni|Behold den|Säilytä|保留
 Remove|Fjarlægja|Fjern|Poista|移除
-PDF, EPUB or note files|PDF, EPUB eða glósuskrár|PDF-, EPUB- eller notatfiler|PDF-, EPUB- tai muistiinpanotiedostot|PDF、EPUB 或笔记文件
+Books, documents or notes|Bækur, skjöl eða glósur|Bøker, dokumenter eller notater|Kirjoja, asiakirjoja tai muistiinpanoja|图书、文档或笔记
 A folder or Obsidian vault|Mappa eða Obsidian-safn|En mappe eller et Obsidian-hvelv|Kansio tai Obsidian-holvi|文件夹或 Obsidian 库
 under a minute|innan við mínúta|under ett minutt|alle minuutti|不到 1 分钟
 {} h {} min|{} klst. {} mín.|{} t {} min|{} t {} min|{} 小时 {} 分钟
@@ -188,6 +182,8 @@ The whole screen|Allur skjárinn|Hele skjermen|Koko näyttö|整个屏幕
 Most of the screen|Mestur hluti skjásins|Det meste av skjermen|Suurin osa näytöstä|大部分屏幕
 A narrow column|Mjór dálkur|En smal spalte|Kapea palsta|窄栏
 Bigger text or page|Stærri texti eða síða|Større tekst eller side|Suurempi teksti tai sivu|放大文字或页面
+Text and colors|Texti og litir|Tekst og farger|Teksti ja värit|文字和颜色
+All options|Allar stillingar|Alle innstillinger|Kaikki asetukset|全部设置
 Smaller text or page|Minni texti eða síða|Mindre tekst eller side|Pienempi teksti tai sivu|缩小文字或页面
 Stop listening|Hætta að hlusta|Slutt å lytte|Lopeta kuuntelu|停止收听
 Show as simple text|Sýna sem einfaldan texta|Vis som enkel tekst|Näytä pelkkänä tekstinä|以纯文字显示
@@ -322,9 +318,22 @@ Keep repeating this sentence|Endurtaka þessa setningu stöðugt|Gjenta denne se
 Sentences made ahead|Setningar búnar til fyrir fram|Setninger laget på forhånd|Ennakkoon tehdyt virkkeet|提前生成的句子数
 Click a word to read from there|Smella á orð til að lesa þaðan|Klikk på et ord for å lese derfra|Lue sanasta eteenpäin napsauttamalla|点击词语从该处朗读
 Leave out when reading aloud|Sleppa við upplestur|Utelat ved høytlesing|Jätä pois ääneen luettaessa|朗读时略过
-Numbers in [brackets]|Tölur í [hornklofum]|Tall i [klammer]|Numerot [hakasulkeissa]|[方括号] 中的数字
-Such as [12] or [4, 5]|Til dæmis [12] eða [4, 5]|For eksempel [12] eller [4, 5]|Esimerkiksi [12] tai [4, 5]|例如 [12] 或 [4, 5]
-Text in (round brackets)|Texti í (svigum)|Tekst i (parenteser)|Teksti (sulkeissa)|（圆括号）中的文字
+Headers and footers|Haus og fótur á síðu|Topptekst og bunntekst|Ylä- ja alatunnisteet|页眉和页脚
+Lines that repeat at the edge of every page, and page numbers|Línur sem endurtaka sig efst eða neðst á hverri síðu, og blaðsíðutöl|Linjer som gjentas øverst eller nederst på hver side, og sidetall|Jokaisen sivun reunassa toistuvat rivit ja sivunumerot|每页边缘重复的文字和页码
+Braces|Slaufusvigar|Krøllparenteser|Aaltosulkeet|花括号
+{text like this}|{svona texti}|{tekst som dette}|{tällainen teksti}|{像这样的文字}
+Citations|Heimildatilvísanir|Kildehenvisninger|Lähdeviitteet|引用标注
+(Smith, 2019) and [12]|(Smith, 2019) og [12]|(Smith, 2019) og [12]|(Smith, 2019) ja [12]|(Smith, 2019) 和 [12]
+Parentheses|Svigar|Parenteser|Kaarisulkeet|圆括号
+(text like this)|(svona texti)|(tekst som dette)|(tällainen teksti)|(像这样的文字)
+Brackets|Hornklofar|Hakeparenteser|Hakasulkeet|方括号
+[text like this]|[svona texti]|[tekst som dette]|[tällainen teksti]|[像这样的文字]
+URLs, such as www.example.org|Slóðir eins og www.example.org|Adresser som www.example.org|Osoitteet, kuten www.example.org|例如 www.example.org
+Footnotes|Neðanmálsgreinar|Fotnoter|Alaviitteet|脚注
+Notes at the bottom of a page, and their numbers in the text|Athugasemdir neðst á síðu, og númer þeirra í textanum|Notater nederst på en side, og numrene deres i teksten|Sivun alareunan huomautukset ja niiden numerot tekstissä|页面底部的注释，以及正文中的注释编号
+Tables|Töflur|Tabeller|Taulukot|表格
+Rows and columns|Raðir og dálkar|Rader og kolonner|Rivit ja sarakkeet|行和列
+Titles of chapters and parts|Titlar kafla og hluta|Titler på kapitler og deler|Lukujen ja osien otsikot|章节和部分的标题
 Web addresses|Vefslóðir|Nettadresser|Verkko-osoitteet|网址
 Headings|Fyrirsagnir|Overskrifter|Otsikot|标题
 Say it my way|Segja það á minn hátt|Si det på min måte|Lausu minun tavallani|自定义读法
@@ -372,6 +381,50 @@ Forest|Skógur|Skog|Metsä|森林
 Ember|Glóð|Glør|Hiillos|余烬
 Black|Svart|Svart|Musta|黑色
 Contrast|Skerpa|Kontrast|Kontrasti|高对比
+Painting|Málverk|Maleri|Maalaus|名画
+Behind the library|Á bak við safnið|Bak biblioteket|Kirjaston taustalla|书库背景
+The paintings|Málverkin|Maleriene|Maalaukset|名画
+Each theme remembers its own painting.|Hvert þema man sitt eigið málverk.|Hvert tema husker sitt eget maleri.|Jokainen teema muistaa oman maalauksensa.|每个主题都会记住自己的画作。
+Back to the painting of this theme|Aftur í málverk þessa þema|Tilbake til maleriet for dette temaet|Takaisin tämän teeman maalaukseen|恢复此主题自带的画作
+The Harvesters|Kornskurðarfólkið|Kornhøsten|Elonkorjaajat|收割者
+Hunters in the Snow|Veiðimenn í snjónum|Jegere i snøen|Metsästäjät lumessa|雪中猎人
+The Tower of Babel|Babelsturninn|Babels tårn|Baabelin torni|巴别塔
+The School of Athens|Skólinn í Aþenu|Skolen i Athen|Ateenan koulu|雅典学院
+Annunciation|Boðun Maríu|Marias budskapsdag|Marian ilmestys|天使报喜
+Saint Jerome in His Study|Heilagur Híerónýmus í vinnuherbergi sínu|Den hellige Hieronymus i arbeidsrommet|Pyhä Hieronymus työhuoneessaan|书房中的圣哲罗姆
+The Battle of Alexander|Orrusta Alexanders|Alexanderslaget|Aleksanterin taistelu|亚历山大之战
+The Calling of Saint Matthew|Köllun heilags Matteusar|Kallelsen av den hellige Matteus|Pyhän Matteuksen kutsuminen|圣马太蒙召
+Landscape with Saint John the Baptist|Landslag með Jóhannesi skírara|Landskap med døperen Johannes|Maisema ja Johannes Kastaja|有施洗者约翰的风景
+The Last Supper|Síðasta kvöldmáltíðin|Nattverden|Pyhä ehtoollinen|最后的晚餐
+The Delivery of the Keys|Afhending lyklanna|Overrekkelsen av nøklene|Avainten luovutus|授钥匙
+The Feast in the House of Levi|Veislan í húsi Leví|Gjestebudet i Levis hus|Pidot Leevin talossa|利未家的宴会
+Procession in Saint Mark’s Square|Skrúðganga á Markúsartorginu|Prosesjon på Markusplassen|Kulkue Pyhän Markuksen aukiolla|圣马可广场上的游行
+Saint Mark Preaching in Alexandria|Heilagur Markús predikar í Alexandríu|Den hellige Markus preker i Alexandria|Pyhä Markus saarnaa Aleksandriassa|圣马可在亚历山大布道
+Miracle at the Rialto Bridge|Kraftaverkið við Rialto-brúna|Mirakelet ved Rialtobroen|Ihme Rialton sillalla|里亚托桥的奇迹
+Saint Augustine in His Study|Heilagur Ágústínus í vinnustofu sinni|Den hellige Augustin i arbeidsværelset|Pyhä Augustinus työhuoneessaan|书房中的圣奥古斯丁
+The Lion of Saint Mark|Ljón heilags Markúsar|Markusløven|Pyhän Markuksen leijona|圣马可之狮
+Journey of the Magi|Ferð vitringanna|De vise menns reise|Itämaan tietäjien matka|三博士之旅
+Annunciation in San Marco|Boðun Maríu í San Marco|Bebudelsen i San Marco|Marian ilmestys San Marcossa|圣马可修道院的天使报喜
+The Adoration of the Lamb|Tilbeiðsla lambsins|Tilbedelsen av lammet|Karitsan palvonta|羔羊的崇拜
+Saint George and the Dragon|Heilagur Georg og drekinn|Sankt Georg og dragen|Pyhä Yrjö ja lohikäärme|圣乔治与龙
+The Hunt in the Forest|Veiðin í skóginum|Jakten i skogen|Metsästys metsässä|林中狩猎
+The Agony in the Garden|Jesús í Getsemane|Jesus i Getsemane|Kristus Getsemanessa|园中祈祷
+Saint Francis in the Desert|Heilagur Frans í eyðimörkinni|Den hellige Frans i ørkenen|Pyhä Franciscus erämaassa|沙漠中的圣方济各
+The Three Philosophers|Heimspekingarnir þrír|De tre filosofene|Kolme filosofia|三位哲学家
+The Family of Darius before Alexander|Fjölskylda Daríusar frammi fyrir Alexander|Dareios’ familie foran Aleksander|Dareioksen perhe Aleksanterin edessä|亚历山大面前的大流士家眷
+The Forest Fire|Skógareldurinn|Skogbrannen|Metsäpalo|森林大火
+The Moneylender and His Wife|Peningalánarinn og kona hans|Pengeutlåneren og hans kone|Rahanlainaaja ja hänen vaimonsa|放贷人与他的妻子
+Winter Landscape with a Bird Trap|Vetrarlandslag með fuglagildru|Vinterlandskap med fuglefelle|Talvimaisema ja linnunpyydys|有捕鸟器的冬景
+The Census at Bethlehem|Manntalið í Betlehem|Folketellingen i Betlehem|Väenlasku Betlehemissä|伯利恒的户口调查
+The Return of the Herd|Hjörðin snýr heim|Buskapen vender hjem|Karjan paluu|牧归
+The Gloomy Day|Dimmi dagurinn|Den mørke dagen|Synkkä päivä|暗日
+Haymaking|Heyskapur|Slåttonn|Heinänteko|干草收割
+Landscape with the Fall of Icarus|Landslag með falli Íkarusar|Landskap med Ikaros’ fall|Maisema ja Ikaroksen putoaminen|有伊卡洛斯坠落的风景
+The Peasant Wedding|Bændabrúðkaupið|Bondebryllupet|Talonpoikaishäät|农民的婚礼
+The Cardsharps|Spilasvindlararnir|Falskspillerne|Korttihuijarit|纸牌作弊者
+The Supper at Emmaus|Kvöldmáltíðin í Emmaus|Måltidet i Emmaus|Emmauksen ateria|以马忤斯的晚餐
+View of Toledo|Útsýni yfir Toledo|Utsikt over Toledo|Toledon näkymä|托莱多风景
+The Flight into Egypt|Flóttinn til Egyptalands|Flukten til Egypt|Pako Egyptiin|逃往埃及
 Your own colors|Þínir eigin litir|Dine egne farger|Omat värit|自定义颜色
 Background|Bakgrunnur|Bakgrunn|Tausta|背景
 Buttons|Hnappar|Knapper|Painikkeet|按钮
@@ -522,5 +575,329 @@ British woman, simpler sound|Bresk kona, einfaldari hljómur|Britisk kvinne, enk
 Man|Karl|Mann|Mies|男声
 Woman|Kona|Kvinne|Nainen|女声
 Young boy|Ungur drengur|Ung gutt|Nuori poika|男孩
+Bookstore|Bókabúð|Bokhandel|Kirjakauppa|书店
+Discover life's secrets|Leyndardómar lífsins|Livets hemmeligheter|Elämän salaisuudet|探索人生的奥秘
+Top 10 school books|Tíu vinsælustu skólabækurnar|De 10 mest leste skolebøkene|Kymmenen suosituinta koulukirjaa|十大学校必读书
+Essential reads|Bækur sem allir ættu að lesa|Bøker alle bør lese|Kirjat, jotka kannattaa lukea|必读好书
+Shakespeare|Shakespeare|Shakespeare|Shakespeare|莎士比亚
+Philosophy and religion|Heimspeki og trú|Filosofi og religion|Filosofia ja uskonto|哲学与宗教
+Popular school texts|Vinsælt efni í skólum|Populære tekster i skolen|Suosittuja koulutekstejä|常用课文
+Free textbooks|Ókeypis kennslubækur|Gratis lærebøker|Ilmaisia oppikirjoja|免费教科书
+Religious texts|Trúarrit|Religiøse tekster|Uskonnolliset tekstit|宗教经典
+Christie's mysteries|Glæpasögur Agöthu Christie|Agatha Christies krim|Agatha Christien arvoitukset|克里斯蒂推理小说
+Sherlock Holmes|Sherlock Holmes|Sherlock Holmes|Sherlock Holmes|福尔摩斯
+American literature|Bandarískar bókmenntir|Amerikansk litteratur|Amerikkalainen kirjallisuus|美国文学
+European literature|Evrópskar bókmenntir|Europeisk litteratur|Eurooppalainen kirjallisuus|欧洲文学
+British classics|Breskar perlur|Britiske klassikere|Brittiläisiä klassikoita|英国经典
+Women writers|Skáldkonur|Kvinnelige forfattere|Naiskirjailijoita|女作家
+Love stories|Ástarsögur|Kjærlighetshistorier|Rakkaustarinoita|爱情小说
+Adventure|Ævintýri og háski|Eventyr og spenning|Seikkailu|冒险
+Science fiction|Vísindaskáldskapur|Science fiction|Tieteiskirjallisuus|科幻小说
+Perfect worlds and broken worlds|Draumaheimar og brostnir heimar|Perfekte og ødelagte verdener|Täydellisiä ja särkyneitä maailmoja|理想世界与破碎世界
+Horror and ghosts|Hryllingur og draugar|Grøss og spøkelser|Kauhua ja aaveita|恐怖与鬼怪
+Detectives and crime|Spæjarar og glæpir|Detektiver og krim|Etsiviä ja rikoksia|侦探与犯罪
+Spies and secrets|Njósnarar og leyndarmál|Spioner og hemmeligheter|Vakoojia ja salaisuuksia|间谍与秘密
+Fairy tales|Ævintýri|Eventyr|Satuja|童话
+For children|Fyrir börn|For barn|Lapsille|儿童读物
+Growing up|Að verða fullorðin|Å vokse opp|Kasvutarinoita|成长故事
+Animal stories|Dýrasögur|Dyrefortellinger|Eläintarinoita|动物故事
+Myths and legends|Goðsögur og þjóðsögur|Myter og sagn|Myyttejä ja taruja|神话与传说
+The great epics|Sagnaljóðin miklu|De store eposene|Suuret eepokset|伟大史诗
+Short stories|Smásögur|Noveller|Novelleja|短篇小说
+Short enough for one evening|Lesið á einu kvöldi|Korte nok for én kveld|Yhden illan kirjoja|一个晚上读完
+Christmas stories|Jólasögur|Julefortellinger|Joulutarinoita|圣诞故事
+Poetry|Ljóð|Dikt|Runoja|诗歌
+Plays|Leikrit|Skuespill|Näytelmiä|戏剧
+The Greek stage|Gríska leiksviðið|Den greske scenen|Antiikin Kreikan näytelmiä|古希腊戏剧
+Greece and Rome|Grikkland og Róm|Hellas og Roma|Kreikka ja Rooma|希腊与罗马
+The Stoics and quiet strength|Stóuspeki og innri ró|Stoikerne og indre styrke|Stoalaiset ja sisäinen rauha|斯多葛派与内心的力量
+The Middle Ages|Miðaldir|Middelalderen|Keskiaika|中世纪
+Icelandic sagas and old Norse|Íslendingasögur og norræn rit|Islandske sagaer og norrønt|Islannin saagoja ja muinaisnorjaa|冰岛萨迦与古北欧
+Sagas in Icelandic|Íslendingasögur á íslensku|Sagaer på islandsk|Saagoja islanniksi|冰岛语萨迦
+Nordic classics|Norrænar perlur|Nordiske klassikere|Pohjoismaisia klassikoita|北欧经典
+Russian classics|Rússneskar perlur|Russiske klassikere|Venäläisiä klassikoita|俄国经典
+French classics|Franskar perlur|Franske klassikere|Ranskalaisia klassikoita|法国经典
+German classics|Þýskar perlur|Tyske klassikere|Saksalaisia klassikoita|德国经典
+Spain, Portugal and Latin America|Spánn, Portúgal og Rómanska Ameríka|Spania, Portugal og Latin-Amerika|Espanja, Portugali ja Latinalainen Amerikka|西班牙、葡萄牙与拉丁美洲
+Italian classics|Ítalskar perlur|Italienske klassikere|Italialaisia klassikoita|意大利经典
+Irish writers|Írskir höfundar|Irske forfattere|Irlantilaisia kirjailijoita|爱尔兰作家
+Scottish writers|Skoskir höfundar|Skotske forfattere|Skotlantilaisia kirjailijoita|苏格兰作家
+Wisdom and stories of China|Viska og sögur frá Kína|Visdom og fortellinger fra Kina|Kiinan viisautta ja tarinoita|中国的智慧与故事
+Classics of India|Perlur Indlands|Indiske klassikere|Intian klassikoita|印度经典
+Japan|Japan|Japan|Japani|日本
+Persia, Arabia and the East|Persía, Arabía og Austurlönd|Persia, Arabia og Østen|Persia, Arabia ja Itä|波斯、阿拉伯与东方
+African American voices|Raddir svartra Bandaríkjamanna|Afroamerikanske stemmer|Afroamerikkalaisia ääniä|非裔美国人的声音
+Books that make you laugh|Bækur sem fá þig til að hlæja|Bøker som får deg til å le|Kirjoja, jotka naurattavat|让你发笑的书
+Sharp tongues|Beittar tungur|Skarpe tunger|Teräviä kieliä|辛辣讽刺
+Westerns|Vestrar|Western|Lännentarinoita|西部小说
+The sea|Hafið|Havet|Meri|大海
+War|Stríð|Krig|Sota|战争
+Novels from other times|Sögulegar skáldsögur|Historiske romaner|Historiallisia romaaneja|历史小说
+Big books for long winters|Stórar bækur fyrir langa vetur|Store bøker for lange vintre|Paksuja kirjoja pitkiin talviin|漫长冬日里的大部头
+Lives and memoirs|Ævisögur og endurminningar|Liv og minner|Elämäkertoja ja muistelmia|传记与回忆录
+Letters and diaries|Bréf og dagbækur|Brev og dagbøker|Kirjeitä ja päiväkirjoja|书信与日记
+World history|Mannkynssaga|Verdenshistorie|Maailmanhistoria|世界历史
+The ancient world|Fornöldin|Oldtiden|Muinainen maailma|古代世界
+The story of America|Saga Ameríku|Amerikas historie|Amerikan tarina|美国的故事
+Travel and discovery|Ferðir og landkönnun|Reiser og oppdagelser|Matkoja ja löytöretkiä|旅行与探险
+Ice and polar nights|Ís og heimskautanætur|Is og polarnetter|Jäätä ja kaamosta|冰雪与极夜
+Science that changed the world|Vísindi sem breyttu heiminum|Vitenskap som forandret verden|Tiede, joka muutti maailmaa|改变世界的科学
+Numbers and shapes|Tölur og form|Tall og former|Lukuja ja muotoja|数字与图形
+Stars and space|Stjörnur og geimur|Stjerner og verdensrom|Tähdet ja avaruus|星空与宇宙
+Nature|Náttúran|Natur|Luonto|自然
+The mind|Hugurinn|Sinnet|Mieli|心灵
+Live better|Betra líf|Lev bedre|Elä paremmin|更好地生活
+Money and work|Peningar og vinna|Penger og arbeid|Rahaa ja työtä|金钱与工作
+Power and freedom|Vald og frelsi|Makt og frihet|Valta ja vapaus|权力与自由
+Philosophy|Heimspeki|Filosofi|Filosofia|哲学
+Essays|Ritgerðir|Essay|Esseitä|散文随笔
+Art|Myndlist|Kunst|Taide|艺术
+Music|Tónlist|Musikk|Musiikki|音乐
+Houses, towns and cathedrals|Hús, bæir og dómkirkjur|Hus, byer og katedraler|Taloja, kaupunkeja ja katedraaleja|房屋、城镇与大教堂
+Food and drink|Matur og drykkur|Mat og drikke|Ruokaa ja juomaa|美食与饮品
+Gardens and farms|Garðar og búskapur|Hager og gårder|Puutarhoja ja maatiloja|花园与农场
+Body and health|Líkami og heilsa|Kropp og helse|Keho ja terveys|身体与健康
+Games and sport|Leikir og íþróttir|Spill og sport|Pelejä ja urheilua|游戏与运动
+Words and language|Orð og tungumál|Ord og språk|Sanat ja kieli|词语与语言
+How things are made|Hvernig hlutir verða til|Hvordan ting lages|Miten asiat tehdään|东西是怎样做成的
+Magic and hidden things|Galdrar og huldir heimar|Magi og skjulte ting|Taikaa ja salattuja asioita|魔法与神秘事物
+Buddhism and quiet|Búddismi og kyrrð|Buddhisme og stillhet|Buddhalaisuus ja hiljaisuus|佛教与宁静
+Christian classics|Kristnar perlur|Kristne klassikere|Kristillisiä klassikoita|基督教经典
+Once forbidden|Eitt sinn bannaðar|En gang forbudt|Kerran kiellettyjä|曾经的禁书
+You know the film|Þú þekkir kvikmyndina|Du kjenner filmen|Tunnet elokuvan|你看过的电影原著
+Words that moved people|Orð sem hreyfðu við fólki|Ord som beveget folk|Sanoja, jotka liikuttivat ihmisiä|打动人心的话语
+Learning and teaching|Nám og kennsla|Læring og undervisning|Oppiminen ja opettaminen|学习与教学
+Best of Dickens|Það besta eftir Dickens|Det beste av Dickens|Dickensin parhaat|狄更斯精选
+Jane Austen|Jane Austen|Jane Austen|Jane Austen|简·奥斯汀
+Jules Verne|Jules Verne|Jules Verne|Jules Verne|儒勒·凡尔纳
+Icelandic sagas|Íslendingasögur|Islandske sagaer|Islannin saagat|冰岛萨迦
+The Land of Oz|Landið Oz|Landet Oz|Ozin maa|奥兹国
+Other worlds|Aðrir heimar|Andre verdener|Muita maailmoja|异世界
+Stories|Sögur|Fortellinger|Tarinoita|故事
+Around the world|Um allan heim|Rundt i verden|Ympäri maailmaa|世界各地
+Poetry and plays|Ljóð og leikrit|Dikt og skuespill|Runoja ja näytelmiä|诗歌与戏剧
+Mind and faith|Hugur og trú|Sinn og tro|Mieli ja usko|心灵与信仰
+History and lives|Saga og ævi|Historie og liv|Historiaa ja elämää|历史与人物
+Science and nature|Vísindi og náttúra|Vitenskap og natur|Tiede ja luonto|科学与自然
+Home and arts|Heimili og listir|Hjem og kunst|Koti ja taiteet|生活与艺术
+School|Skóli|Skole|Koulu|学校
+Great writers|Miklir höfundar|Store forfattere|Suuria kirjailijoita|伟大作家
+Books in other languages|Bækur á öðrum tungumálum|Bøker på andre språk|Kirjoja muilla kielillä|其他语言的图书
+Kinds of books|Tegundir bóka|Typer bøker|Kirjojen lajeja|图书类别
+Saved for later|Geymt til betri tíma|Lagret til senere|Tallennettu myöhemmäksi|留待以后
+Save for later|Geyma til betri tíma|Lagre til senere|Tallenna myöhemmäksi|留待以后阅读
+About this book|Um bókina|Om boken|Tietoa kirjasta|关于这本书
+What it is about|Um hvað hún er|Hva den handler om|Mistä kirja kertoo|内容简介
+More by this writer|Fleira eftir höfundinn|Mer av forfatteren|Lisää samalta kirjailijalta|该作者的更多作品
+Get this book|Sækja bókina|Hent boken|Hae kirja|获取这本书
+Getting the book|Sækir bókina|Henter boken|Haetaan kirjaa|正在获取图书
+Ready to read|Tilbúin til lestrar|Klar til å leses|Valmis luettavaksi|可以阅读了
+Title, writer or subject|Titill, höfundur eða efni|Tittel, forfatter eller emne|Nimi, kirjailija tai aihe|书名、作者或主题
+Search {} free books|Leita í {} ókeypis bókum|Søk i {} gratis bøker|Hae {} ilmaisesta kirjasta|搜索 {} 本免费图书
+Showing books for|Sýni bækur fyrir|Viser bøker for|Näytetään kirjat haulle|正在显示的搜索词：
+Did you mean|Áttirðu við|Mente du|Tarkoititko|你要找的是不是
+See all {} books|Sjá allar {} bækur|Se alle {} bøker|Näytä kaikki {} kirjaa|查看全部 {} 本书
+Searching the Internet Archive…|Leita í Internet Archive…|Søker i Internet Archive…|Haetaan Internet Archivesta…|正在搜索 Internet Archive…
+On this subject|Um þetta efni|Om dette emnet|Tästä aiheesta|关于这个主题
+The Internet Archive does not answer right now.|Internet Archive svarar ekki í augnablikinu.|Internet Archive svarer ikke akkurat nå.|Internet Archive ei vastaa juuri nyt.|Internet Archive 目前没有回应。
+No book with these words in the list.|Engin bók með þessum orðum er í listanum.|Ingen bok med disse ordene i listen.|Luettelossa ei ole kirjaa näillä sanoilla.|目录中没有包含这些词的图书。
+The Internet Archive has no free book with these words.|Internet Archive á enga ókeypis bók með þessum orðum.|Internet Archive har ingen gratis bok med disse ordene.|Internet Archivessa ei ole ilmaista kirjaa näillä sanoilla.|Internet Archive 没有包含这些词的免费图书。
+Touch the heart on a book, and you find it here.|Snertu hjartað á bók og þú finnur hana hér.|Trykk på hjertet på en bok, så finner du den her.|Kosketa kirjan sydäntä, niin löydät sen täältä.|点按图书上的心形，就能在这里找到它。
+This book can only be borrowed.|Þessa bók er aðeins hægt að fá lánaða.|Denne boken kan bare lånes.|Tämän kirjan voi vain lainata.|这本书只能借阅。
+This book comes from|Þessi bók kemur frá|Denne boken kommer fra|Kirjan lähde on|本书来自
+There is no connection to the internet right now.|Engin nettenging er í augnablikinu.|Det er ingen internettforbindelse akkurat nå.|Internetyhteyttä ei ole juuri nyt.|目前没有网络连接。
+This book can not be downloaded.|Ekki er hægt að sækja þessa bók.|Denne boken kan ikke lastes ned.|Tätä kirjaa ei voi ladata.|这本书无法下载。
+Early {}th century|Snemma á {}. öld|Tidlig i {}. århundre|{}. vuosisadan alku|{} 世纪初
+Middle of the {}th century|Um miðja {}. öld|Midten av {}. århundre|{}. vuosisadan puoliväli|{} 世纪中叶
+Late {}th century|Seint á {}. öld|Sent i {}. århundre|{}. vuosisadan loppu|{} 世纪末
+{}th century|{}. öld|{}. århundre|{}. vuosisata|{} 世纪
+Forward|Áfram|Frem|Eteenpäin|向前
+This book is free in the United States. In other countries the rules can differ, so please check the rules where you live.|Þessi bók er ókeypis og frjáls í Bandaríkjunum. Í öðrum löndum geta reglurnar verið aðrar, svo kannaðu reglurnar þar sem þú býrð.|Denne boken er fri i USA. I andre land kan reglene være annerledes, så sjekk reglene der du bor.|Tämä kirja on vapaa Yhdysvalloissa. Muissa maissa säännöt voivat olla erilaiset, joten tarkista oman maasi säännöt.|这本书在美国可以免费使用。其他国家的规定可能不同，请查看你所在地的规定。
+Schools and students may use this book for free. It may not be sold.|Skólar og nemendur mega nota þessa bók ókeypis. Ekki má selja hana.|Skoler og elever kan bruke denne boken gratis. Den kan ikke selges.|Koulut ja opiskelijat saavat käyttää tätä kirjaa ilmaiseksi. Sitä ei saa myydä.|学校和学生可以免费使用这本书，但不得出售。
+A library scanned this old book. A computer read the pages, so some words may be wrong. It is free in the United States. In other countries the rules can differ.|Bókasafn skannaði þessa gömlu bók. Tölva las síðurnar og því geta sum orð verið röng. Hún er frjáls í Bandaríkjunum. Í öðrum löndum geta reglurnar verið aðrar.|Et bibliotek har skannet denne gamle boken. En datamaskin leste sidene, så noen ord kan være feil. Den er fri i USA. I andre land kan reglene være annerledes.|Kirjasto on skannannut tämän vanhan kirjan. Tietokone luki sivut, joten jotkin sanat voivat olla väärin. Kirja on vapaa Yhdysvalloissa. Muissa maissa säännöt voivat olla erilaiset.|这本旧书由图书馆扫描，文字由电脑识别，个别词语可能有误。它在美国可以免费使用，其他国家的规定可能不同。
+These books are free because nobody owns them any more, or because their makers give them away. They come from Project Gutenberg, OpenStax and the Icelandic Saga Database. Your search can also reach the Internet Archive and Wikisource.|Þessar bækur eru ókeypis af því að enginn á þær lengur eða af því að höfundarnir gefa þær. Þær koma frá Project Gutenberg, OpenStax og Icelandic Saga Database. Leitin nær líka til Internet Archive og Wikisource.|Disse bøkene er gratis fordi ingen eier dem lenger, eller fordi de som laget dem, gir dem bort. De kommer fra Project Gutenberg, OpenStax og Icelandic Saga Database. Søket kan også nå Internet Archive og Wikisource.|Nämä kirjat ovat ilmaisia, koska kukaan ei enää omista niitä tai koska niiden tekijät antavat ne pois. Ne tulevat Project Gutenbergistä, OpenStaxista ja Icelandic Saga Databasesta. Haku ulottuu myös Internet Archiveen ja Wikiaineistoon.|这些书免费，是因为它们已经不属于任何人，或者作者愿意免费提供。它们来自 Project Gutenberg、OpenStax 和 Icelandic Saga Database。搜索还可以查找 Internet Archive 和维基文库。
+In numbers|Í tölum|I tall|Numeroina|数字一览
+Week|Vika|Uke|Viikko|周
+Month|Mánuður|Måned|Kuukausi|月
+Year|Ár|År|Vuosi|年
+Earlier|Fyrr|Tidligere|Aiemmin|更早
+Later|Síðar|Senere|Myöhemmin|更晚
+{} h|{} klst.|{} t|{} t|{} 小时
+Goal|Markmið|Mål|Tavoite|目标
+Minutes listened|Mínútur hlustaðar|Minutter lyttet|Kuunnellut minuutit|收听分钟数
+Average for a day|Meðaltal á dag|Snitt per dag|Keskiarvo päivässä|每天平均
+Days with a book|Dagar með bók|Dager med en bok|Päiviä kirjan parissa|有阅读的天数
+days with a book|dagar með bók|dager med en bok|päivää kirjan parissa|有阅读的天数
+Best day|Besti dagur|Beste dag|Paras päivä|最佳一天
+Best month|Besti mánuður|Beste måned|Paras kuukausi|最佳月份
+Last week by now|Síðasta vika á sama tíma|Forrige uke på samme tid|Viime viikko tähän mennessä|上周同期
+Last month by now|Síðasti mánuður á sama tíma|Forrige måned på samme tid|Viime kuu tähän mennessä|上月同期
+The week before|Vikan á undan|Uken før|Edellinen viikko|前一周
+The month before|Mánuðurinn á undan|Måneden før|Edellinen kuukausi|前一个月
+The year before|Árið á undan|Året før|Edellinen vuosi|前一年
+Words heard|Orð heyrð|Ord hørt|Sanoja kuultu|听过的词
+Goal reached|Markmiði náð|Mål nådd|Tavoite saavutettu|达成目标
+Days in a row|Dagar í röð|Dager på rad|Päiviä putkeen|连续天数
+In total|Samtals|Totalt|Yhteensä|总计
+Book pages, about|Blaðsíður, um það bil|Boksider, omtrent|Kirjan sivuja, noin|大约书页数
+Books finished|Bækur kláraðar|Bøker fullført|Kirjoja luettu|已读完的书
+Longest row of days|Flestir dagar í röð|Flest dager på rad|Pisin päiväputki|最长连续天数
+Average day with a book|Meðaldagur með bók|Snitt på dager med en bok|Keskimäärin lukupäivänä|有阅读日的平均
+Saved by a faster voice|Sparað með hraðari rödd|Spart med raskere stemme|Säästetty nopeammalla äänellä|因语速加快节省
+When you finish|Hvenær þú klárar|Når du blir ferdig|Milloin saat valmiiksi|何时读完
+With {} a day, like in the last two weeks|Með {} á dag, eins og síðustu tvær vikur|Med {} om dagen, som de siste to ukene|Kun kuuntelet {} päivässä, kuten kahden viime viikon aikana|按最近两周每天 {} 计算
+With your goal of {} a day|Með markmiði þínu, {} á dag|Med målet ditt på {} om dagen|Tavoitteellasi {} päivässä|按你每天 {} 的目标计算
+Your books by time|Bækurnar þínar eftir tíma|Bøkene dine etter tid|Kirjasi ajan mukaan|按时间排列的书
+Time of day|Tími dags|Tid på dagen|Vuorokaudenaika|一天中的时间
+Listening at each hour of the day|Hlustun á hverri klukkustund dagsins|Lytting i hver time av døgnet|Kuuntelu vuorokauden joka tuntina|一天中每小时的收听
+You listen most at night|Þú hlustar mest á nóttunni|Du lytter mest om natten|Kuuntelet eniten yöllä|你在深夜听得最多
+You listen most in the morning|Þú hlustar mest á morgnana|Du lytter mest om morgenen|Kuuntelet eniten aamulla|你在早上听得最多
+You listen most in the afternoon|Þú hlustar mest síðdegis|Du lytter mest om ettermiddagen|Kuuntelet eniten iltapäivällä|你在下午听得最多
+You listen most in the evening|Þú hlustar mest á kvöldin|Du lytter mest om kvelden|Kuuntelet eniten illalla|你在晚上听得最多
+Days of the week|Dagar vikunnar|Ukedagene|Viikonpäivät|一周各天
+{} is your best day|{} er besti dagurinn þinn|{} er din beste dag|{} on paras päiväsi|{}是你听得最多的一天
+Average for each day of the week|Meðaltal fyrir hvern vikudag|Snitt for hver ukedag|Keskiarvo viikonpäivittäin|一周各天的平均
+words a minute, on your last days|orð á mínútu, síðustu dagana þína|ord i minuttet, de siste dagene dine|sanaa minuutissa, viime päivinäsi|最近几天每分钟词数
+Words a minute|Orð á mínútu|Ord i minuttet|Sanaa minuutissa|每分钟词数
+Voices you hear most|Raddir sem þú heyrir mest|Stemmene du hører mest|Eniten kuulemasi äänet|你听得最多的声音
+Your library|Bókasafnið þitt|Biblioteket ditt|Kirjastosi|你的书库
+of listening waits for you|af hlustun bíður þín|lytting venter på deg|kuunneltavaa odottaa sinua|的收听内容在等你
+The last year|Síðasta ár|Det siste året|Viimeinen vuosi|最近一年
+Days on which you listened|Dagar sem þú hlustaðir|Dager du lyttet|Päivät, jolloin kuuntelit|你收听的日子
+Less time|Minni tími|Mindre tid|Vähemmän aikaa|时间较少
+More time|Meiri tími|Mer tid|Enemmän aikaa|时间较多
+Listen a little, and graphs of the time of day, your books and your voices come here too.|Hlustaðu aðeins, þá birtast hér líka gröf um tíma dags, bækurnar þínar og raddirnar.|Lytt litt, så kommer det også grafer her over tid på dagen, bøkene og stemmene dine.|Kuuntele hetki, niin tänne tulee myös kaavioita vuorokaudenajasta, kirjoistasi ja äänistäsi.|听一会儿，这里还会出现关于时段、书籍和声音的图表。
+Your phone|Síminn þinn|Telefonen din|Puhelimesi|你的手机
+Make speech for my phone|Búa til tal fyrir símann minn|Lag tale for telefonen min|Tee puhetta puhelimelleni|为我的手机生成语音
+This computer makes the speech and your phone plays it. That saves the phone’s battery. It works for Sebastian and the Quick voices.|Þessi tölva býr til talið og síminn spilar það. Það sparar rafhlöðu símans. Þetta virkar fyrir Sebastian og hröðu raddirnar.|Denne datamaskinen lager talen, og telefonen spiller den av. Det sparer batteriet i telefonen. Det virker for Sebastian og de raske stemmene.|Tämä tietokone tekee puheen ja puhelin toistaa sen. Se säästää puhelimen akkua. Toimii Sebastianilla ja nopeilla äänillä.|这台电脑生成语音，手机只负责播放。这样可以节省手机电量。适用于 Sebastian 和快速语音。
+The first time, 92 MB is downloaded.|Í fyrsta skipti eru 92 MB sótt.|Første gang lastes 92 MB ned.|Ensimmäisellä kerralla ladataan 92 Mt.|首次使用时会下载 92 MB。
+Disconnect|Aftengja|Koble fra|Katkaise yhteys|断开连接
+Connected|Tengt|Tilkoblet|Yhdistetty|已连接
+Last seen at {}|Síðast í sambandi kl. {}|Sist sett kl. {}|Viimeksi yhteydessä klo {}|上次连接时间：{}
+Code for your phone|Kóði fyrir símann|Kode til telefonen|Koodi puhelimelle|手机连接码
+On the phone, open Options, then Voice, then Speech from my computer. Type this code there.|Opnaðu Stillingar í símanum, svo Rödd og svo Tal úr tölvunni minni. Sláðu kóðann inn þar.|Åpne Innstillinger på telefonen, så Stemme og så Tale fra datamaskinen min. Skriv koden der.|Avaa puhelimessa Asetukset, sitten Ääni ja sitten Puhe tietokoneeltani. Kirjoita koodi sinne.|在手机上依次打开“设置”“语音”“用电脑生成语音”，然后输入这个连接码。
+Both need the same Wi-Fi, and Lesandi must stay open here. If Windows asks about the network, choose Allow.|Bæði tækin þurfa að vera á sama Wi-Fi og Lesandi þarf að vera opið hér. Ef Windows spyr um netið skaltu velja Leyfa.|Begge må være på samme Wi-Fi, og Lesandi må være åpen her. Hvis Windows spør om nettverket, velger du Tillat.|Molempien on oltava samassa Wi-Fi-verkossa, ja Lesandin on pysyttävä auki täällä. Jos Windows kysyy verkosta, valitse Salli.|两台设备需要连接同一个 Wi-Fi，并且 Lesandi 要在这里保持打开。如果 Windows 询问网络权限，请选择“允许”。
+Address: {}|Vistfang: {}|Adresse: {}|Osoite: {}|地址：{}
+Connect another phone|Tengja annan síma|Koble til en telefon til|Yhdistä toinen puhelin|连接另一部手机
+Your phone is connected|Síminn er tengdur|Telefonen er koblet til|Puhelin on yhdistetty|手机已连接
+Another program uses the same connection. Restart the computer and try again.|Annað forrit notar sömu tengingu. Endurræstu tölvuna og reyndu aftur.|Et annet program bruker samme forbindelse. Start datamaskinen på nytt og prøv igjen.|Toinen ohjelma käyttää samaa yhteyttä. Käynnistä tietokone uudelleen ja yritä uudestaan.|另一个程序正在使用同一连接。请重启电脑后再试。
 {}: {}|{}: {}|{}: {}|{}: {}|{}：{}
+{} days in a row|{} dagar í röð|{} dager på rad|{} päivää peräkkäin|连续 {} 天
+Milestones|Áfangar|Milepæler|Virstanpylväät|里程碑
+First book finished|Fyrsta bókin kláruð|Første bok fullført|Ensimmäinen kirja luettu|读完第一本书
+{} books finished|{} bækur kláraðar|{} bøker fullført|{} kirjaa luettu|读完 {} 本书
+1 hour listened|1 klukkustundar hlustun|1 time lyttet|1 tunti kuunneltu|收听 1 小时
+{} hours listened|{} klukkustunda hlustun|{} timer lyttet|{} tuntia kuunneltu|收听 {} 小时
+1 million words heard|1 milljón orða heyrð|1 million ord hørt|1 miljoona sanaa kuultu|听过 100 万个词
+First note|Fyrsta glósan|Første notat|Ensimmäinen muistiinpano|第一条笔记
+{} notes|{} glósur|{} notater|{} muistiinpanoa|{} 条笔记
+First word kept|Fyrsta orðið geymt|Første ord lagret|Ensimmäinen sana tallennettu|收藏第一个单词
+{} words kept|{} orð geymd|{} ord lagret|{} sanaa tallennettu|收藏 {} 个单词
+Your climb|Klifrið þitt|Klatringen din|Kiipeämisesi|你的攀登
+Day {}|Dagur {}|Dag {}|Päivä {}|第 {} 天
+No listening on this day|Engin hlustun þennan dag|Ingen lytting denne dagen|Ei kuuntelua sinä päivänä|这一天没有收听
+The rest is still growing|Hitt er enn að vaxa|Resten vokser fortsatt|Loput kasvaa vielä|其余的还在生长
+{} words heard|{} orð heyrð|{} ord hørt|{} sanaa kuultu|听过 {} 个词
+{} million words heard|{} milljónir orða heyrðar|{} millioner ord hørt|{} miljoonaa sanaa kuultu|听过 {} 百万个词
+{} pages heard|Hlustað á {} síður|{} sider hørt|{} sivua kuunneltu|听完 {} 页
+Your words|Orðin þín|Ordene dine|Sanasi|你的单词
+Your word|Orðið þitt|Ordet ditt|Sanasi|你的单词
+Look up an English word|Fletta upp ensku orði|Slå opp et engelsk ord|Hae englannin sana|查英文单词
+Practice|Æfing|Øvelse|Harjoittelu|练习
+Practice {} words|Æfa {} orð|Øv på {} ord|Harjoittele {} sanaa|练习 {} 个单词
+Show the meaning|Sýna merkinguna|Vis betydningen|Näytä merkitys|显示释义
+I knew it|Ég vissi það|Jeg kunne det|Tiesin sen|我认识
+Not yet|Ekki enn|Ikke ennå|En vielä|还不认识
+{} of {} known|{} af {} rétt|{} av {} riktige|{}/{} oikein|认识 {} 个，共 {} 个
+You know them all.|Þú kannt þau öll.|Du kan alle.|Osaat ne kaikki.|你全都认识。
+The others come back next time.|Hin koma aftur næst.|De andre kommer igjen neste gang.|Muut tulevat uudelleen ensi kerralla.|其余的下次再练。
+Done|Lokið|Ferdig|Valmis|完成
+What it means|Hvað það þýðir|Hva det betyr|Mitä se tarkoittaa|释义
+This word is not in the dictionary.|Þetta orð er ekki í orðabókinni.|Dette ordet er ikke i ordboken.|Tätä sanaa ei ole sanakirjassa.|词典中没有这个词。
+Keep this word|Geyma þetta orð|Ta vare på dette ordet|Tallenna tämä sana|收藏这个词
+Forget this word|Gleyma þessu orði|Glem dette ordet|Unohda tämä sana|移除这个词
+Where you met it|Þar sem þú sást það|Der du møtte det|Missä kohtasit sen|出处
+Open the book there|Opna bókina þar|Åpne boken der|Avaa kirja siitä kohdasta|在书中打开
+noun|nafnorð|substantiv|substantiivi|名词
+verb|sagnorð|verb|verbi|动词
+adjective|lýsingarorð|adjektiv|adjektiivi|形容词
+adverb|atviksorð|adverb|adverbi|副词
+Dictionary|Orðabók|Ordbok|Sanakirja|词典
+Add to your words|Bæta við orðin þín|Legg til i ordene dine|Lisää sanoihisi|添加到你的单词
+Underlined|Undirstrikað|Understreket|Alleviivattu|下划线文字
+Person|Persóna|Person|Henkilö|人物
+Subject|Efni|Emne|Aihe|主题
+Comment|Athugasemd|Kommentar|Kommentti|备注
+Underline and keep|Undirstrika og geyma|Understrek og ta vare på|Alleviivaa ja tallenna|加下划线并保存
+Web search|Leita á netinu|Søk på nettet|Hae verkosta|网页搜索
+orange|appelsínugult|oransje|oranssi|橙色
+red|rautt|rød|punainen|红色
+purple|fjólublátt|lilla|violetti|紫色
+Hear this word|Heyra þetta orð|Hør dette ordet|Kuuntele tämä sana|听这个词
+Select a word in a book and choose Dictionary. You see what it means, and you can keep it here.|Veldu orð í bók og síðan Orðabók. Þú sérð hvað orðið þýðir og getur geymt það hér.|Merk et ord i en bok og velg Ordbok. Du ser hva det betyr, og kan ta vare på det her.|Valitse sana kirjassa ja sitten Sanakirja. Näet sanan merkityksen ja voit tallentaa sen tänne.|在书中选中一个词，然后选择“词典”。你会看到它的意思，也可以把它保存在这里。
+To read|Ætla að lesa|Skal leses|Lukulista|想读
+Read later|Lesa seinna|Les senere|Lue myöhemmin|稍后阅读
+Take off To read|Taka af leslista|Fjern fra leselisten|Poista lukulistalta|从“想读”中移除
+Ready to listen|Tilbúnar til hlustunar|Klare til lytting|Valmiina kuunneltavaksi|可立即收听
+Your best rated|Þær bestu að þínu mati|Dine best vurderte|Parhaiksi arvioimasi|你评分最高的
+Authors|Höfundar|Forfattere|Kirjailijat|作者
+Unknown author|Óþekktur höfundur|Ukjent forfatter|Tuntematon kirjailija|未知作者
+Collections|Söfn|Samlinger|Kokoelmat|书单
+New collection|Nýtt safn|Ny samling|Uusi kokoelma|新建书单
+Name of the collection|Nafn safnsins|Navn på samlingen|Kokoelman nimi|书单名称
+Formats|Skráarsnið|Formater|Tiedostomuodot|格式
+Send feedback|Senda ábendingu|Gi tilbakemelding|Lähetä palautetta|发送反馈
+Formats and length|Skráarsnið og lengd|Format og lengde|Muoto ja pituus|格式与长度
+Short and long books|Stuttar og langar bækur|Korte og lange bøker|Lyhyet ja pitkät kirjat|短篇与长篇
+Under one hour|Undir einni klukkustund|Under én time|Alle tunti|不到 1 小时
+1 to 5 hours|1 til 5 klukkustundir|1 til 5 timer|1–5 tuntia|1 到 5 小时
+5 to 12 hours|5 til 12 klukkustundir|5 til 12 timer|5–12 tuntia|5 到 12 小时
+Over 12 hours|Yfir 12 klukkustundir|Over 12 timer|Yli 12 tuntia|超过 12 小时
+Word file|Word-skjal|Word-fil|Word-tiedosto|Word 文档
+Web page|Vefsíða|Nettside|Verkkosivu|网页
+1 book|1 bók|1 bok|1 kirja|1 本书
+{} books|{} bækur|{} bøker|{} kirjaa|{} 本书
+From your notes|Úr glósunum þínum|Fra notatene dine|Muistiinpanoistasi|来自你的笔记
+Your notes|Glósurnar þínar|Notatene dine|Omat merkinnät|你的笔记
+With a note|Með glósu|Med notat|Muistiinpanon kanssa|带笔记
+All|Allt|Alle|Kaikki|全部
+Save all as a file|Vista allt sem skrá|Lagre alt som en fil|Tallenna kaikki tiedostoksi|全部存为文件
+Saved|Vistað|Lagret|Tallennettu|已保存
+Go to this place|Fara á þennan stað|Gå til dette stedet|Siirry tähän kohtaan|前往此处
+Trash|Ruslakista|Papirkurv|Roskakori|回收站
+Empty the trash|Tæma ruslakistuna|Tøm papirkurven|Tyhjennä roskakori|清空回收站
+Empty the trash?|Tæma ruslakistuna?|Tømme papirkurven?|Tyhjennetäänkö roskakori?|清空回收站吗？
+Bring back|Endurheimta|Hent tilbake|Palauta|恢复
+The book is back in your library.|Bókin er komin aftur í safnið þitt.|Boken er tilbake i biblioteket ditt.|Kirja on taas kirjastossasi.|图书已回到你的书库。
+Books you remove wait here, with their notes, until you empty the trash.|Bækur sem þú fjarlægir bíða hér, ásamt glósum, þar til þú tæmir ruslakistuna.|Bøker du fjerner, venter her med notatene sine til du tømmer papirkurven.|Poistamasi kirjat odottavat täällä muistiinpanoineen, kunnes tyhjennät roskakorin.|你移除的图书会连同笔记保留在这里，直到你清空回收站。
+{} of {} min today|{} af {} mín. í dag|{} av {} min i dag|{}/{} min tänään|今天 {} / {} 分钟
+1 day in a row|1 dagur í röð|1 dag på rad|1 päivä peräkkäin|连续 1 天
+A little every day makes a habit.|Smávegis á hverjum degi verður að vana.|Litt hver dag blir en vane.|Vähän joka päivä kasvaa tavaksi.|每天一点点，就会成为习惯。
+Your goal for each day|Markmið þitt fyrir hvern dag|Målet ditt for hver dag|Päivittäinen tavoitteesi|你的每日目标
+No goal|Ekkert markmið|Ingen mål|Ei tavoitetta|无目标
+How about this one?|Hvað með þessa?|Hva med denne?|Miten olisi tämä?|这本怎么样？
+Another one|Aðra bók|En annen|Jokin toinen|换一本
+{} of listening|{} af hlustun|{} med lytting|{} kuunneltavaa|收听时长 {}
+Make your own shelves, such as School, Summer or Before sleep.|Búðu til þínar eigin hillur, til dæmis Skóli, Sumar eða Fyrir svefninn.|Lag dine egne hyller, for eksempel Skole, Sommer eller Før du sover.|Tee omia hyllyjä, kuten Koulu, Kesä tai Ennen nukkumaanmenoa.|创建自己的书架，例如“学校”“夏天”或“睡前”。
+Book series|Bókaflokkar|Bokserier|Kirjasarjat|丛书
+Browse|Skoða|Bla|Selaa|浏览
+Surprise me|Komdu mér á óvart|Overrask meg|Yllätä minut|随机选一本
+Today|Í dag|I dag|Tänään|今天
+Back|Til baka|Tilbake|Takaisin|返回
+Books that belong together stand here. Write the name of the series in the details of a book.|Bækur sem eiga saman birtast hér. Skrifaðu nafn ritraðarinnar í upplýsingar um bók.|Bøker som hører sammen, står her. Skriv navnet på serien i detaljene for en bok.|Yhteen kuuluvat kirjat näkyvät täällä. Kirjoita sarjan nimi kirjan tietoihin.|同一系列的图书会显示在这里。请在图书详情中填写系列名称。
+No books here yet.|Engar bækur hér ennþá.|Ingen bøker her ennå.|Täällä ei ole vielä kirjoja.|这里还没有图书。
+goes to the trash, with its bookmarks and notes. You can bring it back from there.|fer í ruslakistuna ásamt bókamerkjum og glósum. Þú getur endurheimt hana þaðan.|legges i papirkurven med bokmerker og notater. Du kan hente den tilbake derfra.|siirtyy roskakoriin kirjanmerkkeineen ja muistiinpanoineen. Voit palauttaa sen sieltä.|将移到回收站，包括书签和笔记。你可以从那里恢复。
+Select words in a book and choose a color. Everything you highlight stands here.|Veldu orð í bók og svo lit. Allt sem þú yfirstrikar birtist hér.|Merk ord i en bok og velg en farge. Alt du merker, står her.|Valitse sanoja kirjassa ja sitten väri. Kaikki korostamasi näkyy täällä.|在书中选中文字，再选一种颜色。你标记的所有内容都会出现在这里。
+Press B in a book to keep a place. You find it here again.|Ýttu á B í bók til að geyma stað. Þú finnur hann aftur hér.|Trykk B i en bok for å ta vare på et sted. Du finner det igjen her.|Paina kirjassa B, niin kohta tallentuu. Löydät sen täältä.|在书中按 B 保存一个位置，之后可以在这里找到它。
+These books and their notes are deleted for good. The files on your computer stay where they are.|Þessum bókum og glósum þeirra verður eytt fyrir fullt og allt. Skrárnar í tölvunni þinni verða áfram á sínum stað.|Disse bøkene og notatene deres slettes for godt. Filene på datamaskinen blir der de er.|Nämä kirjat ja niiden muistiinpanot poistetaan lopullisesti. Tietokoneesi tiedostot pysyvät paikoillaan.|这些图书及其笔记将被永久删除。电脑上的文件会保留在原处。
+Listening time|Hlustunartími|Lyttetid|Kuunteluaika|收听时长
+Pages heard|Síður heyrðar|Sider hørt|Sivuja kuultu|听过的页数
+You listened to|Þú hlustaðir á|Du lyttet til|Kuuntelit|你听了
+When you listened|Hvenær þú hlustaðir|Når du lyttet|Milloin kuuntelit|收听时段
+A book you removed|Bók sem þú fjarlægðir|En bok du har fjernet|Poistamasi kirja|你已移除的图书
+In the trash|Í ruslakistunni|I papirkurven|Roskakorissa|在回收站中
+On this day Lesandi did not note the books yet. Newer days show them.|Þennan dag skráði Lesandi ekki enn hvaða bækur þetta voru. Nýrri dagar sýna þær.|Denne dagen noterte Lesandi ikke bøkene ennå. Nyere dager viser dem.|Tänä päivänä Lesandi ei vielä merkinnyt kirjoja muistiin. Uudemmat päivät näyttävät ne.|这一天 Lesandi 还没有记录图书。之后的日子会显示。
+Notes from this day|Glósur þessa dags|Notater fra denne dagen|Tämän päivän muistiinpanot|这一天的笔记
+and {} more|og {} til viðbótar|og {} til|ja {} muuta|还有 {} 条
+Words you kept|Orð sem þú geymdir|Ord du tok vare på|Tallentamasi sanat|你收藏的单词
 `;

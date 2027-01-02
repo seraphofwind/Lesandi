@@ -62,3 +62,40 @@ def save(path, w, sr):
     with sf.SoundFile(tmp, 'w', sr, 1, format='OGG', subtype='OPUS') as f:
         for i in range(0, len(w), sr): f.write(w[i:i + sr])
     os.replace(tmp, path)
+
+
+def timed(text, model, into, sizes, spread):
+    """Speech for a list of (character, number of its word), and the time of each word."""
+    ids, who = into(text); w, n = model(ids); w = np.nan_to_num(np.ravel(w)).clip(-1, 1); at = np.concatenate([[0], np.cumsum(np.ravel(n))]); at = at * (len(w) / max(at[-1], 1)) / sizes; times = {}
+    for k, i in enumerate(who):
+        if i >= 0: times[i] = (times.get(i, (at[k],))[0], at[k + 1])
+    return spread(w), [(i, *t) for i, t in times.items()]
+
+
+def letters(units, gap):
+    return [(c, w) for i, (a, s, b) in units for text, w in ((a, -1), (s, i), (b, -1), (gap, -1)) for c in text]
+
+
+def voiced(j, spell, run, late, SR):
+    """One sentence, in parts that are not too long, with the time of every word."""
+    units = list(enumerate(spell(j['words']))); size = lambda u: sum(map(len, u[1])) + 1; sound = []; times = [None] * len(units); t = 0
+    while units:
+        n = total = 0
+        while n < len(units) and (not n or total + size(units[n]) < 350): total += size(units[n]); n += 1
+        if n < len(units): n = next((k for k in range(n, n // 2, -1) if units[k - 1][1][2]), n)       # a long sentence is cut after a comma if it has one
+        w, T = run(units[:n], j['voice'].get('name')); units = units[n:]; a, b = edges(w, SR); sound += [w[a:b], np.zeros(int(.12 * SR), np.float32)]
+        for i, x, y in T: times[i] = [t + max(x - a / SR, 0), t + max(y - a / SR, .02)]
+        t += (len(sound[-2]) + len(sound[-1])) / SR
+    w = polish(np.concatenate(sound[:-1]), SR); dur = len(w) / SR; last = 0
+    for i, x in enumerate(times): times[i] = [round(min(max(v - late, 0), dur), 3) for v in x or (last + late, last + late)]; last = times[i][1]       # a word that is only a mark has no sound
+    return w, dict(dur=round(dur, 3), times=times, score=1., lost=0, tries=1)
+
+
+def say(j, spell, run, late, SR): w, r = voiced(j, spell, run, late, SR); save(j['out'], w, SR); return r
+
+
+def quick(out, units, m, ids, pack, gap=' '):
+    """The Quick voices: speech for the sounds of each word. m is the model, ids its alphabet and pack the voice."""
+    def into(text): L = [(ids[c], w) for c, w in text if c in ids]; return [0] + [x for x, _ in L] + [0], [-1] + [w for _, w in L] + [-1]
+    model = lambda x: m.run(['waveform', 'durations'], dict(input_ids=np.array([x], np.int64), style=pack[min(len(x) - 2, len(pack)) - 1], speed=np.ones(1, np.float32)))
+    return say(dict(words=(), voice={}, out=out), lambda _: units, lambda u, _: timed(letters(u, gap), model, into, 24000, lambda w: w), .05, 24000)      # measured against wav2vec2: its word times come this much too late

@@ -1,23 +1,24 @@
 """Voices are not part of the program. This downloads them from their makers: Hugging Face, PyTorch, AMD and PyPI."""
-import ctypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request, zipfile
+import collections, hashlib, json, os, re, shutil, subprocess, sys, tarfile, threading, time, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(ROOT, 'engine'); TMP = os.path.join(ROOT, 'downloads'); MODELS = json.load(open(os.path.join(HERE, 'models.json')))
-NEED = {'max': ('align', 'llama', 'drama'), 'studio': ('align', 'llama', 's2'), 'human': ('align', 'VoxCPM2'), 'quick': ('align', 'kokoro'), 'is': ('align', 'is'), 'nb': ('align', 'nb'), 'fi': ('align', 'fi'), 'zh': ('align', 'kokoro', 'zh', 'jieba')}
+NEED = {'studio': ('align', 'llama', 's2'), 'human': ('align', 'VoxCPM2'), 'sebastian': ('phone',), 'quick': ('align', 'kokoro'), 'is': ('align', 'is'), 'nb': ('align', 'nb'), 'fi': ('align', 'fi'), 'zh': ('align', 'kokoro', 'zh', 'jieba')}
+LIGHT = {'sebastian': 'phone'}                                         # a group that needs no PyTorch, and its model. Your own phone can use the same one: see link.py
 SOURCE = os.path.isdir(os.path.join(ROOT, 'runtime'))                 # running from source: its own Python already has PyTorch
 TORCH = dict(cpu=['--index-url', 'https://download.pytorch.org/whl/cpu', 'torch==2.15.0', 'torchaudio==2.11.0'],
              nvidia=['--index-url', 'https://download.pytorch.org/whl/cu132', '--extra-index-url', 'https://download.pytorch.org/whl/cpu', 'torch==2.15.0+cu132', 'torchaudio==2.11.0+cpu'],
              amd=['--no-deps', '--index-url', 'https://stable.repo.amd.com/rocm/whl-next/', 'torch==2.15.0+rocm10.2.0', 'torchaudio==2.11.1+rocm10.2.0', 'rocm-bootstrap==0.3.0', 'rocm-sdk-core==10.2.0', 'rocm-sdk-libraries==10.2.0',
                   'rocm-sdk-device-{gfx}==10.2.0', 'amd-torch-device-{gfx}==2.15.0+rocm10.2.0'])
 FAMILY = {'gfx110': 'gfx110x', 'gfx120': 'gfx12-0'}                   # AMD keeps some parts per family of cards
-LIB_GB = dict(cpu=.6, nvidia=2.7, amd=2.0)                            # about, only for showing progress and sizes
+LIB_GB = dict(cpu=.4, nvidia=2.4, amd=1.9)                            # about, only for showing progress and sizes
 AMD = [(r'RX 9070', 'gfx1201'), (r'RX 9060', 'gfx1200'), (r'RX 79\d0|W7[89]00', 'gfx1100'), (r'RX 7[78]00', 'gfx1101'), (r'RX 76\d0', 'gfx1102'), (r'RX 6[89]\d0', 'gfx1030'), (r'RX 67\d0', 'gfx1031')]
-stop = False; proc = None
+stop = False; proc = None; turns = collections.defaultdict(threading.Lock)
 # What an installer already holds, by how the file names begin. The full one has seven voices, word timing and the processor engine, the small one only a light voice model. Running from source has neither.
 SMALL = ['vincent', 'otis', 'danny', 'max', 'eleanor', 'martha', 'serena', 'iris', 'grace', 'edith']
-SHIPPED = {'small': {'tiny': ('',)}, 'phone': {'tiny': ('',)}, 'full': {'align': ('',), 'kokoro': ('config.json', 'kokoro-v1_0.pth', 'voices/am_michael.pt', 'voices/bm_george.pt', 'voices/af_heart.pt'), 'is': ('is_IS-bui',), 'nb': ('no_NO-talesyntese',), 'fi': ('fi_FI-harri',), 'zh': ('zm_yunxi.pt',), 'jieba': ('',)}}
+SHIPPED = {'small': {'tiny': ('',)}, 'phone': {'tiny': ('',), 'kokoro': ('tokenizer.json',)}, 'full': {'align': ('',), 'kokoro': ('config.json', 'kokoro-v1_0.pth', 'voices/am_michael.pt', 'voices/bm_george.pt', 'voices/af_heart.pt'), 'is': ('is_IS-bui',), 'nb': ('no_NO-talesyntese',), 'fi': ('fi_FI-harri',), 'zh': ('zm_yunxi.pt',), 'jieba': ('',)}}
 try: EDITION = open(os.path.join(ROOT, 'models', 'shipped')).read().strip()
 except OSError: EDITION = ''
-OWN = dict(full=['michael', 'george', 'heart', 'bui', 'lars', 'harri', 'zm_yunxi'], **dict.fromkeys(('small', 'phone'), ['tiny_' + n for n in SMALL])).get(EDITION, [])
+OWN = dict(full=['michael', 'george', 'heart', 'bui', 'lars', 'harri', 'zm_yunxi'], small=['tiny_' + n for n in SMALL], phone=['tiny_' + n for n in SMALL]).get(EDITION, [])
 
 
 def gpu():
@@ -36,15 +37,10 @@ def gpu():
     return best
 
 
-def memory():
-    """The computer's own memory in GB."""
-    m = (ctypes.c_ulonglong * 8)(); ctypes.c_ulong.from_buffer(m).value = 64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return round(m[1] / 2**30)
-
-
-def fits(g, ram):
+def fits(g):
     """How well each group runs on this computer: good, slow or no. Groups that are not named here run on any computer."""
-    n = g['gb']                                                         # the big models are 20 and 6 GB. They use the card as far as it goes, and normal memory for the rest. Measured: studio makes 0.9 s of speech per second on an RX 7700 XT with 12 GB. The other limits are estimates from that
-    return dict(human='good' if g['kind'] else 'no', max='good' if n >= 31 else 'slow' if n >= 6 and n + ram >= 36 else 'no', studio='good' if n >= 15 else 'slow' if n >= 6 else 'no')
+    n = g['gb']                                                         # the studio model is 6 GB. It uses the card as far as it goes, and normal memory for the rest. Measured: 0.9 s of speech per second on an RX 7700 XT with 12 GB. The other limits are estimates from that
+    return dict(human='good' if g['kind'] else 'no', studio='good' if n >= 15 else 'slow' if n >= 6 else 'no')
 
 
 def libs(): return [k for k in ('amd', 'nvidia', 'cpu') if os.path.exists(os.path.join(LIB, k, 'ready'))]
@@ -53,7 +49,7 @@ def lib():
     return None if SOURCE or not libs() else os.path.join(LIB, libs()[0])
 def ready(d): return os.path.exists(os.path.join(ROOT, 'models', d, 'ready'))
 def have(kind):
-    return all(map(ready, NEED[kind])) and (SOURCE or any(k != 'cpu' or kind != 'human' for k in libs()))
+    return all(map(ready, NEED[kind])) and (SOURCE or kind in LIGHT or any(k != 'cpu' or kind != 'human' for k in libs()))
 
 
 def here(kind, voice): return voice in OWN or have(kind)
@@ -72,10 +68,9 @@ def weight(d, name=''):
 
 def status():
     g = gpu(); size = lambda d: 0 if EDITION == 'full' and d == 'align' else sum(f[1] for f in MODELS[d]['files']) / 1e9
-    gb = lambda kind, l: round(sum(map(left, NEED[kind])) / 1e9 + (0 if SOURCE or l in libs() or kind != 'human' and libs() else LIB_GB[l]), 3)
+    gb = lambda kind, l: round(sum(map(left, NEED[kind])) / 1e9 + (0 if SOURCE or kind in LIGHT or l in libs() or kind != 'human' and libs() else LIB_GB[l]), 3)
     kinds = {k: 'cpu' if k != 'human' else g['kind'] or 'amd' for k in NEED}
-    ram = memory() if g['gb'] else 0; fit = fits(g, ram)
-    return dict(source=SOURCE, ram=ram, fit=fit, full={k: round(sum(size(d) for d in NEED[k]) + LIB_GB[l], 1) for k, l in kinds.items()}, have=[k for k in NEED if have(k)], own=OWN, gpu=g, size={k: gb(k, l) for k, l in kinds.items()}, free=round(shutil.disk_usage(ROOT).free / 1e9))
+    return dict(source=SOURCE, fit=fits(g), full={k: round(sum(size(d) for d in NEED[k]) + (0 if k in LIGHT else LIB_GB[l]), 3) for k, l in kinds.items()}, have=[k for k in NEED if have(k)], own=OWN, gpu=g, size={k: gb(k, l) for k, l in kinds.items()}, free=round(shutil.disk_usage(ROOT).free / 1e9))
 
 
 def check():
@@ -83,7 +78,11 @@ def check():
 
 
 def fetch(d, tell):
-    """One model from Hugging Face. Continues broken downloads and checks every file."""
+    """One model from Hugging Face. Continues broken downloads and checks every file. Two parts of the app may ask for the same one, so the second waits."""
+    with turns[d]: take(d, tell)
+
+
+def take(d, tell):
     m = MODELS[d]; home = os.path.join(ROOT, 'models', d)
     for path, size, sha, *src in m['files']:
         f = os.path.join(home, *path.split('/')); os.makedirs(os.path.dirname(f), exist_ok=True); part = f + '.part'
@@ -100,7 +99,7 @@ def fetch(d, tell):
                         if at and r.status != 206: tell(-at); at = 0
                         with open(part, 'ab' if at else 'wb') as o:
                             while b := r.read(1 << 18): o.write(b); at += len(b); tell(len(b)); check()
-                h = hashlib.sha256()
+                h = hashlib.sha256() if len(sha) == 64 else hashlib.sha1(b'blob %d\0' % size)      # Hugging Face knows its small files by the mark that Git gives them
                 with open(part, 'rb') as i:
                     while b := i.read(1 << 22): h.update(b); check()
                 if h.hexdigest() == sha: os.replace(part, f); break
@@ -163,7 +162,7 @@ def get(kind, tell, sleep):
     g = gpu(); l = 'cpu' if kind != 'human' else g['kind']
     if not l: raise RuntimeError('This computer has no graphics card that can run the most human voices.')
     if kind != 'human' and libs(): l = libs()[0]                       # the bigger engine can do both
-    need = status()['size'][kind]; free = shutil.disk_usage(ROOT).free / 1e9; room = need + 4 if kind in ('max', 'studio') else need * 2.5 + 1      # these files are not unpacked
+    need = status()['size'][kind]; free = shutil.disk_usage(ROOT).free / 1e9; room = need + 4 if kind == 'studio' else need * 2.5 + 1      # these files are not unpacked
     if free < room: raise RuntimeError(f'Not enough space. This needs about {room:.0f} GB free while installing, and the disk has {free:.0f} GB.')
     got = 0; total = need * 1e9 or 1; text = 'Starting'
     def add(n, note=None):
@@ -172,7 +171,7 @@ def get(kind, tell, sleep):
     for d in NEED[kind]:
         if ready(d): continue
         text = 'Downloading the voices'; fetch(d, add)
-    if not SOURCE and l not in libs():
+    if not SOURCE and kind not in LIGHT and l not in libs():
         into = os.path.join(LIB, l); shutil.rmtree(into, ignore_errors=True); text = 'Downloading the voice engine'
         family = FAMILY.get((g['gfx'] or '')[:-1]) if l == 'amd' else None
         pip([a.format(gfx=g['gfx']) for a in TORCH[l]] + ([f'amd-torch-device-{family}==2.15.0+rocm10.2.0'] if family else []), into, add); check(); text = 'Downloading the rest'
@@ -195,9 +194,12 @@ def cancel():
 def remove(kind):
     """Free the space of one group. Parts the other group needs are kept."""
     if SOURCE: raise RuntimeError('Running from source: remove the folders yourself.')
+    if kind in LIGHT and LIGHT[kind] in NEED[kind]:
+        import link
+        if link.book()['on']: raise RuntimeError('Your phone uses this voice too. Turn off “Make speech for my phone” first.')
     keep = {d for k in NEED if k != kind and have(k) for d in NEED[k]}
     for d in NEED[kind]:
         if d not in keep: drop(d)
     if EDITION == 'full':                                              # back to the engine that came with the app
         if kind == 'human': [shutil.rmtree(os.path.join(LIB, k), ignore_errors=True) for k in ('amd', 'nvidia')]
-    elif not keep: shutil.rmtree(LIB, ignore_errors=True)
+    elif kind not in LIGHT and not keep - {*LIGHT.values()}: shutil.rmtree(LIB, ignore_errors=True)

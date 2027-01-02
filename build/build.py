@@ -33,7 +33,7 @@ for d, names in packs.SHIPPED[EDITION].items():
 pypi = ['--no-deps', '--no-compile', '--index-url', 'https://pypi.org/simple']
 if EDITION == 'small':                                                 # the light voices need only the English part of eSpeak NG
     new = os.path.join(DIST, 'downloads', 'espeak'); shutil.rmtree(new, ignore_errors=True); packs.pip([*pypi, next(l.strip() for l in open(at('app', 'voices.txt')) if l.startswith('espeakng-loader'))], new, tell)
-    for f in ('espeak-ng.dll', *('espeak-ng-data/' + f for f in ('phontab', 'phonindex', 'phondata', 'intonations', 'en_dict', 'lang/gmw/en-US'))):
+    for f in ('espeak-ng.dll', *('espeak-ng-data/' + f for f in ('phontab', 'phonindex', 'phondata', 'intonations', 'en_dict', 'lang/gmw/en', 'lang/gmw/en-US'))):
         to = os.path.join(models, 'tiny', 'espeak', f.replace('espeak-ng-data/', '')); os.makedirs(os.path.dirname(to), exist_ok=True); shutil.copyfile(os.path.join(new, 'espeakng_loader', f), to)
 else:
     os.remove(os.path.join(models, 'jieba', 'jieba.tar.gz')); packs.pip([*packs.TORCH['cpu'], '--no-compile'], cpu, tell); packs.pip([*pypi, '-r', at('app', 'voices.txt')], cpu, tell)
@@ -42,6 +42,12 @@ else:
     for n in ('bin', os.path.join('torch', 'include')): shutil.rmtree(os.path.join(cpu, n))
     [os.remove(f) for f in glob.glob(os.path.join(cpu, 'torch', 'lib', '*.lib'))]
     open(os.path.join(cpu, 'ready'), 'w').close()
+# The dictionary, made the same way as for the phone. Both builds share the download.
+sys.path.append(at('android')); import dictionary
+z = os.path.join(DIST, 'android', 'wordnet.zip'); os.makedirs(os.path.dirname(z), exist_ok=True)
+if not os.path.exists(z): urllib.request.urlretrieve(dictionary.URL, z)
+assert sha(z) == dictionary.SHA, 'Wrong checksum: ' + z
+os.makedirs(os.path.join(models, 'dict')); dictionary.make(z, os.path.join(models, 'dict', 'words.db'))
 with open(os.path.join(models, 'shipped'), 'w') as f: f.write(EDITION)
 # Compiled here so the first start is quick. Without -s, every file would carry the folder names of the computer that built it.
 subprocess.run([sys.executable, '-m', 'compileall', '-qq', '-f', '-j', '6', '-s', STAGE, '--invalidation-mode', 'unchecked-hash', PY, *[cpu] * (EDITION == 'full')])

@@ -277,6 +277,13 @@ public final class Main extends Activity implements Core.Screen {
             });
         }
         @JavascriptInterface public void share(String text) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))); }
+        /** The chosen words go to the translate app of this phone, and only when the person asks for it. */
+        @JavascriptInterface public void translate(String text) {
+            runOnUiThread(() -> {
+                Intent own = new Intent(Intent.ACTION_TRANSLATE).putExtra(Intent.EXTRA_TEXT, text), any = new Intent(Intent.ACTION_PROCESS_TEXT).setType("text/plain").putExtra(Intent.EXTRA_PROCESS_TEXT, text).putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true).setPackage("com.google.android.apps.translate");
+                try { startActivity(own); } catch (ActivityNotFoundException e) { try { startActivity(any); } catch (ActivityNotFoundException none) { js("noTranslate()"); } }
+            });
+        }
         /** The library is drawn. */
         @JavascriptInterface public void shown() { runOnUiThread(Main.this::uncover); }
         @JavascriptInterface public void look(String theme) { getPreferences(0).edit().putString("theme", theme).apply(); runOnUiThread(() -> wear(theme)); }

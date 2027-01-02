@@ -29,11 +29,11 @@ UsePreviousLanguage=yes
 VersionInfoVersion={#Version}
 
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "is"; MessagesFile: "languages\Icelandic.isl"
 Name: "nb"; MessagesFile: "compiler:Languages\Norwegian.isl"
 Name: "fi"; MessagesFile: "compiler:Languages\Finnish.isl"
 Name: "zh"; MessagesFile: "languages\ChineseSimplified.isl"
-Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 is.SelectDirLabel3=Lesandi, raddirnar og bókasafnið þitt verða geymd í þessari möppu. Raddirnar geta þurft allt að 20 GB við uppsetningu, svo veldu disk með nægu plássi.

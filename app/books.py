@@ -5,7 +5,7 @@ import os, re, zipfile, posixpath, warnings
 from collections import Counter
 from urllib.parse import unquote
 
-VERSION = 3      # raise this when importing improves; books are then read again on opening
+VERSION = 4      # raise this when importing improves; books are then read again on opening
 END = re.compile(r'[.!?:;]["\'\u201d\u2019)\]]*$')
 norm = lambda s: re.sub(r'\d+', '#', re.sub(r'\s+', ' ', s)).strip().lower()
 natural = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
@@ -28,13 +28,15 @@ def cut_boxes(w):
 
 
 # ---------- PDF ----------
+NOTE = re.compile(r'\d{1,3}|[*\u2020\u2021\u00a7\u00b6]{1,3}')                   # what marks a footnote
 def pdf_lines(page):
     W, H = page.rect.width, page.rect.height
-    size = {}
+    size, high = {}, {}
     for b in page.get_text('dict', flags=3)['blocks']:
         for i, l in enumerate(b.get('lines', [])):
             s = [(x['size'], len(x['text'].strip())) for x in l['spans'] if x['text'].strip()]
             if s: size[b['number'], i] = max(s, key=lambda x: x[1])[0]
+            high[b['number'], i] = [((x['bbox'][0] + x['bbox'][2]) / 2, x['text'].strip()) for x in l['spans'] if x['flags'] & 1 and NOTE.fullmatch(x['text'].strip())]      # small raised numbers
     lines = {}
     for x0, y0, x1, y1, t, b, l, _ in page.get_text('words'):
         lines.setdefault((b, l), []).append((t, x0, y0, x1, y1))
@@ -43,8 +45,42 @@ def pdf_lines(page):
         out.append(dict(size=round(size.get(key, 0), 1), text=' '.join(w[0] for w in ws),
                         x0=ws[0][1], x1=ws[-1][3], y0=min(w[2] for w in ws), y1=max(w[4] for w in ws), H=H, W=W,
                         w=[[w[0], page.number, [[round(w[1]/W, 4), round(w[2]/H, 4), round(w[3]/W, 4), round(w[4]/H, 4)]]] for w in ws]))
+        out[-1]['marks'] = {id(out[-1]['w'][i]): len(t) for x, t in high.get(key, ()) for i, w in enumerate(ws) if w[1] <= x <= w[3] and w[0].endswith(t) and (w[0] == t or re.search(r'[^\W\d_]{2}\W*$', w[0][:-len(t)]) and not re.search(r'(^|\W)(k|c|m|d|n)?m$|(^|\W)(ft|in|mi|yd)$', w[0][:-len(t)]))}
         out[-1]['w'] = [x for w in out[-1]['w'] for x in cut_boxes(w)]
     return out
+
+
+def cells(l):
+    """The words of a line, divided where there is a wide gap."""
+    h = (l['y1'] - l['y0']) * 1.2; out = []; end = None
+    for w in l['w']:
+        x0, x1 = w[2][0][0] * l['W'], w[2][-1][2] * l['W']
+        if end is None or x0 - end > h: out.append([])
+        out[-1].append(w[0]); end = x1
+    return out
+def mark_tables(ls):
+    """Three or more rows under each other with at least three short pieces each: that is a table, not a text."""
+    rows = []
+    for l in sorted(ls, key=lambda l: l['y0'] + l['y1']):
+        mid, h = (l['y0'] + l['y1']) / 2, l['y1'] - l['y0']
+        if not rows or mid - rows[-1]['mid'] > h * .5: rows.append(dict(mid=mid, h=h, ls=[], cells=[]))
+        rows[-1]['ls'].append(l); rows[-1]['cells'] += cells(l)
+    good = lambda r: len(r['cells']) > 2 and sum(map(len, r['cells'])) <= 4 * len(r['cells']) and not any('....' in w or w == '.' for c in r['cells'] for w in c)
+    run = []
+    for r in [*rows, None]:
+        if r and run and r['mid'] - run[-1]['mid'] < 4 * max(r['h'], 1) and (good(r) or len(r['cells']) == 2 or len(r['cells']) == 1 and len(r['cells'][0]) < 5): run.append(r); continue
+        while run and not good(run[-1]): run.pop()
+        if sum(map(good, run)) > 2:
+            for x in run:
+                for l in x['ls']: l['part'] = 't'
+        run = [r] if r and good(r) else []
+def mark_notes(ls, body):
+    """Smaller text at the bottom of the page that begins with a number or a star."""
+    low = [l for l in ls if l['size'] <= body - .6 and l['y0'] > l['H'] * .3 and not l.get('part') and not any(m['size'] > body - .6 and m['y0'] > l['y0'] and m['x0'] < l['x1'] and m['x1'] > l['x0'] for m in ls)]
+    for f in sorted(low, key=lambda l: l['y0']):
+        if f.get('part') or not re.match(r'(\d{1,3}|[*\u2020\u2021\u00a7\u00b6]{1,3})[\s.)\]]*["\u201c\u2018\'(]?[^\W\d_]', f['text']): continue
+        for l in low:
+            if l['y0'] >= f['y0'] - 1 and l['x0'] < f['x1'] + f['W'] * .1 and l['x1'] > f['x0']: l['part'] = 'f'
 
 
 def read_pdf(path, lines=pdf_lines):
@@ -54,13 +90,15 @@ def read_pdf(path, lines=pdf_lines):
     edge = lambda l: l['y1'] < l['H'] * .1 or l['y0'] > l['H'] * .9
     repeats = Counter(t for ls in pages for t in {norm(l['text']) for l in ls if edge(l)})
     keep = lambda l: not (edge(l) and (repeats[norm(l['text'])] >= 4 or re.fullmatch(r'[\divxlc\s.\-\u2013|]+', l['text'].lower())))
+    aside = [[l for l in ls if not keep(l)] for ls in pages]            # headers, footers and page numbers
     pages = [[l for l in ls if keep(l)] for ls in pages]
     chars = Counter()
     for ls in pages:
         for l in ls: chars[l['size']] += len(l['text'])
     body = chars.most_common(1)[0][0] if chars else 10
-    paras = []
-    for ls in pages:
+    paras = []; over = []
+    for ls, off in zip(pages, aside):
+        over += [l['text'] for l in off if l['y1'] < l['H'] * .5]; mark_tables(ls); mark_notes(ls, body)
         main = [l for l in ls if abs(l['size'] - body) < .6]
         prev = None
         for l in ls:
@@ -82,9 +120,17 @@ def read_pdf(path, lines=pdf_lines):
             if new: paras.append(dict(k=kind, w=[]))
             tgt = paras[-1]['w']
             ws = l['w']
+            if over and ws: paras[-1].setdefault('e', []).append([len(tgt), ' '.join(over)]); over = []
             if tgt and ws and re.search(r'[a-z][-\u00ad\u2010]$', tgt[-1][0]) and ws[0][0][:1].islower():
                 tgt[-1][0] = tgt[-1][0][:-1] + ws[0][0]; tgt[-1][2] = tgt[-1][2] + ws[0][2]; ws = ws[1:]
+            if l.get('part') and ws:
+                x = paras[-1].setdefault('x', [])
+                if x and x[-1][2] == l['part'] and x[-1][1] == len(tgt): x[-1][1] += len(ws)
+                else: x.append([len(tgt), len(tgt) + len(ws), l['part']])
+            for i, w in enumerate(ws):
+                if id(w) in l.get('marks', ()): paras[-1].setdefault('x', []).append([len(tgt) + i, len(tgt) + i + 1, 'n', l['marks'][id(w)]])
             tgt.extend(ws); prev = l
+        over += [l['text'] for l in off if l['y1'] >= l['H'] * .5]
     paras = [p for p in paras if p['w']]
     return dict(title=(d.metadata.get('title') or '').strip() or os.path.splitext(os.path.basename(path))[0],
                 author=(d.metadata.get('author') or '').strip(), kind='pdf', pages=len(d),
@@ -127,8 +173,8 @@ def ocr_lines(page, engine):
 
 
 def cover(path):
-    """Image bytes for a PDF or EPUB cover, or None."""
-    if path.lower().endswith('.pdf'):
+    """Image bytes for the cover of a PDF, EPUB or MOBI book, or None."""
+    if path.lower().endswith(('.pdf', '.mobi')):
         import pymupdf
         p = pymupdf.open(path)[0]; return p.get_pixmap(matrix=pymupdf.Matrix(420 / p.rect.width, 420 / p.rect.width)).tobytes('png')
     if path.lower().endswith('.epub'):
@@ -154,15 +200,41 @@ def chunks(paras):
     return out
 
 
-def spoken(words, s):
-    """[(index, text to say)] after the user's skip rules and pronunciations."""
-    say, depth, sq = [], 0, 0; fix = {k.lower(): v for k, v in (s.get('pronounce') or {}).items()}
-    for i, t in enumerate(words):
-        o, c = t.count('('), t.count(')'); so, sc = t.count('['), t.count(']')
-        hide = (s.get('skipParens') and (depth > 0 or t.startswith('('))) or (s.get('skipBrackets') and (sq > 0 or t.startswith('[')))
-        depth = max(depth + o - c, 0); sq = max(sq + so - sc, 0)
-        if hide or (s.get('skipUrls') and re.match(r'(https?:|www\.|doi:)', t.strip('(<'), re.I)): continue
-        if s.get('skipBrackets'): t = re.sub(r'\[[\d,\s\u2013-]+\]', '', t)
+MONTH = r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?|Spring|Summer|Autumn|Fall|Winter|Since|Until|In|From|After|Before|By|About|Around|Early|Late'
+YEAR = r'(?:(?:1[5-9]|20)\d\d[a-z]?|n\.d\.|in press|forthcoming)'; PAGES = r'(?:(?:pp?|chs?|chap|vol|sec)\.?\s*|\u00a7\s*)?\d+(?:\s*[\u2013\u2014-]\s*\d+)?'
+ONE = rf"(?:(?:see|cf\.?|e\.g\.,?|also|quoted in|cited in)\s+)*(?!(?:{MONTH})\s)(?:(?:[A-Z\u00c0-\u00de][\w.'\u2019-]*|and|&|et|al\.?|von|van|de|der|la|le|di|da),?\s+)*{YEAR}(?:,\s*(?:{YEAR}|[a-z]\b))*(?:\s*[,:]\s*{PAGES}(?:,\s*{PAGES})*)?"
+CITE = re.compile(rf'\(\s*{ONE}(?:\s*;\s*{ONE})*\s*\)'); NUMBERS = re.compile(r'\[\d[\d,;\s\u2013-]*\]')             # (Smith, 2019; Lee & Park, 2020, p. 4) and [12], [4, 5]
+RAISED = re.compile(r'^(.*[a-z]{2}[.,;:!?][\u201d\u2019"\')]*|.*[a-z]{2}[\u201d"])\d{1,3}$'); SHORT = re.compile(r'(^|\W)(chaps?|chs?|vols?|figs?|sect?|arts?|eqs?|tab|nos?|pp?|pars?|app|def|thm|eds?|cf|vs|st|pts?|cl|bks?|ser|ver|rev)\.\d+$', re.I)      # a footnote number that stuck to the end of a sentence
+def spoken(words, s, para=None, a=0):
+    """[(index, text to say)] after the user's skip rules and pronunciations. a is the place of the first word in its paragraph."""
+    say = []; fix = {k.lower(): v for k, v in (s.get('pronounce') or {}).items()}; words = list(words); early = {}; para = para or {}
+    for x in para.get('x', ()):
+        for i in range(max(x[0] - a, 0), min(x[1] - a, len(words))):
+            if x[2] == 't' and s.get('skipTables') or x[2] == 'f' and s.get('skipNotes', True): words[i] = ''
+            elif x[2] == 'n' and s.get('skipNotes', True): words[i] = words[i][:-x[3]]
+    if s.get('skipEdges') is False: early = {i - a: t for i, t in para.get('e', ())}
+    T = ' '.join(words); hide = bytearray(len(T)); cover = lambda x, y: hide.__setitem__(slice(x, y), b'\1' * (y - x))
+    for key, o, c in (('skipParens', '(\uff08', ')\uff09'), ('skipBrackets', '[\u3010', ']\u3011'), ('skipBraces', '{', '}')):
+        if not s.get(key, key == 'skipBraces'): continue
+        depth = at = 0
+        for k, ch in enumerate(T):
+            if ch in o: at = at if depth else k; depth += 1
+            elif ch in c and depth:
+                depth -= 1
+                if not depth and not (at and T[at - 1].isalnum() and T[at - 1].isascii()): cover(at, k + 1)               # "word(s)" stays whole
+        if depth and not (at and T[at - 1].isalnum()): cover(at, len(T))
+    if s.get('skipCites', True): [cover(*m.span()) for m in CITE.finditer(T)]
+    if s.get('skipCites', True) or s.get('skipBrackets'): [cover(*m.span()) for m in NUMBERS.finditer(T)]
+    k = 0
+    for i, w in enumerate(words):
+        t = ''.join(ch for j, ch in enumerate(w, k) if not hide[j]); k += len(w) + 1
+        if i in early: say.append((i, early[i] + '.'))
+        if t != w and not re.search(r'\w', t):                            # nothing left of it but its comma or full stop
+            m = re.search(r'[.,;:!?\u2026\u3002\uff0c]', t)
+            if m and say and not re.search(r'[.,;:!?\u2026\u3002\uff0c]\W*$', say[-1][1]): say[-1] = (say[-1][0], say[-1][1] + m[0])
+            continue
+        if s.get('skipUrls') and re.match(r'(https?:|www\.|doi:|[\w.-]+\.(com|org|net|edu|gov|io)/)', t.strip('(<'), re.I): continue
+        if s.get('skipNotes', True) and not SHORT.search(t): t = RAISED.sub(r'\1', t)
         core = t.strip('.,;:!?()[]"\'\u201c\u201d\u2018\u2019')
         if core.lower() in fix: t = t.replace(core, fix[core.lower()])
         if re.search(r'\w', t): say.append((i, t))
@@ -177,11 +249,16 @@ def html_paras(html):
     s = BeautifulSoup(html, 'lxml')
     for t in s(['script', 'style', 'head', 'sup']): t.decompose()
     blocks = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'blockquote', 'dd', 'dt', 'pre', 'td', 'div']
+    part = {}
+    for t in s.find_all('table'):
+        if any(len(r.find_all(['td', 'th'], recursive=False)) > 1 for r in t.find_all('tr')): part.update({id(e): 't' for e in t.find_all(blocks)})
+    for t in s.find_all(['aside', 'section', 'ol', 'ul', 'dl', *blocks]):
+        if re.search(r'\b(foot|end|rear)notes?\b', f"{t.get('epub:type', '')} {t.get('role', '')}") or any(re.fullmatch(r'(foot|end)[-_]?notes?([-_]?(text|body|content|item|p|para))?', c, re.I) for c in t.get('class', ())): part.update({id(e): 'f' for e in (t, *t.find_all(blocks))})
     out = []
     for e in s.find_all(blocks):
         if e.find(blocks): continue
         w = cut(e.get_text(' ' if e.name == 'td' else '').split())
-        if w: out.append(dict(k='h' if e.name[0] == 'h' else 'p', w=[[x] for x in w]))
+        if w: out.append(dict(k='h' if e.name[0] == 'h' else 'p', w=[[x] for x in w], **({'x': [[0, len(w), part[id(e)]]]} if id(e) in part else {})))
     return out
 
 
@@ -201,6 +278,7 @@ def read_epub(path):
                 names.setdefault(full(a['href'], posixpath.dirname(full(i['href']))), a.get_text(' ', strip=True))
     secs = []
     for r in o.find_all('itemref'):
+        if r['idref'] not in items: continue                            # the Internet Archive names a cover that is not in the book
         f = full(items[r['idref']]['href']); ps = html_paras(z.read(f))
         if not ps: continue
         if f in names or not secs:
@@ -235,11 +313,12 @@ def md_paras(s):
     s = re.sub(r'!\[\[[^\]]*\]\]|!\[[^\]]*\]\([^)]*\)', '', s)
     s = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]', lambda m: m[1].split('/')[-1].replace('#', ' '), s)
     s = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', s)
+    s = re.sub(r'(?m)^\[\^[^\]]+\]:\s*', '\ue000', s)                    # a footnote, marked until its paragraph is made
     s = re.sub(r'\[\^[^\]]+\]:?|(?m:^\^[\w-]+$)|\s\^[\w-]+$|<[^>\n]+>', '', s)
     out, buf = [], []
     def flush():
-        w = re.sub(r'\*\*|__|~~|==|`|(?<!\w)[*_](?=\S)|(?<=\S)[*_](?!\w)', '', ' '.join(buf)).split(); w = cut(w)
-        if w: out.append(dict(k='p', w=[[x] for x in w]))
+        t = re.sub(r'\*\*|__|~~|==|`|(?<!\w)[*_](?=\S)|(?<=\S)[*_](?!\w)', '', ' '.join(buf)); part = dict(zip('\ue000\ue001', 'ft')).get(t[:1]); w = cut(re.sub('[\ue000\ue001]', '', t).split())
+        if w: out.append(dict(k='p', w=[[x] for x in w], **({'x': [[0, len(w), part]]} if part else {})))
         buf.clear()
     for line in s.split('\n'):
         line = re.sub(r'^\s*(>\s?)+', '', line); line = re.sub(r'^\s*\[!\w+\][-+]?\s*', '', line)
@@ -249,7 +328,8 @@ def md_paras(s):
             if out: out[-1]['k'] = 'h'
         elif not line.strip() or re.match(r'^\s*([-*_]\s*){3,}$|^\s*\|?[\s:|-]+\|[\s:|-]*$', line): flush()
         elif re.match(r'^\s*([-*+]|\d+[.)])\s+', line): flush(); buf.append(re.sub(r'^\s*[-*+]\s+(\[.\]\s+)?', '', line))
-        elif line.lstrip().startswith('|'): flush(); buf.append(', '.join(c.strip() for c in line.strip().strip('|').split('|') if c.strip()))
+        elif line.startswith('\ue000'): flush(); buf.append(line)
+        elif line.lstrip().startswith('|'): flush(); buf.append('\ue001' + ', '.join(c.strip() for c in line.strip().strip('|').split('|') if c.strip()))
         else: buf.append(line)
     flush()
     return out
@@ -291,12 +371,7 @@ def read(path):
 
 def read_apart(path):
     """Read a book in its own process so the window stays smooth."""
-    import json, subprocess, sys
-    r = subprocess.run([sys.executable.replace('pythonw', 'python'), '-X', 'utf8', os.path.abspath(__file__), path], capture_output=True, creationflags=0x08000000 | 0x4000 if os.name == 'nt' else 0)
-    if r.returncode: raise RuntimeError(r.stderr.decode('utf8', 'replace').strip().splitlines()[-1])
+    import json, subprocess, sys                                       # formats.py knows all kinds of files
+    r = subprocess.run([sys.executable.replace('pythonw', 'python'), '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'formats.py'), path], capture_output=True, creationflags=0x08000000 | 0x4000 if os.name == 'nt' else 0)
+    if r.returncode: raise RuntimeError(r.stderr.decode('utf8', 'replace').strip().splitlines()[-1].split(': ', 1)[-1])
     return json.loads(r.stdout)
-
-
-if __name__ == '__main__':
-    import json, sys
-    out = sys.stdout; sys.stdout = sys.stderr; json.dump(read(sys.argv[1]), out)

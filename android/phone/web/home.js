@@ -1,19 +1,16 @@
-// The library on a phone: a painting on top, one slim card to go on reading, the books, four tabs, and a small player that stays when a book is left.
+// The library on a phone: a painting on top, one slim card to go on reading, the books, five tabs, and a small player that stays when a book is left.
 // app.js owns the books and everything that can be done with them. This file only draws them.
 import {A,$,$$,esc,ic,cover,mins,menu,save} from '/core.js';
 import {melt,moving} from '/glass.js';import {show} from '/prepare.js';import {LANGS} from '/lang.js';
-import {pic,icon} from '/icons.js';import {LIB,NAMES,name,tests,front,hello,listening,fresh,seek} from '/pages.js';import {side} from '/side.js';
+import {pic,icon} from '/icons.js';import {LIB,NAMES,name,tests,front,hello,listening,fresh,seek} from '/pages.js';import {side} from '/side.js';import {ART} from '/art.js';
+import {patch,heard,day,big,tongue,MONTHS} from '/graphs.js';export {heard,day,big,tongue,MONTHS};
 let K,tab='books',view=null,trail=[],chip={k:'all'},words='',leaving=false;const places={},kept=new Map(),shown={};      // K: what app.js shares. view: a page above the tabs, and trail the way back. places: how far each page was scrolled. kept: the pages themselves
 export const kit=()=>K,here=()=>view?JSON.stringify(view):A.books.length?tab:'first';
 export {pic} from '/icons.js';
-const TABS={books:'Books',reading:'Reading',listening:'Listening',search:'Search'};
+const TABS={books:'Books',reading:'Reading',store:'Bookstore',listening:'Listening',search:'Search'};
 const R=()=>A.reader?.R,away=()=>$('.read.away'),same=(a,b)=>a.k===b.k&&a.v===b.v;
-/* Parts that did not change stay the same elements, so covers never blink and a text field keeps its cursor. */
-function patch(box,H){
-  const now=[...box.children],old=new Map(now.map(e=>[e.from,e])),L=H.filter(Boolean).map(h=>{let e=old.get(h);if(e)old.delete(h);else{const t=document.createElement('template');t.innerHTML=h;e=t.content.firstElementChild;e.from=h}return e});
-  if(L.length!==now.length||L.some((e,i)=>e!==now[i]))box.replaceChildren(...L);return L}
 /* ---------- pieces ---------- */
-export const heard=s=>s<60?'0 min':mins(s),left=b=>mins(b.words*(1-b.progress)/2.5/A.S.speed)+' left',line=b=>`<span class="line"${b.progress>0?'':' hidden'}><i style="width:${Math.max(3,b.progress*100)}%"></i></span>`,by=b=>(b.fav?ic('star'):'')+esc(b.author||b.tags?.[0]||K.KIND[b.kind]);
+export const left=b=>mins(b.words*(1-b.progress)/2.5/A.S.speed)+' left',line=b=>`<span class="line"${b.progress>0?'':' hidden'}><i style="width:${Math.max(3,b.progress*100)}%"></i></span>`,by=b=>(b.fav?ic('star'):'')+esc(b.author||b.tags?.[0]||K.KIND[b.kind]);
 const MENU=()=>`<button class="logo" data-menu aria-label="Menu">${K.LOGO}</button>`;
 const head=()=>`<header class="head">${MENU()}<span class="cap"><button class="ib" data-opt aria-label="Options">${ic('gear')}</button><button class="ib" data-addmenu aria-label="Add books">${ic('plus')}</button></span></header>`;
 /* A book that is being read: a tap opens it, the round button starts the voice. */
@@ -27,8 +24,6 @@ function chips(){
   const C=[...['unread','fav','done'].map(k=>[{k},NAMES[k]]),...Object.entries(K.KIND).map(([v,n])=>[{k:'kind',v},n]),...series.map(v=>[{k:'series',v},v,1]),...tags.map(v=>[{k:'tag',v},v,1])].map(([p,n,own])=>({p,n,own,c:B.filter(b=>K.tests[p.k](b,p.v)).length,on:same(p,chip)})).filter(x=>x.on||x.c&&x.c<B.length);
   return C.length?`<div class="chips" role="group">${C.map(x=>`<button data-list="${esc(JSON.stringify(x.p))}" aria-pressed="${x.on}"${x.own?' translate="no"':''}>${esc(x.n)}${x.on?ic('close'):`<small>${x.c}</small>`}</button>`).join('')}</div>`:''}
 export const title=(n,c,more='',own)=>`<div class="title"><h1${own?' translate="no"':''}>${esc(n)}</h1>${c?`<span>${c}</span>`:''}${more}</div>`;
-/* Dates and large numbers. Browsers do not know how Icelandic writes them. */
-export const MONTHS='janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember'.split(' '),tongue=()=>document.documentElement.lang,day=d=>tongue()==='is'?`${d.getDate()}. ${MONTHS[d.getMonth()]}`:d.toLocaleDateString(tongue(),{day:'numeric',month:'long'}),big=n=>Math.round(n).toLocaleString(tongue()==='is'?'da':tongue());
 /* The head of a page above the tabs: back on one side, the menu on the other. */
 export const bar=(more='')=>`<header class="head"><button class="logo" data-up aria-label="Back">${ic('back')}</button><span class="cap">${more}<button class="ib" data-menu aria-label="Menu">${K.LOGO}</button></span></header>`;
 /* A long list is drawn piece by piece: more of it comes when the end is near. */
@@ -38,13 +33,17 @@ let longer=false;
 export function shelf(p,none='No books here yet.'){
   const L=K.list(),rows=A.S.libView==='list',[n,own]=name(p);
   return[title(n,L.length,L.length?`<button class="ib" data-sort aria-label="Sort by">${icon('sort')}</button><button class="ib" data-v aria-label="Covers or list">${rows?icon('tiles'):ic('list')}</button>`:'',own),p===chip&&chips(),[rows?'rows':'grid',many(L,rows?row:book,none)]]}
-/* ---------- the four tabs ---------- */
+/* The bookstore draws itself: bookstore.js. */
+const SHOP=`<button class="ib" data-shop='{"k":"find"}' aria-label="Search">${ic('search')}</button><button class="ib" data-shop='{"k":"wish"}' aria-label="Saved for later">${icon('heart')}</button>`;
+document.addEventListener('shop',e=>visit('store',e.detail));
+/* ---------- the five tabs ---------- */
 const PAGES={
   books(){
     const now=[...A.books].filter(b=>b.opened&&b.status!=='done').sort((a,b)=>b.opened-a.opened)[0];
     return[head(),now?going(now,'Continue'):'<div class="sky"></div>','<div class="prepbox" hidden></div>',...front(now),...shelf(chip)]},
   reading(){const L=A.books.filter(b=>b.status==='reading').sort((a,b)=>(b.opened||0)-(a.opened||0));
     return[head(),'<div class="sky"></div>','<div class="prepbox" hidden></div>',title('Reading now',L.length),['list',L.length?L.map(b=>going(b)):['<p class="none">When you start a book, you find it here.</p>']],...front.next()]},
+  store(){return[`<header class="head">${MENU()}<span class="cap">${SHOP}</span></header>`,'<book-store></book-store>']},
   listening(){return[head(),...listening()]},
   search(){const L=K.list();return[`<label class="find">${icon('search')}<input type="search" placeholder="Search your books" aria-label="Search your books" enterkeyhint="search"></label>`,...seek(words),['rows',many(L,row,'No book with that name.')]]}};
 const welcome=()=>[`<header class="head">${MENU()}<button class="tongue" data-tongue aria-label="Language">${ic('globe')}<span translate="no">${LANGS[A.S.lang]}</span></button></header>`,'<div class="sky"></div>',hello()];
@@ -53,14 +52,14 @@ export function library(k){
   /* In version 1.0.0 the chapters had a button on the bar. They have their own place now, so that button goes away once. */
   if(!K&&A.S.layout!==2){A.S.layout=2;if(A.S.tb_contents)save('tb_contents',false)}
   if(k&&!K)Object.assign(k.tests,tests);K=k||K;
-  if(!$('.lib')){const h=`<div class="lib"><main class="shelf"><div class="art" aria-hidden="true"></div><div class="page"></div></main><div class="mini" hidden></div><div class="dim"></div><nav class="dock"><i></i>${Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}">${icon(k)}<span>${n}</span></button>`).join('')}</nav></div>`,r=$('.read');
+  if(!$('.lib')){const h=`<div class="lib"><main class="shelf"><div class="art" aria-hidden="true"></div><div class="page"></div></main><div class="mini" hidden></div><div class="dim"></div><nav class="dock"><i></i>${Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}">${icon(k)}${k==='store'&&tongue()==='fi'?'<span translate="no">Kauppa</span>':`<span>${n}</span>`}</button>`).join('')}</nav></div>`,r=$('.read');
     if(leaving&&r){r.classList.add('away');r.insertAdjacentHTML('afterend',h)}else $('#app').innerHTML=h;leaving=false;hang();$('.shelf').addEventListener('scroll',()=>{const s=$('.shelf');places[here()]=s.scrollTop;strip();if(longer&&s.scrollHeight-s.scrollTop<s.clientHeight*3){shown[here()]+=36;draw()}},{passive:true})}
   draw();if(view)fresh(view.k)}
 /* Books that pass under the clock fade out, so it stays readable. */
 const strip=()=>$('.lib').classList.toggle('down',$('.shelf').scrollTop>$('.art').offsetHeight*.5);
 export function draw(){
   const s=$('.shelf');if(!s)return;const at=here(),y=places[at]||0;K.pick=view?view.k==='list'?view.v:{k:'all'}:tab==='books'?chip:{k:'all'};K.q=tab==='search'&&!view?words:'';longer=false;
-  const H=at==='first'?welcome():view?[bar(),...LIB[view.k](view.v)]:PAGES[tab]();
+  const H=at==='first'?welcome():view?[bar(view.k==='store'?SHOP:''),...LIB[view.k](view.v)]:PAGES[tab]();
   /* A page that was seen before is still there, so its covers need not be made again. */
   let p=kept.get(at);if(!p){p=document.createElement('div');p.className='page';if(kept.size>11)kept.delete([...kept.keys()].find(k=>k!==at&&!TABS[k]))}kept.delete(at);kept.set(at,p);
   const E=patch(p,H.map(h=>Array.isArray(h)?`<div class="${h[0]}"${h[2]?` data-r="${h[2]}"`:''}></div>`:h));H.filter(Boolean).forEach((h,i)=>Array.isArray(h)&&patch(E[i],h[1]));if($('.page')!==p)$('.page').replaceWith(p);
@@ -77,10 +76,10 @@ function turn(t){
 /* One step back inside the library. */
 export function up(){if(view){view=trail.pop()||null;draw();come(-24);return true}if(tab!=='books'){turn('books');return true}if(chip.k!=='all'){chip={k:'all'};draw();return true}return false}
 /* ---------- the painting ---------- */
-let hung=['annunciation',false];const LOOK={annunciation:12,athens:20,babel:10,baptist:42,harvest:70,hunters:50,issus:12,jerome:8,matthew:78};      // on a wide screen: how far down the painting we look, in percent
+let hung=['annunciation',false];
 export function art(name,t,dark){if(hung[0]!==name||hung[1]!==dark){hung=[name,dark];hang()}}
 function hang(){
-  const a=$('.art');if(!a)return;const[n]=hung,f=document.createElement('picture');if(a.lastElementChild?.dataset.of===n)return;f.dataset.of=n;f.style.setProperty('--y',LOOK[n]+'%');f.innerHTML=`<source media="(min-aspect-ratio:1/1)" srcset="/paintings/${n}.webp"><img alt="" src="/paintings/tall/${n}.webp">`;
+  const a=$('.art');if(!a)return;const[n]=hung,f=document.createElement('picture');if(a.lastElementChild?.dataset.of===n)return;f.dataset.of=n;f.style.setProperty('--y',ART[n][5]+'%');f.innerHTML=`<source media="(min-aspect-ratio:1/1)" srcset="/paintings/${n}.webp"><img alt="" src="/paintings/tall/${n}.webp">`;
   const i=$('img',f),old=[...a.children];a.append(f);i.decode().catch(()=>{}).then(()=>{f.classList.add('up');setTimeout(()=>old.forEach(x=>x.remove()),moving()?700:0)})}
 /* ---------- the small player ---------- */
 /* phone.js calls mini() after every change of the page, so mini() only touches what is different. */
@@ -96,8 +95,8 @@ export function mini(){
   $$('.hear[data-play]').forEach(b=>{const on=String(!!(r&&r.playing&&r.book.id===b.dataset.play));if(b.dataset.on!==on){b.dataset.on=on;b.innerHTML=ic(on==='true'?'pause':'play')}})}
 /* ---------- touch ---------- */
 /* A finger that rests on a book opens its menu. */
-let hold=0,held=false;const let_go=()=>{clearTimeout(hold);$('.held')?.classList.remove('held')};
-document.addEventListener('pointerdown',e=>{held=false;const c=e.target.closest('[data-hold]');if(!c||e.target.closest('.dots,.hear'))return;const x=e.clientX,y=e.clientY;c.classList.add('held');
+let hold=0,held=false,down=null;const let_go=()=>{if(!down)return;clearTimeout(hold);down.classList.remove('held');down=null};
+document.addEventListener('pointerdown',e=>{held=false;let_go();const c=e.target.closest('[data-hold]');if(!c||e.target.closest('.dots,.hear'))return;const x=e.clientX,y=e.clientY;(down=c).classList.add('held');
   hold=setTimeout(()=>{held=true;let_go();A.phone.touch('long');K.more(A.books.find(b=>b.id===c.dataset.hold),x-40,y+14)},430)});
 for(const t of['pointerup','pointercancel','scroll'])document.addEventListener(t,let_go,true);
 document.addEventListener('click',e=>{if(held){held=false;e.preventDefault();e.stopImmediatePropagation()}},true);

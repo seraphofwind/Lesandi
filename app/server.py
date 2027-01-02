@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import store, speech, books, packs
+from mine import ASK, library
 WEB = os.path.join(store.ROOT, 'app', 'web'); PORT = 4877; E = speech.E
 window = None; tasks = {}; page_lock = threading.Lock(); _pdf = {}
 
@@ -78,7 +79,7 @@ def tint(t):
 
 def api(method, parts, query, body):
     a = parts[0]; s = {**settings(), **(body.get('settings') or {})} if isinstance(body, dict) else settings()
-    if a == 'state': return dict(books=store.all_books(), settings=settings(), voices=speech.listed(), packs=packs.status(), presets=store.get('presets', {}), days=store.q('select day,seconds,words from days order by day desc limit 400'), fresh=not store.q('select 1 from books limit 1'))
+    if a == 'state': return dict(library(), settings=settings(), voices=speech.listed(), packs=packs.status(), presets=store.get('presets', {}), days=store.q('select day,seconds,words from days order by day desc limit 400'), fresh=not store.q('select 1 from books limit 1'))
     if a == 'status': return dict(E.status(), tasks=list(tasks.values()))
     if a == 'packs':                                                   # voices are downloaded from their makers
         if body.get('cancel'): packs.cancel(); return {}
@@ -87,12 +88,15 @@ def api(method, parts, query, body):
             if (tasks.get('voices') or dict(done=True))['done']: E.sleep(); task('voices', lambda tell: packs.install(body['install'], tell, E.sleep))['kind'] = body['install']
             return {}
         return packs.status()
+    if a in ASK: return ASK[a](body)
+    if a == 'link': import link; return link.api(body, task)
+    if a == 'store': import bookstore; return bookstore.api(parts[1:], body, task)
     if a == 'fonts': return fonts()
     if a == 'settings': store.put('settings', body); return {}
     if a == 'presets': store.put('presets', body); return {}
     if a == 'pick':
         import webview
-        D = webview.FileDialog; r = window.create_file_dialog(D.FOLDER) if body.get('folder') else window.create_file_dialog(D.OPEN, allow_multiple=True, file_types=('Books and notes (*.pdf;*.epub;*.md;*.txt)',))
+        D = webview.FileDialog; r = window.create_file_dialog(D.FOLDER) if body.get('folder') else window.create_file_dialog(D.OPEN, allow_multiple=True, file_types=('Books and notes (*.pdf;*.epub;*.docx;*.fb2;*.mobi;*.html;*.htm;*.md;*.txt)',))
         return add_paths(list(r)) if r else dict(cancelled=True)
     if a == 'add': return add_paths(body['paths'])
     if a == 'paste':
@@ -102,7 +106,11 @@ def api(method, parts, query, body):
     if a == 'book':
         b = parts[1]
         if len(parts) == 2:
-            if method == 'DELETE': E.pause(all(p['paused'] for p in E.queue), b); store.remove(b); return {}
+            if method == 'DELETE':                                     # first into the trash, and from there for good
+                E.pause(all(p['paused'] for p in E.queue), b)
+                if (store.meta(b) or {}).get('gone'): store.remove(b)
+                else: store.patch(b, gone=time.time())
+                return {}
             if method == 'POST': return store.patch(b, **body)
             store.refresh(b); m = store.patch(b, opened=time.time())
             if m['kind'] == 'pdf' and 'starts' not in m: m = store.starts(b)
@@ -147,7 +155,11 @@ def api(method, parts, query, body):
             import subprocess; subprocess.Popen(['explorer', '/select,', store.q('select path from books where id=?', b)[0][0]]); return {}
     if a == 'exports': os.startfile(os.path.join(store.DATA, 'exports')); return {}
     if a == 'listened':
-        d = time.strftime('%Y-%m-%d'); store.q('insert into days values(?,?,?) on conflict(day) do update set seconds=seconds+excluded.seconds, words=words+excluded.words', d, body['seconds'], body['words']); return {}
+        d = time.strftime('%Y-%m-%d'); store.q('insert into days values(?,?,?) on conflict(day) do update set seconds=seconds+excluded.seconds, words=words+excluded.words', d, body['seconds'], body['words'])
+        store.q('insert into heard values(?,?,?,?,?,?,?) on conflict(day,hour,book,voice) do update set seconds=seconds+excluded.seconds, words=words+excluded.words, sound=sound+excluded.sound', d, time.localtime().tm_hour, body['book'], body['voice'], body['seconds'], body['words'], body['sound']); return {}
+    if a == 'stats':
+        by = lambda k: store.q(f'select {k}, sum(seconds) from heard group by {k} order by 2 desc')
+        return dict(all=store.q('select total(seconds), total(words), count(*) from days')[0], saved=store.q('select total(sound - seconds) from heard')[0][0], hours=by('hour'), books=by('book'), voices=by('voice'))
     if a == 'pause': E.pause(body['paused'], body.get('drop')); return E.status()
     if a == 'sleep': E.pause(); E.wanted = []; threading.Thread(target=E.sleep, daemon=True).start(); return {}
     if a == 'voice':
@@ -169,7 +181,7 @@ def api(method, parts, query, body):
             if not os.path.exists(f): return r
             store.put('myvoices', store.get('myvoices', []) + [dict(id=i, name=body.get('name') or 'My voice', about=body['desc'], engine='vox', group='Made by you', ref=f)]); return dict(id=i)
         if parts[1] == 'clip':                                         # a narrator that sounds like a clip
-            p = next((p for p in ('human', 'studio', 'max') if packs.have(p)), None); lang = body.get('lang') if body.get('lang') in speech.NARRATORS else 'en'; c = os.path.join(store.DATA, 'voices', re.sub(r'\W', '', body['clip']) + '.wav')
+            p = next((p for p in ('human', 'studio') if packs.have(p)), None); lang = body.get('lang') if body.get('lang') in speech.NARRATORS else 'en'; c = os.path.join(store.DATA, 'voices', re.sub(r'\W', '', body['clip']) + '.wav')
             if not p: return dict(error='This voice is not downloaded yet. Open Options, Voice, Get voices.')
             i = re.sub('clip$', '', re.sub(r'\W', '', body['clip'])); f = os.path.join(store.DATA, 'voices', i + '.wav'); big = next((x for x in speech.BIG if x[4] == p), None)
             r = E.special(dict(key=i, op='clone', voice=dict(engine='big' if big else 'vox', model=big and big[2], pack=p, ref=c, lang=lang), text=speech.NARRATORS[lang], out=f), 900)
@@ -222,6 +234,8 @@ class H(BaseHTTPRequestHandler):
                 if parts[1:] == ['voice', 'file']: r = clip(self.rfile, n)
                 else: r = api(self.command, parts[1:], query, json.loads(self.rfile.read(n)) if n else {})
                 return self.send(200 if r is not None else 404, json.dumps(r).encode(), 'application/json', [('Cache-Control', 'no-store')])
+            if parts[0] == 'art' and len(parts) == 2:                  # a painting for a cover in the bookstore
+                import bookstore; d = bookstore.painting(parts[1]); return self.send(200 if d else 404, d or b'', 'image/webp', [('Cache-Control', 'max-age=604800')])
             if parts[0] == 'page': return self.send(200, page_png(re.sub(r'\W', '', parts[1]), int(parts[2]), min(int(query['w'][0]), 2600)), 'image/png', [('Cache-Control', 'max-age=86400')])
             if parts[0] == 'audio': f = os.path.join(speech.AUDIO, os.path.basename(parts[1]))
             elif parts[0] == 'cover': f = os.path.join(store.DATA, 'covers', os.path.basename(parts[1]))
@@ -243,6 +257,7 @@ class H(BaseHTTPRequestHandler):
 
 
 def serve():
+    if (store.get('link') or {}).get('on'): import link; link.start()
     s = ThreadingHTTPServer(('127.0.0.1', PORT), H); s.daemon_threads = True; threading.Thread(target=s.serve_forever, daemon=True).start(); return s
 
 

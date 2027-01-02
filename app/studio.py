@@ -1,4 +1,4 @@
-"""The studio voices: Fish Audio S2 Pro and Drama 3, run by llama.cpp as its own program, on any graphics card. What does not fit on the card stays in the computer's memory.
+"""The studio voices: Fish Audio S2 Pro, run by llama.cpp as its own program, on any graphics card. What does not fit on the card stays in the computer's memory.
 Reads and answers the same JSON lines as engine.py, which listens back and times the words."""
 import base64, ctypes, io, json, os, secrets, socket, subprocess, time, urllib.error, urllib.request
 os.environ.update(CUDA_VISIBLE_DEVICES='-1', HIP_VISIBLE_DEVICES='-1')      # listening back stays on the processor: PyTorch on the card makes the big model a third slower

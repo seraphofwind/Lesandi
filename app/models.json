@@ -1,9 +1,6 @@
 {
 "llama": {"url": "https://github.com/ggml-org/llama.cpp/releases/download/b13893/llama-b13893-bin-win-vulkan-x64.zip", "files": [
   ["llama.zip", 31272679, "90d733d15737958f1b200f20464428cb27a81f02ca54c6caade8c75b407544c1"]]},
-"drama": {"repo": "LattifAI/Drama-3-GGUF", "rev": "d29e871a09fbf4eb5250a509dfcda69537877967", "files": [
-  ["voice.gguf", 2171976224, "db560d3c5ff124a19b188f8b4eea2775ef340f8322daa1247751cdb019bd54b5", "mmproj-drama3-q8_0.gguf"],
-  ["model.gguf", 17337111936, "1b17612adea1d2b70e3608c4d3f6da5b51490703b28e5541d337432d8ac361f7", "drama3-4bpw-k256.gguf"]]},
 "s2": {"repo": "ggml-org/s2-pro-GGUF", "rev": "9328989ae2daa49da5ae2da76d63c75a06f26c25", "files": [
   ["voice.gguf", 2045798720, "ecb53fd8d0ca3df51b92983bbb5b69da2589a1e30dceb3da02dd5c04f16ab883", "mmproj-s2-pro-BF16.gguf"],
   ["model.gguf", 4290962464, "b7dc9183a192b2a0314d938fa7ead37ed8527fd55800d213681a8fdd07be21d6", "s2-pro-Q8_0.gguf"]]},
@@ -11,6 +8,9 @@
   ["kitten_tts_2_nano_en.onnx", 17364795, "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e"],
   ["voices_en.npz", 5224846, "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e"],
   ["vocab.json", 1313, "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046"]]},
+"phone": {"repo": "onnx-community/Kokoro-82M-v1.0-ONNX-timestamped", "rev": "dd4401a9add81ac692d20e240d22ec9dda82cc29", "files": [
+  ["model.onnx", 92361055, "c0c02b3299fd97c34ea92a98e6d41eaa1a739c8f77bf685aac34bd7b34c1132c", "onnx/model_quantized.onnx"],
+  ["tokenizer.json", 3497, "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"]]},
 "VoxCPM2": {"repo": "openbmb/VoxCPM2", "rev": "7936080b41163874f38610f46f438e2c0757f9fd", "files": [
   ["audiovae.pth", 376951122, "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1"],
   ["config.json", 4336, "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c"],

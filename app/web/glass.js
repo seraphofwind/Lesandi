@@ -37,3 +37,28 @@ export function slide(key,el){const q=el?.getBoundingClientRect(),p=was[key];was
 /* Covers lean toward the mouse and catch the light. */
 addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.hero')?.querySelector('.cover');if(!c||!moving())return;const q=c.parentNode.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-q.left)/q.width)),y=Math.min(1,Math.max(0,(e.clientY-q.top)/q.height));
   c.style.setProperty('--tx',(x-.5).toFixed(3));c.style.setProperty('--ty',(y-.5).toFixed(3))},{passive:true});
+/* ---------- the sound bars under the mouse ---------- */
+/* A value on a spring that never swings past its goal: response is how many seconds it takes. */
+const coil=response=>{const k=(2*Math.PI/response)**2,c=4*Math.PI/response;return{at:0,v:0,to:0,step(dt){this.v+=((this.to-this.at)*k-this.v*c)*dt;this.at+=this.v*dt},still(e){return Math.abs(this.to-this.at)<e&&Math.abs(this.v)<e*20}}};
+/* A soft light follows the mouse, and the bars near it take a little of the color and rise by a hair. The row keeps its shape. */
+export function swell(w){
+  if(w.onpointermove)return;
+  const veil=w.previousElementSibling,light=veil.firstChild,x=coil(.18),s=coil(.45),WIDE=21,up=new Set;let raf=0,t=0,W=1,H=1,X=0,Y=0,bars=[];
+  const frame=now=>{
+    let dt=Math.min(.04,(now-t)/1000);t=now;const soft=moving(),all=[x,s];
+    if(soft)for(;dt>0;dt-=.004)all.forEach(c=>c.step(Math.min(dt,.004)));else all.forEach(c=>{c.at=c.to;c.v=0});
+    if(bars[0]!==w.firstChild){bars=[...w.children];up.clear()}
+    const step=(W+2)/bars.length,near=new Set(up);for(let k=Math.max(0,Math.floor((x.at-WIDE*3)/step));k<bars.length&&k*step<x.at+WIDE*3;k++)near.add(k);
+    for(const k of near){
+      const d=(k+.5)*step-1-x.at,g=s.at*Math.exp(-d*d/(2*WIDE*WIDE)),b=bars[k].style;
+      if(Math.abs(g)<.008){b.transform='';b.removeProperty('--g');up.delete(k);continue}
+      up.add(k);b.setProperty('--g',Math.max(0,Math.min(1,g)).toFixed(3));
+      if(soft)b.transform=`scaleY(${(1+g*.12).toFixed(3)})`}
+    light.style.opacity=Math.max(0,Math.min(1,s.at)).toFixed(3);
+    light.style.transform=`translate3d(${(X+x.at).toFixed(1)}px,${(Y+H/2).toFixed(1)}px,0)`;
+    raf=0;if(!w.isConnected)return;
+    if(x.still(.05)&&s.still(.002)){if(!s.to){for(const k of up){bars[k].style.transform='';bars[k].style.removeProperty('--g')}up.clear();light.style.opacity=0;w.classList.remove('live')}return}
+    raf=requestAnimationFrame(frame)},
+  run=()=>{if(!raf){t=performance.now();raf=requestAnimationFrame(frame)}},
+  follow=e=>{if(e.pointerType==='touch')return;const q=w.getBoundingClientRect();W=q.width;H=q.height;X=w.offsetLeft;Y=w.offsetTop;x.to=e.clientX-q.left;if(!w.classList.contains('live')){w.classList.add('live');x.at=x.to;x.v=0}s.to=1;run()};
+  w.onpointerenter=w.onpointermove=follow;w.onpointerleave=()=>{s.to=0;run()}}

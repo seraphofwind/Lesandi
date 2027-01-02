@@ -27,9 +27,11 @@ export const OPTIONS = {
       R('cfg','Steadiness',2,1.4,3,.1,'','Lower is freer and livelier. Higher sticks closer to the narrator.')],
     'Pauses':[R('pauseSentence','After a sentence',.25,0,2,.05,'s'),R('pauseParagraph','After a paragraph',.6,0,4,.1,'s'),R('pauseHeading','After a heading',.9,0,4,.1,'s'),T('pauseScale','Shorter pauses at high speed',true)],
     'Playing':[T('autoNext','Go on to the next chapter',true),R('rewind','Step back when you resume',0,0,5,1,' sentences'),S('repeat','Repeat',0,{0:'Off',1:'Each sentence twice',2:'Each sentence three times',99:'Keep repeating this sentence'}),
-      R('ahead','Sentences made ahead',8,2,40,1),T('clickPlays','Click a word to read from there',true)]}},
+      R('ahead','Sentences made ahead',8,2,40,1),T('clickPlays','Click a word to read from there',true)],
+    'Your phone':[{k:'_link',l:'Make speech for my phone',t:'link'}]}},
   Skip:{icon:'skip',groups:{
-    'Leave out when reading aloud':[T('skipBrackets','Numbers in [brackets]',true,'Such as [12] or [4, 5]'),T('skipParens','Text in (round brackets)',false),T('skipUrls','Web addresses',true),T('skipHeadings','Headings',false)],
+    'Leave out when reading aloud':[T('skipEdges','Headers and footers',true,'Lines that repeat at the edge of every page, and page numbers'),T('skipBraces','Braces',true,'{text like this}'),T('skipCites','Citations',true,'(Smith, 2019) and [12]'),T('skipParens','Parentheses',false,'(text like this)'),T('skipBrackets','Brackets',true,'[text like this]'),
+      T('skipUrls','Web addresses',true,'URLs, such as www.example.org'),T('skipNotes','Footnotes',true,'Notes at the bottom of a page, and their numbers in the text'),T('skipTables','Tables',false,'Rows and columns'),T('skipHeadings','Headings',false,'Titles of chapters and parts')],
     'Say it my way':[{k:'pronounce',l:'Words and how to say them',d:{},t:'pairs',help:'Example: Kahneman becomes Kah-nuh-mun'}]}},
   Text:{icon:'text',groups:{
     'Letters':[{k:'font',l:'Font',d:'Lexend',t:'font'},R('size','Text size',22,12,64,1,'px'),R('weight','Thickness',400,300,800,50),T('bionic','Bold start of each word',false,'The first letters act as an anchor for the eye.')],
@@ -37,6 +39,7 @@ export const OPTIONS = {
     'Shape':[S('fill','Text fills','full',{full:'The whole screen',wide:'Most of the screen',line:'A narrow column'}),R('width','Column width',38,18,90,1,' letters','Used when the text fills a narrow column.'),S('align','Alignment','left',{left:'Left',justify:'Even edges',center:'Center'}),T('hyphens','Split long words at line ends',false),R('headSize','Heading size',1.35,1,2.5,.05,'x'),T('upper','ALL CAPITALS',false)]}},
   Colors:{icon:'color',groups:{
     'Theme':[{k:'theme',l:'Theme',d:'Butter',t:'theme'},S('night','Evening theme','',{'':'Off',...Object.fromEntries(Object.keys(THEMES).map(k=>[k,k]))},'Switches by itself between 8 in the evening and 6 in the morning.')],
+    'Behind the library':[{k:'paintings',l:'Painting',d:{},t:'art',help:'Each theme remembers its own painting.'}],
     'Your own colors':[C('cBg','Background'),C('cInk','Text'),C('cHead','Headings'),C('cAccent','Buttons')],
     'Comfort':[S('glass','Glass','clear',{clear:'Clear',frost:'Frosted',off:'Solid'},'How much shows through the buttons and menus. Solid is easiest on a slow computer.'),R('tint','Warm tint',0,0,60,1,'%'),R('dim','Dim the screen',0,0,70,1,'%'),S('pageColor','PDF page colors','plain',{plain:'As printed',blend:'Match my theme',dark:'Inverted (night)'})]}},
   Focus:{icon:'focus',groups:{
@@ -49,7 +52,7 @@ export const OPTIONS = {
     'Reading view':[R('zoom','Page zoom',100,25,300,5,'%','For original PDF pages. Also Ctrl and the mouse wheel.'),S('follow','Keep the voice','upper',{upper:'In the upper third',center:'In the middle',off:'Do not scroll for me'}),T('smooth','Smooth scrolling',true),R('autoSpeed','Auto Scroll speed',40,5,250,5,' px/s','Start it from the three dots, or press A.'),T('scrollbar','Show the scroll bar',true)],
     'Buttons at the top':[T('barHide','Hide them when the mouse rests',false),T('tb_contents','Chapters',true),T('tb_bare','Eye: show only the book',true),T('tb_full','Full screen',true),T('tb_search','Search',true),T('tb_marks','Bookmarks',true,'Anything you turn off here moves into the three dots.'),T('showPct','Show how much of the book you have read',false)],
     'Player':[S('player','Size','full',{full:'Full',small:'Small'}),S('playerHide','When the mouse rests','wake',{wake:'Hide the player',always:'Keep the player open'},'Move the mouse to bring it back. While the voice reads it comes back faintly, and a click opens it fully.'),R('playerDelay','Hide it after',3.5,1,20,.5,'s'),R('playerFaint','How visible when faint',62,15,100,1,'%'),S('playerPos','Place','bottom',{bottom:'At the bottom',top:'At the top'}),T('showTime','Show time left',true)],
-    'App':[S('lang','Language','is',LANGS,'Tungumál · Språk · Kieli · 语言 · Language'),R('ui','Size of buttons and menus',100,80,150,5,'%'),T('motion','Animations',true)],
+    'App':[S('lang','Language','en',LANGS,'Tungumál · Språk · Kieli · 语言 · Language'),R('ui','Size of buttons and menus',100,80,150,5,'%'),T('motion','Animations',true)],
     'Library':[S('libView','Show books as','covers',{covers:'Covers',list:'List'}),R('coverSize','Cover size',168,110,300,4,'px')],
     'Computer':[R('sleepAfter','Free graphics memory after',10,0,60,1,' min idle','The human voices use about 7 GB. 0 keeps them ready all the time.'),R('cacheGb','Space for saved speech',8,1,60,1,' GB')]}},
   Keys:{icon:'keys',groups:{'Keyboard shortcuts':[{k:'keys',l:'Click a shortcut, then press the new key',d:{play:'Space',next:'ArrowRight',prev:'ArrowLeft',nextPara:'Ctrl+ArrowRight',prevPara:'Ctrl+ArrowLeft',nextChap:'Ctrl+ArrowDown',prevChap:'Ctrl+ArrowUp',faster:'ArrowUp',slower:'ArrowDown',again:'KeyR',bookmark:'KeyB',search:'Ctrl+KeyF',bigger:'Ctrl+Equal',smaller:'Ctrl+Minus',view:'KeyV',width:'KeyW',bare:'KeyH',auto:'KeyA',contents:'KeyC',options:'KeyO',find:'KeyG',full:'F11',home:'Escape'},t:'keys'}]}},

@@ -99,17 +99,18 @@ VOICES = [B('warm_man', 'Arthur', 'Warm man, calm and deep', engine='vox', group
           B('zm_yunxi', 'Yunxi', 'Man', engine='kokoro', lang='zh', kname='zm_yunxi', group='Chinese'),
           B('zm_yunxia', 'Yunxia', 'Young boy', engine='kokoro', lang='zh', kname='zm_yunxia', group='Chinese'),
           B('zm_yunyang', 'Yunyang', 'Man', engine='kokoro', lang='zh', kname='zm_yunyang', group='Chinese')]
-BIG = (('mx_', 'Max', 'drama', 'Studio Max', 'max'), ('st_', 'Studio', 's2', 'Studio', 'studio'))      # the same narrators, spoken by the strongest models: see studio.py
+BIG = (('st_', 'Studio', 's2', 'Studio', 'studio'),)      # the same narrators, spoken by a stronger model: see studio.py
 if packs.EDITION != 'phone':
     VOICES += [dict(v, id=i + v['id'], name=f"{v['name']} {n}", engine='big', model=m, group=v['group'].replace('Most human', g)) for i, n, m, g, _ in BIG for v in VOICES if v['engine'] == 'vox']
+    VOICES.insert(next(i for i, v in enumerate(VOICES) if v['engine'] == 'kokoro'), B('small_sebastian', 'Sebastian', 'A small copy: British man, deep and elegant', engine='copy', kname='bm_sebastian', group='Small copy of Sebastian'))      # the phone has him as well: see phone.py
 if packs.EDITION in ('small', 'phone'):
     VOICES += [B('tiny_' + k, n, d, engine='tiny', kname=k, group='Small and light') for k, n, d in zip(packs.SMALL, ('Vincent', 'Otis', 'Danny', 'Max', 'Eleanor', 'Martha', 'Serena', 'Iris', 'Hope', 'Edith'),
                ('Quiet man, like a museum guide', 'Deep, rumbling man', 'Cheerful man', 'Lively, energetic man', 'Serious woman, like a historian', 'Experienced woman, like a radio host', 'Gentle, calm woman', 'Quiet woman, like a museum guide', 'Soothing, kind woman', 'Soft older woman'))]
 HELLO = dict(en='Hello. I can read your books to you, one clear sentence at a time.', **{'is': 'Halló. Ég get lesið bækurnar þínar fyrir þig, eina skýra setningu í einu.'},
              nb='Hei. Jeg kan lese bøkene dine for deg, én tydelig setning om gangen.', fi='Hei. Voin lukea kirjasi sinulle, yhden selkeän virkkeen kerrallaan.', zh='你好。我可以为你朗读书籍，一句一句，清清楚楚。')
 for v in VOICES:
-    v['pack'] = dict(vox='human', tiny='tiny').get(v['engine']) or dict(drama='max', s2='studio').get(v.get('model')) or v.get('lang') or 'quick'      # which download it belongs to
-    v['mb'] = packs.weight(dict(vox='VoxCPM2', kokoro='kokoro', tiny='tiny', big=v.get('model')).get(v['engine']) or v['lang'], v.get('model', ''))
+    v['pack'] = dict(vox='human', tiny='tiny', copy='sebastian').get(v['engine']) or dict(s2='studio').get(v.get('model')) or v.get('lang') or 'quick'      # which download it belongs to
+    v['mb'] = packs.weight(dict(vox='VoxCPM2', kokoro='kokoro', tiny='tiny', copy='phone', big=v.get('model')).get(v['engine']) or v['lang'], v.get('model', ''))
 
 
 def voices():
@@ -120,10 +121,10 @@ def listed():
     P = packs.status(); return sorted(voices(), key=lambda v: (v['group'] != 'Made by you', v['pack'] not in P['have'] and v['id'] not in P['own'], P['fit'].get(v['pack'], 'good') != 'good'))
 def spec(vid):
     v = next((x for x in voices() if x['id'] == vid), VOICES[0])
-    if v['engine'] == 'kokoro': return dict(engine='kokoro', id=v['id'], name=v['kname'], pack=v['pack'], lang=v.get('lang', 'en'))
+    if v['engine'] in ('kokoro', 'phonon', 'supertonic', 'copy'): return dict(engine=v['engine'], id=v['id'], name=v['kname'], pack=v['pack'], lang=v.get('lang', 'en'))
     if v['engine'] == 'tiny': return dict(engine='tiny', id=v['id'], name=v['kname'], pack=v['pack'], lang='en')
     if v['engine'] == 'piper': return dict(engine='piper', id=v['id'], model=v['model'], sid=v['sid'], pack=v['pack'], lang=v['lang'])
-    return dict(engine=v['engine'], model=v.get('model'), pack=v['pack'], ref=v.get('ref') or os.path.join(ROOT, 'app', 'voices', re.sub('^(mx|st)_', '', v['id']) + '.wav'), text=NARRATORS[v.get('lang', 'en')], lang=v.get('lang', 'en'), **(dict(clip=v['clip']) if v.get('clip') else {}))
+    return dict(engine=v['engine'], model=v.get('model'), pack=v['pack'], ref=v.get('ref') or os.path.join(ROOT, 'app', 'voices', re.sub('^st_', '', v['id']) + '.wav'), text=NARRATORS[v.get('lang', 'en')], lang=v.get('lang', 'en'), **(dict(clip=v['clip']) if v.get('clip') else {}))
 
 
 STORY = 20                                                          # the Voice quality that reads whole paragraphs
@@ -153,7 +154,7 @@ def job(b, sec, c, s):
     if not S or c >= len(S['chunks']): return None
     def say(c):
         p, a, e = S['chunks'][c]; para = S['paras'][p]
-        return [] if s.get('skipHeadings') and para['k'] == 'h' else [(a + i, w) for i, w in books.spoken([w[0] for w in para['w'][a:e]], s)]
+        return [] if s.get('skipHeadings') and para['k'] == 'h' else [(a + i, w) for i, w in books.spoken([w[0] for w in para['w'][a:e]], s, para, a)]
     me = say(c)
     if not me: return None
     v = spec(s.get('voice')); steps = int(s.get('steps', 10)) if v['engine'] == 'vox' else 0; cfg = float(s.get('cfg', 2.0)) if v['engine'] == 'vox' else 0
@@ -172,7 +173,7 @@ def ready(key):
     except (OSError, ValueError): return None
 
 
-SCRIPT = dict(tiny='tiny.py', big='studio.py')                                       # the program that speaks each kind of voice; engine.py does the rest
+SCRIPT = dict(tiny='tiny.py', copy='copied.py', big='studio.py')                   # the program that speaks each kind of voice; engine.py does the rest
 class Engine:
     def __init__(self):
         self.p = self.script = None; self.cv = threading.Condition(); self.wanted = []; self.extra = []; self.failed = {}; self.queue = []; self.soon = False; self.pace = 4.
@@ -301,7 +302,8 @@ class Engine:
 
 def sig(s):
     """The options that change the sound itself. Prepared speech fits only while these stay the same."""
-    return json.dumps([s.get('voice', 'warm_man'), int(s.get('steps', 10)), float(s.get('cfg', 2.0)), s.get('pronounce') or {}] + [bool(s.get(k)) for k in ('skipBrackets', 'skipParens', 'skipUrls', 'skipHeadings')])
+    new = {k: s[k] for k, usual in dict(skipEdges=True, skipBraces=True, skipCites=True, skipNotes=True, skipTables=False).items() if s.get(k, usual) != usual}
+    return json.dumps([s.get('voice', 'warm_man'), int(s.get('steps', 10)), float(s.get('cfg', 2.0)), s.get('pronounce') or {}] + [bool(s.get(k)) for k in ('skipBrackets', 'skipParens', 'skipUrls', 'skipHeadings')] + ([new] if new else []))
 
 
 _awake = [None]

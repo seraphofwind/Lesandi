@@ -1,11 +1,13 @@
 """The phone's bigger voices: Kokoro and Piper, without PyTorch. Reads and answers the same JSON lines as engine.py.
 Both models know how long each sound lasts, so the time of every word comes from the voice itself."""
-import json, os, re, sys
+import functools, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, onnxruntime as ort
+import numpy as np
 import tiny
-from tiny import ESPEAK, SR
-MODELS = os.path.dirname(tiny.M); net = {}; LATE = dict(kokoro=.05, piper=.015)      # measured against wav2vec2
+from tiny import ESPEAK, SR, british, session
+from sound import letters, quick, timed
+import computer
+MODELS = os.path.dirname(tiny.M); net = {}; LATE = .015      # measured against wav2vec2
 
 
 def load(key, make):
@@ -14,30 +16,11 @@ def load(key, make):
     return net[key]
 
 
-def session(model):
-    o = ort.SessionOptions(); o.intra_op_num_threads = 4; return ort.InferenceSession(model, o, providers=['CPUExecutionProvider'])
-
-
-def timed(text, model, into, sizes, spread):
-    """Speech for a list of (character, number of its word), and the time of each word."""
-    ids, who = into(text); w, n = model(ids); w = np.nan_to_num(np.ravel(w)).clip(-1, 1); at = np.concatenate([[0], np.cumsum(np.ravel(n))]); at = at * (len(w) / max(at[-1], 1)) / sizes; times = {}
-    for k, i in enumerate(who):
-        if i >= 0: times[i] = (times.get(i, (at[k],))[0], at[k + 1])
-    return spread(w), [(i, *t) for i, t in times.items()]
-
-
-def letters(units, gap):
-    return [(c, w) for i, (a, s, b) in units for text, w in ((a, -1), (s, i), (b, -1), (gap, -1)) for c in text]
+@functools.cache
+def letter_ids(path): return json.load(open(path, encoding='utf8'))['model']['vocab']
 
 
 # ---------- Kokoro: English and Chinese ----------
-def british(text):
-    """eSpeak's British sounds in the alphabet the voices learned, as in misaki (Apache-2.0)."""
-    ESPEAK.espeak_SetVoiceByName(b'en-gb'); keep = tiny.SOUNDS
-    try: tiny.SOUNDS = [('e^ə', 'ɛː'), ('ə^ʊ', 'Q')] + [x for x in keep if x[0] not in ('ɜːɹ', 'ɜː', 'ɪə', 'ː', 'o^ʊ')] + [('iə', 'ɪə')]; return tiny.sounds(text)
-    finally: tiny.SOUNDS = keep; ESPEAK.espeak_SetVoiceByName(b'en-us')
-
-
 MARKS = str.maketrans('，、。．！？；：（）《》「」『』【】', ',,..!?;:()“”“”“”“”'); HAN = re.compile('[\u3400-\u9fff]+')
 def chinese(words, ids):
     """Every character is a word here. Groups of characters that belong together are said without a space between them."""
@@ -67,12 +50,12 @@ def chinese(words, ids):
 
 def kokoro(j):
     v = j['voice']; zh = v['lang'] == 'zh'; home = os.path.join(MODELS, 'kokoro')
-    m, ids = load('kokoro', lambda: (session(os.path.join(home, 'model.onnx')), json.load(open(os.path.join(home, 'tokenizer.json'), encoding='utf8'))['model']['vocab']))
-    pack = np.fromfile(os.path.join(MODELS, 'zh' if zh else 'kokoro/voices', v['name'] + '.bin'), np.float32).reshape(-1, 1, 256)
-    def into(text): L = [(ids[c], w) for c, w in text if c in ids]; return [0] + [x for x, _ in L] + [0], [-1] + [w for _, w in L] + [-1]
-    model = lambda x: m.run(['waveform', 'durations'], dict(input_ids=np.array([x], np.int64), style=pack[min(len(x) - 2, len(pack)) - 1], speed=np.ones(1, np.float32)))
-    say = (lambda w: chinese(w, ids)) if zh else lambda w: tiny.spell(w, british if v['name'][0] == 'b' else tiny.sounds, ids)
-    return tiny.say(j, say, lambda units, _: timed(letters(units, '' if zh else ' '), model, into, SR, lambda w: w), LATE['kokoro'])
+    ids = letter_ids(os.path.join(home, 'tokenizer.json')); gap = '' if zh else ' '
+    pack = np.fromfile(os.path.join(MODELS, 'zh' if zh else 'kokoro/voices' if v['name'] == 'bm_sebastian' else 'quick_voices', v['name'] + '.bin'), np.float32).reshape(-1, 1, 256)
+    units = chinese(j['words'], ids) if zh else tiny.spell(j['words'], british if v['name'][0] == 'b' else tiny.sounds, ids)
+    r = computer.say(j['out'], units, pack, gap)
+    if r: net.clear(); return r                                        # the computer made it, so the phone's own model can rest
+    return quick(j['out'], units, load('kokoro', lambda: session(os.path.join(home, 'model.onnx'))), ids, pack, gap)
 
 
 # ---------- Piper: Icelandic, Norwegian and Finnish ----------
@@ -124,8 +107,23 @@ def piper(j):
     def spread(w):
         """The saved sound needs 24,000 points a second."""
         n = round(len(w) * SR / rate); s = np.fft.rfft(w); k = np.zeros(n // 2 + 1, s.dtype); k[:min(len(s), len(k))] = s[:len(k)]; return (np.fft.irfft(k, n) * (n / len(w))).astype(np.float32)
-    try: return tiny.say(j, lambda w: tiny.spell(w, sounds, ids, False), lambda units, _: timed(letters(units, ' '), model, into, rate, spread), LATE['piper'])
+    try: return tiny.say(j, lambda w: tiny.spell(w, sounds, ids, False), lambda units, _: timed(letters(units, ' '), model, into, rate, spread), LATE)
     finally: ESPEAK.espeak_SetVoiceByName(b'en-us')
 
 
-if __name__ == '__main__': tiny.serve(lambda j: dict(kokoro=kokoro, piper=piper, tiny=tiny.say)[j['voice']['engine']](j))
+def natural(j):
+    import phonon
+    home = os.path.join(MODELS, 'phonon'); return phonon.say(j, load('phonon', lambda: phonon.Model(home)), os.path.join(MODELS, 'phonon_voices'))
+
+
+def supertonic(j):
+    import phonon, supertonic
+    v = j['voice']; m = load('supertonic', lambda: supertonic.Model(os.path.join(MODELS, 'supertonic')))
+    def spell(words):                                                   # the small voice that gives the word times speaks English, but it says the sounds of the book's language
+        ESPEAK.espeak_SetVoiceByName(v['lang'].encode())
+        try: return tiny.spell(words, years=False)
+        finally: ESPEAK.espeak_SetVoiceByName(b'en-us')
+    return phonon.over(j, lambda text, seed: m.speak(text, v['name'], v['lang'], seed), spell)
+
+
+if __name__ == '__main__': tiny.serve(lambda j: dict(kokoro=kokoro, piper=piper, phonon=natural, supertonic=supertonic, tiny=tiny.say)[j['voice']['engine']](j))

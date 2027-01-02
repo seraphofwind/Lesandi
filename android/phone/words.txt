@@ -1,5 +1,4 @@
 How much shows through the buttons and menus. Solid is easiest on a slow computer.|How much shows through the buttons and menus. Solid is easiest on a slow phone.|Hve mikið sést í gegnum hnappa og valmyndir. Ógegnsætt er léttast fyrir hægan síma.|Hvor mye som synes gjennom knapper og menyer. Ugjennomsiktig er lettest for en treg telefon.|Kuinka paljon painikkeiden ja valikoiden läpi näkyy. Umpinainen on kevyin hitaalle puhelimelle.|按钮和菜单的透明程度。较慢的手机适合选择不透明。
-leaves Lesandi, with its bookmarks and notes. The file on your computer stays where it is.|goes to the trash, with its bookmarks and notes. You can bring it back from there.|fer í ruslakistuna ásamt bókamerkjum og glósum. Þú getur endurheimt hana þaðan.|legges i papirkurven med bokmerker og notater. Du kan hente den tilbake derfra.|siirtyy roskakoriin kirjanmerkkeineen ja muistiinpanoineen. Voit palauttaa sen sieltä.|将移到回收站，包括书签和笔记。你可以从那里恢复。
 Preparing started. Keep Lesandi open. You can make its window small.|Preparing started. It goes on while you use other apps.|Undirbúningur er hafinn. Hann heldur áfram á meðan þú notar önnur forrit.|Klargjøringen har startet. Den fortsetter mens du bruker andre apper.|Valmistelu alkoi. Se jatkuu, vaikka käytät muita sovelluksia.|已开始准备。你使用其他应用时也会继续。
 and saves it. After that, listening needs almost nothing from your graphics card, at any speed.|and saves it. After that, listening uses very little battery, at any speed.|og vistar það. Eftir það notar hlustun mjög lítið rafmagn, á hvaða hraða sem er.|og lagrer den. Etter det bruker lyttingen svært lite batteri, uansett hastighet.|ja tallentaa sen. Sen jälkeen kuuntelu kuluttaa hyvin vähän akkua millä tahansa nopeudella.|并保存下来。之后无论以什么速度收听，都只消耗很少的电量。
 ready. Your graphics card is free again.|ready. You can listen to it now.
@@ -22,85 +21,29 @@ Free graphics memory after|Let the voice rest after|Láta röddina hvílast efti
 The human voices use about 7 GB. 0 keeps them ready all the time.|It saves battery. 0 keeps the voice ready all the time.|Það sparar rafmagn. 0 heldur röddinni alltaf tilbúinni.|Det sparer batteri. 0 holder stemmen klar hele tiden.|Se säästää akkua. 0 pitää äänen aina valmiina.|可以省电。设为 0 时语音始终保持就绪。
 Start it from the three dots, or press A.|Start it from the three dots.|Byrjaðu úr punktunum þremur.|Start den fra de tre prikkene.|Käynnistä kolmesta pisteestä.|从三个点的菜单中启动。
 Save all options under a name, and switch in one click|Save all options under a name, and switch in one touch|Vistaðu allar stillingar undir nafni og skiptu með einni snertingu|Lagre alle valg under et navn, og bytt med ett trykk|Tallenna kaikki asetukset nimellä ja vaihda yhdellä kosketuksella|将所有设置保存为一个名称，一触即可切换
+=>A.packs.have.includes(v.pack)|=>A.packs.lent?.includes(v.id)?true:A.packs.have.includes(v.pack)
+setPlaying(false);return toast(`The voice could not read|setPlaying(false);if(A.phone.away(r.error))return;return toast(`The voice could not read
 'Computer':[|'Battery and space':[
 |Battery and space|Rafmagn og pláss|Batteri og plass|Akku ja tila|电量与空间
 |Books|Bækur|Bøker|Kirjat|图书
 |Listening|Hlustun|Lytting|Kuuntelu|收听
-|Today|Í dag|I dag|Tänään|今天
 |Timer|Tímastillir|Timer|Ajastin|定时
-|Back|Til baka|Tilbake|Takaisin|返回
 |Back to the book|Aftur í bókina|Tilbake til boken|Takaisin kirjaan|返回图书
-|Text and colors|Texti og litir|Tekst og farger|Teksti ja värit|文字和颜色
-|All options|Allar stillingar|Alle innstillinger|Kaikki asetukset|全部设置
-|No books here yet.|Engar bækur hér ennþá.|Ingen bøker her ennå.|Täällä ei ole vielä kirjoja.|这里还没有图书。
 |When you start a book, you find it here.|Þegar þú byrjar á bók finnur þú hana hér.|Når du begynner på en bok, finner du den her.|Kun aloitat kirjan, löydät sen täältä.|开始读一本书后，就能在这里找到它。
 |No book with that name.|Engin bók með þessu nafni.|Ingen bok med det navnet.|Tällä nimellä ei löydy kirjaa.|没有这个名字的图书。
 |Lesandi reads it to you and lights up every sentence.|Lesandi les hana fyrir þig og lýsir upp hverja setningu.|Lesandi leser den for deg og lyser opp hver setning.|Lesandi lukee sen sinulle ja korostaa jokaisen virkkeen.|Lesandi 会读给你听，并点亮每一个句子。
 |Voices|Raddir|Stemmer|Äänet|声音
 |Menu|Valmynd|Meny|Valikko|菜单
-|Browse|Skoða|Bla|Selaa|浏览
 |More books|Fleiri bækur|Flere bøker|Lisää kirjoja|更多图书
-|To read|Ætla að lesa|Skal leses|Lukulista|想读
-|Read later|Lesa seinna|Les senere|Lue myöhemmin|稍后阅读
-|Take off To read|Taka af leslista|Fjern fra leselisten|Poista lukulistalta|从“想读”中移除
-|Ready to listen|Tilbúnar til hlustunar|Klare til lytting|Valmiina kuunneltavaksi|可立即收听
-|Your best rated|Þær bestu að þínu mati|Dine best vurderte|Parhaiksi arvioimasi|你评分最高的
-|Surprise me|Komdu mér á óvart|Overrask meg|Yllätä minut|随机选一本
-|Authors|Höfundar|Forfattere|Kirjailijat|作者
-|Unknown author|Óþekktur höfundur|Ukjent forfatter|Tuntematon kirjailija|未知作者
-|Collections|Söfn|Samlinger|Kokoelmat|书单
-|New collection|Nýtt safn|Ny samling|Uusi kokoelma|新建书单
-|Name of the collection|Nafn safnsins|Navn på samlingen|Kokoelman nimi|书单名称
-|Book series|Bókaflokkar|Bokserier|Kirjasarjat|丛书
-|Formats|Skráarsnið|Formater|Tiedostomuodot|格式
-|Formats and length|Skráarsnið og lengd|Format og lengde|Muoto ja pituus|格式与长度
-|Short and long books|Stuttar og langar bækur|Korte og lange bøker|Lyhyet ja pitkät kirjat|短篇与长篇
-|Under one hour|Undir einni klukkustund|Under én time|Alle tunti|不到 1 小时
-|1 to 5 hours|1 til 5 klukkustundir|1 til 5 timer|1–5 tuntia|1 到 5 小时
-|5 to 12 hours|5 til 12 klukkustundir|5 til 12 timer|5–12 tuntia|5 到 12 小时
-|Over 12 hours|Yfir 12 klukkustundir|Over 12 timer|Yli 12 tuntia|超过 12 小时
-|Word file|Word-skjal|Word-fil|Word-tiedosto|Word 文档
-|Web page|Vefsíða|Nettside|Verkkosivu|网页
-|1 book|1 bók|1 bok|1 kirja|1 本书
-|{} books|{} bækur|{} bøker|{} kirjaa|{} 本书
 |1 file|1 skrá|1 fil|1 tiedosto|1 个文件
 |{} files|{} skrár|{} filer|{} tiedostoa|{} 个文件
 |See all|Sjá allt|Se alle|Näytä kaikki|查看全部
 |Keep reading|Lesa áfram|Les videre|Jatka lukemista|继续阅读
 |Recently added|Nýlega bætt við|Nylig lagt til|Viimeksi lisätyt|最近添加
-|From your notes|Úr glósunum þínum|Fra notatene dine|Muistiinpanoistasi|来自你的笔记
-|Your notes|Glósurnar þínar|Notatene dine|Omat merkinnät|你的笔记
-|With a note|Með glósu|Med notat|Muistiinpanon kanssa|带笔记
-|All|Allt|Alle|Kaikki|全部
-|Save all as a file|Vista allt sem skrá|Lagre alt som en fil|Tallenna kaikki tiedostoksi|全部存为文件
-|Saved|Vistað|Lagret|Tallennettu|已保存
-|Go to this place|Fara á þennan stað|Gå til dette stedet|Siirry tähän kohtaan|前往此处
 |Share|Deila|Del|Jaa|分享
-|Hold a finger on words in a book, and choose a color. Everything you highlight stands here.|Haltu fingri á orðum í bók og veldu lit. Allt sem þú merkir birtist hér.|Hold en finger på ord i en bok, og velg en farge. Alt du markerer, finner du her.|Pidä sormea sanojen päällä kirjassa ja valitse väri. Kaikki korostamasi löytyy täältä.|在书中长按文字并选择颜色。你标记的内容都会显示在这里。
+|Hold a finger on words in a book and choose Highlight. Everything you highlight stands here.|Haltu fingri á orðum í bók og veldu Yfirstrika. Allt sem þú merkir birtist hér.|Hold en finger på ord i en bok og velg Uthev. Alt du markerer, finner du her.|Pidä sormea sanojen päällä kirjassa ja valitse Korosta. Kaikki korostamasi löytyy täältä.|在书中长按文字并选择“高亮”。你标记的内容都会显示在这里。
 |Open Bookmarks in a book to keep a place. You find it here again.|Opnaðu Bókamerki í bók til að geyma stað. Þú finnur hann aftur hér.|Åpne Bokmerker i en bok for å ta vare på et sted. Du finner det igjen her.|Avaa kirjassa Kirjanmerkit ja tallenna kohta. Löydät sen täältä uudelleen.|在书中打开“书签”保存位置。之后可在这里找到。
-|Your words|Orðin þín|Ordene dine|Sanasi|你的单词
-|Your word|Orðið þitt|Ordet ditt|Sanasi|你的单词
-|Look up an English word|Fletta upp ensku orði|Slå opp et engelsk ord|Hae englannin sana|查英文单词
-|Practice|Æfing|Øvelse|Harjoittelu|练习
-|Practice {} words|Æfa {} orð|Øv på {} ord|Harjoittele {} sanaa|练习 {} 个单词
-|Show the meaning|Sýna merkinguna|Vis betydningen|Näytä merkitys|显示释义
-|I knew it|Ég vissi það|Jeg kunne det|Tiesin sen|我认识
-|Not yet|Ekki enn|Ikke ennå|En vielä|还不认识
-|{} of {} known|{} af {} rétt|{} av {} riktige|{}/{} oikein|认识 {} 个，共 {} 个
-|You know them all.|Þú kannt þau öll.|Du kan alle.|Osaat ne kaikki.|你全都认识。
-|The others come back next time.|Hin koma aftur næst.|De andre kommer igjen neste gang.|Muut tulevat uudelleen ensi kerralla.|其余的下次再练。
-|Done|Lokið|Ferdig|Valmis|完成
-|What it means|Hvað það þýðir|Hva det betyr|Mitä se tarkoittaa|释义
-|This word is not in the dictionary.|Þetta orð er ekki í orðabókinni.|Dette ordet er ikke i ordboken.|Tätä sanaa ei ole sanakirjassa.|词典中没有这个词。
-|Keep this word|Geyma þetta orð|Ta vare på dette ordet|Tallenna tämä sana|收藏这个词
-|Forget this word|Gleyma þessu orði|Glem dette ordet|Unohda tämä sana|移除这个词
-|Where you met it|Þar sem þú sást það|Der du møtte det|Missä kohtasit sen|出处
-|Open the book there|Opna bókina þar|Åpne boken der|Avaa kirja siitä kohdasta|在书中打开
-|Hold a finger on a word in a book and choose the book with the A. You see what it means, and you can keep it here.|Haltu fingri á orði í bók og veldu bókina með A. Þú sérð hvað orðið þýðir og getur geymt það hér.|Hold en finger på et ord i en bok og velg boken med A. Du ser hva det betyr, og kan ta vare på det her.|Pidä sormea sanan päällä kirjassa ja valitse kirja, jossa on A. Näet sanan merkityksen ja voit tallentaa sen tänne.|在书中长按一个词，再点带 A 的书本图标。你会看到释义，并可把它收藏在这里。
-|noun|nafnorð|substantiv|substantiivi|名词
-|verb|sagnorð|verb|verbi|动词
-|adjective|lýsingarorð|adjektiv|adjektiivi|形容词
-|adverb|atviksorð|adverb|adverbi|副词
+|Hold a finger on a word in a book and choose Dictionary. You see what it means, and you can keep it here.|Haltu fingri á orði í bók og veldu Orðabók. Þú sérð hvað orðið þýðir og getur geymt það hér.|Hold en finger på et ord i en bok og velg Ordbok. Du ser hva det betyr, og kan ta vare på det her.|Pidä sormea sanan päällä kirjassa ja valitse Sanakirja. Näet sanan merkityksen ja voit tallentaa sen tänne.|在书中长按一个词并选择“词典”。你会看到它的意思，也可以把它保存在这里。
 |On this phone|Í símanum|På telefonen|Tässä puhelimessa|在此手机上
 |Found on this phone|Fannst í símanum|Funnet på telefonen|Löytyi puhelimesta|在手机上找到
 |Folders|Möppur|Mapper|Kansiot|文件夹
@@ -127,61 +70,57 @@ Save all options under a name, and switch in one click|Save all options under a 
 |{} books found on this phone|{} bækur fundust í símanum|{} bøker funnet på telefonen|{} kirjaa löytyi puhelimesta|在手机上找到 {} 本书
 |1 new book found on this phone|1 ný bók fannst í símanum|1 ny bok funnet på telefonen|1 uusi kirja löytyi puhelimesta|在手机上找到 1 本新书
 |{} new books found on this phone|{} nýjar bækur fundust í símanum|{} nye bøker funnet på telefonen|{} uutta kirjaa löytyi puhelimesta|在手机上找到 {} 本新书
-|Free books|Ókeypis bækur|Gratis bøker|Ilmaiset kirjat|免费图书
-|Getting the book|Sækir bókina|Henter boken|Haetaan kirjaa|正在获取图书
-|Great books that belong to everyone. Touch one and it comes to your library. This needs internet, once for each book. They come from Project Gutenberg.|Frábærar bækur sem tilheyra öllum. Snertu eina og hún kemur í safnið þitt. Það þarf nettengingu einu sinni fyrir hverja bók. Þær koma frá Project Gutenberg.|Gode bøker som tilhører alle. Trykk på en, så kommer den til biblioteket ditt. Det krever internett én gang for hver bok. De kommer fra Project Gutenberg.|Hienoja kirjoja, jotka kuuluvat kaikille. Kosketa kirjaa, niin se tulee kirjastoosi. Jokainen kirja tarvitsee internetin kerran. Kirjat tulevat Project Gutenbergistä.|属于所有人的好书。点一下即可加入你的书库。每本书只需联网一次。图书来自 Project Gutenberg。
-|Great novels|Miklar skáldsögur|Store romaner|Suuria romaaneja|经典小说
-|Love and family|Ást og fjölskylda|Kjærlighet og familie|Rakkaus ja perhe|爱情与家庭
-|Adventure|Ævintýri|Eventyr og spenning|Seikkailu|冒险
-|For all ages|Fyrir alla aldurshópa|For alle aldre|Kaikenikäisille|老少皆宜
-|Mystery and horror|Ráðgátur og hrollvekjur|Mysterier og grøss|Jännitys ja kauhu|悬疑与恐怖
-|Science fiction|Vísindaskáldskapur|Science fiction|Tieteiskirjat|科幻
-|Ideas and wisdom|Hugmyndir og viska|Ideer og visdom|Ajatuksia ja viisautta|思想与智慧
-|Old tales|Gamlar sögur|Gamle fortellinger|Vanhat tarinat|古老故事
-|Trash|Ruslakista|Papirkurv|Roskakori|回收站
-|Empty the trash|Tæma ruslakistuna|Tøm papirkurven|Tyhjennä roskakori|清空回收站
-|Empty the trash?|Tæma ruslakistuna?|Tømme papirkurven?|Tyhjennetäänkö roskakori?|清空回收站吗？
 |These books and their notes are deleted for good. Files that Lesandi found in your own folders stay where they are.|Þessum bókum og glósum þeirra verður eytt fyrir fullt og allt. Skrár sem Lesandi fann í þínum eigin möppum verða áfram á sínum stað.|Disse bøkene og notatene deres slettes for godt. Filer som Lesandi fant i dine egne mapper, blir liggende der de er.|Nämä kirjat ja niiden muistiinpanot poistetaan lopullisesti. Tiedostot, jotka Lesandi löysi omista kansioistasi, pysyvät paikallaan.|这些图书及其笔记将被永久删除。Lesandi 在你自己的文件夹中找到的文件会留在原处。
-|Bring back|Endurheimta|Hent tilbake|Palauta|恢复
-|The book is back in your library.|Bókin er komin aftur í safnið þitt.|Boken er tilbake i biblioteket ditt.|Kirja on taas kirjastossasi.|图书已回到你的书库。
-|Books you remove wait here, with their notes, until you empty the trash.|Bækur sem þú fjarlægir bíða hér, ásamt glósum, þar til þú tæmir ruslakistuna.|Bøker du fjerner, venter her med notatene sine til du tømmer papirkurven.|Poistamasi kirjat odottavat täällä muistiinpanoineen, kunnes tyhjennät roskakorin.|你移除的图书会连同笔记保留在这里，直到你清空回收站。
-|The paintings|Málverkin|Maleriene|Maalaukset|名画
-|Each look of Lesandi has a painting of an old master. Touch one to wear it.|Hvert útlit Lesanda á sér málverk eftir gamlan meistara. Snertu eitt til að nota það.|Hvert utseende i Lesandi har et maleri av en gammel mester. Trykk på et for å bruke det.|Jokaisella Lesandin ulkoasulla on vanhan mestarin maalaus. Kosketa maalausta, niin se tulee käyttöön.|Lesandi 的每种外观都配有一幅大师名画。点一下即可使用。
-|The Harvesters|Kornskurðarfólkið|Kornhøsten|Elonkorjaajat|收割者
-|Hunters in the Snow|Veiðimenn í snjónum|Jegere i snøen|Metsästäjät lumessa|雪中猎人
-|The Tower of Babel|Babelsturninn|Babels tårn|Baabelin torni|巴别塔
-|The School of Athens|Skólinn í Aþenu|Skolen i Athen|Ateenan koulu|雅典学院
-|Annunciation|Boðun Maríu|Marias budskapsdag|Marian ilmestys|天使报喜
-|Saint Jerome in His Study|Heilagur Híerónýmus í vinnuherbergi sínu|Den hellige Hieronymus i arbeidsrommet|Pyhä Hieronymus työhuoneessaan|书房中的圣哲罗姆
-|The Battle of Alexander|Orrusta Alexanders|Alexanderslaget|Aleksanterin taistelu|亚历山大之战
-|The Calling of Saint Matthew|Köllun heilags Matteusar|Kallelsen av den hellige Matteus|Pyhän Matteuksen kutsuminen|圣马太蒙召
-|Landscape with Saint John the Baptist|Landslag með Jóhannesi skírara|Landskap med døperen Johannes|Maisema ja Johannes Kastaja|有施洗者约翰的风景
-|{} of {} min today|{} af {} mín. í dag|{} av {} min i dag|{}/{} min tänään|今天 {} / {} 分钟
-|1 day in a row|1 dagur í röð|1 dag på rad|1 päivä peräkkäin|连续 1 天
-|{} days in a row|{} dagar í röð|{} dager på rad|{} päivää peräkkäin|连续 {} 天
-|A little every day makes a habit.|Smávegis á hverjum degi verður að vana.|Litt hver dag blir en vane.|Vähän joka päivä kasvaa tavaksi.|每天一点点，就会成为习惯。
-|Your goal for each day|Markmið þitt fyrir hvern dag|Målet ditt for hver dag|Päivittäinen tavoitteesi|你的每日目标
-|No goal|Ekkert markmið|Ingen mål|Ei tavoitetta|无目标
-|days in a row at best|dagar í röð þegar best gekk|dager på rad på det beste|päivää peräkkäin parhaimmillaan|最长连续天数
-|days with a book|dagar með bók|dager med en bok|päivää kirjan parissa|有阅读的天数
+|Touch a painting to hang it in your library. Each theme remembers its own.|Snertu málverk til að hengja það upp í safninu þínu. Hvert þema man sitt eigið.|Trykk på et maleri for å henge det opp i biblioteket ditt. Hvert tema husker sitt eget.|Kosketa maalausta, niin se ripustetaan kirjastoosi. Jokainen teema muistaa omansa.|轻触一幅画，把它挂在你的书库里。每个主题都会记住自己的画作。
 |The last four months|Síðustu fjórir mánuðir|De siste fire månedene|Viimeiset neljä kuukautta|最近四个月
-|Days on which you listened|Dagar sem þú hlustaðir|Dager du lyttet|Päivät, jolloin kuuntelit|你收听的日子
-|Milestones|Áfangar|Milepæler|Virstanpylväät|里程碑
-|First book finished|Fyrsta bókin kláruð|Første bok fullført|Ensimmäinen kirja luettu|读完第一本书
-|{} books finished|{} bækur kláraðar|{} bøker fullført|{} kirjaa luettu|读完 {} 本书
-|1 hour listened|1 klukkustundar hlustun|1 time lyttet|1 tunti kuunneltu|收听 1 小时
-|{} hours listened|{} klukkustunda hlustun|{} timer lyttet|{} tuntia kuunneltu|收听 {} 小时
-|First note|Fyrsta glósan|Første notat|Ensimmäinen muistiinpano|第一条笔记
-|{} notes|{} glósur|{} notater|{} muistiinpanoa|{} 条笔记
-|First word kept|Fyrsta orðið geymt|Første ord lagret|Ensimmäinen sana tallennettu|收藏第一个单词
-|{} words kept|{} orð geymd|{} ord lagret|{} sanaa tallennettu|收藏 {} 个单词
-|How about this one?|Hvað með þessa?|Hva med denne?|Miten olisi tämä?|这本怎么样？
-|{} of listening|{} af hlustun|{} med lytting|{} kuunneltavaa|收听时长 {}
-|Another one|Aðra bók|En annen|Jokin toinen|换一本
-|Books that belong together stand here. Write the name of the series in the details of a book.|Bækur sem eiga saman birtast hér. Skrifaðu nafn ritraðarinnar í upplýsingar um bók.|Bøker som hører sammen, står her. Skriv navnet på serien i detaljene for en bok.|Yhteen kuuluvat kirjat näkyvät täällä. Kirjoita sarjan nimi kirjan tietoihin.|同一系列的图书会显示在这里。请在图书详情中填写系列名称。
-|Make your own shelves, such as School, Summer or Before sleep.|Búðu til þínar eigin hillur, til dæmis Skóli, Sumar eða Fyrir svefninn.|Lag dine egne hyller, for eksempel Skole, Sommer eller Før du sover.|Tee omia hyllyjä, kuten Koulu, Kesä tai Ennen nukkumaanmenoa.|创建自己的书架，例如“学校”“夏天”或“睡前”。
 |Hold a finger on a book and choose Read later. Then it waits for you here.|Haltu fingri á bók og veldu Lesa seinna. Þá bíður hún þín hér.|Hold en finger på en bok og velg Les senere. Da venter den på deg her.|Pidä sormea kirjan päällä ja valitse Lue myöhemmin. Kirja odottaa sinua täällä.|长按一本书并选择“稍后阅读”。它会在这里等你。
 |Hold a finger on a book and choose Add to favorites.|Haltu fingri á bók og veldu Bæta við uppáhald.|Hold en finger på en bok og velg Legg til i favoritter.|Pidä sormea kirjan päällä ja valitse Lisää suosikkeihin.|长按一本书并选择“加入收藏”。
 |Books you finish stand here.|Bækur sem þú klárar birtast hér.|Bøker du fullfører, står her.|Loppuun lukemasi kirjat näkyvät täällä.|你读完的图书会显示在这里。
 |Hold a finger on a book and choose Prepare the whole book. Then it plays at once and saves battery.|Haltu fingri á bók og veldu Undirbúa alla bókina. Þá spilast hún strax og sparar rafmagn.|Hold en finger på en bok og velg Klargjør hele boken. Da spilles den med en gang og sparer batteri.|Pidä sormea kirjan päällä ja valitse Valmistele koko kirja. Silloin se soi heti ja säästää akkua.|长按一本书并选择“准备整本书”。之后可立即播放并节省电量。
 |Give a book four or five stars in its details, and you find it here.|Gefðu bók fjórar eða fimm stjörnur í upplýsingunum og þú finnur hana hér.|Gi en bok fire eller fem stjerner i detaljene, så finner du den her.|Anna kirjalle neljä tai viisi tähteä sen tiedoissa, niin löydät sen täältä.|在图书详情中评四星或五星，就能在这里找到它。
+|Your computer|Tölvan þín|Datamaskinen din|Tietokoneesi|你的电脑
+|Speech from my computer|Tal úr tölvunni minni|Tale fra datamaskinen min|Puhe tietokoneeltani|用电脑生成语音
+|Your computer can make the speech for Sebastian, the Quick and the Chinese voices. Your phone then only plays it, and that saves battery.|Tölvan þín getur búið til talið fyrir Sebastian, hröðu raddirnar og þær kínversku. Þá spilar síminn það bara og það sparar rafhlöðuna.|Datamaskinen din kan lage talen for Sebastian, de raske og de kinesiske stemmene. Da spiller telefonen den bare av, og det sparer batteri.|Tietokoneesi voi tehdä puheen Sebastianille, nopeille ja kiinalaisille äänille. Silloin puhelin vain toistaa sen, ja se säästää akkua.|你的电脑可以为 Sebastian、快速语音和中文语音生成语音，手机只负责播放，这样更省电。
+|1. On the computer, open Lesandi, then Options, then Voice.|1. Opnaðu Lesandi í tölvunni, svo Stillingar og svo Rödd.|1. Åpne Lesandi på datamaskinen, så Innstillinger og så Stemme.|1. Avaa tietokoneella Lesandi, sitten Asetukset ja sitten Ääni.|1. 在电脑上打开 Lesandi，然后打开“设置”，再打开“语音”。
+|2. Turn on “Make speech for my phone”. A code appears.|2. Kveiktu á „Búa til tal fyrir símann minn“. Þá birtist kóði.|2. Slå på «Lag tale for telefonen min». Da vises en kode.|2. Ota käyttöön ”Tee puhetta puhelimelleni”. Koodi tulee näkyviin.|2. 打开“为我的手机生成语音”，屏幕上会出现一个连接码。
+|3. Type the code here. Both need the same Wi-Fi.|3. Sláðu kóðann inn hér. Bæði tækin þurfa að vera á sama Wi-Fi.|3. Skriv koden her. Begge må være på samme Wi-Fi.|3. Kirjoita koodi tähän. Molempien on oltava samassa Wi-Fi-verkossa.|3. 在这里输入连接码。两台设备需要连接同一个 Wi-Fi。
+|Code|Kóði|Kode|Koodi|连接码
+|Address|Vistfang|Adresse|Osoite|地址
+|Connect|Tengja|Koble til|Yhdistä|连接
+|Connecting…|Tengi…|Kobler til…|Yhdistetään…|正在连接…
+|The code has six digits.|Kóðinn er sex tölustafir.|Koden har seks sifre.|Koodissa on kuusi numeroa.|连接码是六位数字。
+|The code is not right. Look at the computer again.|Kóðinn er ekki réttur. Líttu aftur á tölvuna.|Koden er feil. Se på datamaskinen igjen.|Koodi ei ole oikein. Katso tietokonetta uudelleen.|连接码不正确。请再看一下电脑。
+|The computer shows no code. Open Options, Voice there.|Tölvan sýnir engan kóða. Opnaðu Stillingar og svo Rödd þar.|Datamaskinen viser ingen kode. Åpne Innstillinger og så Stemme der.|Tietokoneella ei näy koodia. Avaa siellä Asetukset ja Ääni.|电脑上没有显示连接码。请在电脑上打开“设置”中的“语音”。
+|The computer was not found.|Tölvan fannst ekki.|Fant ikke datamaskinen.|Tietokonetta ei löytynyt.|找不到电脑。
+|Is Lesandi open there, and is it the same Wi-Fi? You can also type the address that the computer shows.|Er Lesandi opið þar og er þetta sama Wi-Fi? Þú getur líka slegið inn vistfangið sem tölvan sýnir.|Er Lesandi åpen der, og er det samme Wi-Fi? Du kan også skrive adressen som datamaskinen viser.|Onko Lesandi siellä auki, ja onko Wi-Fi sama? Voit myös kirjoittaa osoitteen, jonka tietokone näyttää.|电脑上的 Lesandi 是否打开？Wi-Fi 是否相同？你也可以输入电脑上显示的地址。
+|Your computer is connected|Tölvan er tengd|Datamaskinen er koblet til|Tietokone on yhdistetty|电脑已连接
+|Looking for the computer…|Leita að tölvunni…|Leter etter datamaskinen…|Etsitään tietokonetta…|正在寻找电脑…
+|The computer does not answer now. Your phone makes the speech itself.|Tölvan svarar ekki núna. Síminn býr sjálfur til talið.|Datamaskinen svarer ikke nå. Telefonen lager talen selv.|Tietokone ei vastaa nyt. Puhelin tekee puheen itse.|电脑现在没有响应。手机会自己生成语音。
+|The computer does not know this phone any more. Disconnect, then connect again.|Tölvan þekkir þennan síma ekki lengur. Aftengdu og tengdu svo aftur.|Datamaskinen kjenner ikke denne telefonen lenger. Koble fra og koble til igjen.|Tietokone ei enää tunne tätä puhelinta. Katkaise yhteys ja yhdistä uudelleen.|电脑已不再识别这部手机。请断开后重新连接。
+|The computer makes the speech for Sebastian, the Quick and the Chinese voices, and your phone only plays it. That saves battery.|Tölvan býr til talið fyrir Sebastian, hröðu raddirnar og þær kínversku og síminn spilar það bara. Það sparar rafhlöðuna.|Datamaskinen lager talen for Sebastian, de raske og de kinesiske stemmene, og telefonen spiller den bare av. Det sparer batteri.|Tietokone tekee puheen Sebastianille, nopeille ja kiinalaisille äänille, ja puhelin vain toistaa sen. Se säästää akkua.|电脑为 Sebastian、快速语音和中文语音生成语音，手机只负责播放，这样更省电。
+|When the computer is off or far away, the phone goes on by itself, with the same voice.|Þegar slökkt er á tölvunni eða hún er langt í burtu heldur síminn áfram sjálfur, með sömu rödd.|Når datamaskinen er av eller langt unna, fortsetter telefonen på egen hånd med samme stemme.|Kun tietokone on pois päältä tai kaukana, puhelin jatkaa itse samalla äänellä.|电脑关机或不在附近时，手机会用同样的声音自己继续朗读。
+|The last sentence came from the computer.|Síðasta setningin kom úr tölvunni.|Den siste setningen kom fra datamaskinen.|Viimeisin lause tuli tietokoneelta.|上一句来自电脑。
+|The last sentence was made on this phone.|Síðasta setningin var búin til í símanum.|Den siste setningen ble laget på telefonen.|Viimeisin lause tehtiin tässä puhelimessa.|上一句由这部手机生成。
+|Sebastian uses more battery than the small voices.|Sebastian notar meira rafmagn en litlu raddirnar.|Sebastian bruker mer batteri enn de små stemmene.|Sebastian kuluttaa enemmän akkua kuin pienet äänet.|Sebastian 比小型语音更耗电。
+|Where should his speech be made?|Hvar á að búa talið hans til?|Hvor skal talen hans lages?|Missä hänen puheensa tehdään?|他的语音在哪里生成？
+|This Device|Þetta tæki|Denne enheten|Tämä laite|这台设备
+|My computer|Tölvan mín|Datamaskinen min|Oma tietokoneeni|我的电脑
+|Works everywhere, also without internet.|Virkar alls staðar, líka án nettengingar.|Virker overalt, også uten internett.|Toimii kaikkialla, myös ilman internetiä.|随处可用，没有网络也行。
+|Works everywhere. Download him once, {} MB.|Virkar alls staðar. Sæktu hann einu sinni, {} MB.|Virker overalt. Last ham ned én gang, {} MB.|Toimii kaikkialla. Lataa hänet kerran, {} Mt.|随处可用。只需下载一次，{} MB。
+|Saves battery. You connect it once, on the same Wi-Fi.|Sparar rafhlöðuna. Þú tengir hana einu sinni, á sama Wi-Fi.|Sparer batteri. Du kobler den til én gang, på samme Wi-Fi.|Säästää akkua. Yhdistät sen kerran, samassa Wi-Fi-verkossa.|更省电。只需在同一个 Wi-Fi 下连接一次。
+|Saves battery. {} makes the speech.|Sparar rafhlöðuna. {} býr til talið.|Sparer batteri. {} lager talen.|Säästää akkua. {} tekee puheen.|更省电。由 {} 生成语音。
+|You can change this later in Options, Voice.|Þú getur breytt þessu seinna í Stillingar, Rödd.|Du kan endre dette senere i Innstillinger, Stemme.|Voit muuttaa tätä myöhemmin: Asetukset, Ääni.|以后可以在“设置”的“语音”中更改。
+|Two hours with Sebastian|Tveir tímar með Sebastian|To timer med Sebastian|Kaksi tuntia, Sebastian|用 Sebastian 听两小时
+|Two hours with a small voice|Tveir tímar með lítilli rödd|To timer med en liten stemme|Kaksi tuntia, pieni ääni|用小型语音听两小时
+|about {}%|um {}%|omtrent {} %|noin {} %|约 {}%
+|About {}% in two hours.|Um {}% á tveimur tímum.|Omtrent {} % på to timer.|Noin {} % kahdessa tunnissa.|两小时约 {}%。
+|Sebastian uses as much as watching a video for about {} minutes.|Sebastian notar jafn mikið og að horfa á myndband í um {} mínútur.|Sebastian bruker like mye som å se på en video i omtrent {} minutter.|Sebastian kuluttaa yhtä paljon kuin videon katselu noin {} minuutin ajan.|Sebastian 的耗电相当于看约 {} 分钟的视频。
+|Your phone makes the speech itself. The computer stays connected, in case you want it again.|Síminn býr sjálfur til talið. Tölvan er áfram tengd ef þú vilt nota hana aftur.|Telefonen lager talen selv. Datamaskinen er fortsatt tilkoblet, i tilfelle du vil bruke den igjen.|Puhelin tekee puheen itse. Tietokone pysyy yhdistettynä, jos haluat käyttää sitä taas.|手机自己生成语音。电脑保持连接，你可以随时再次使用。
+|Your computer does not answer|Tölvan þín svarar ekki|Datamaskinen din svarer ikke|Tietokoneesi ei vastaa|你的电脑没有响应
+|Your computer does not answer, and Sebastian is not on this phone yet.|Tölvan þín svarar ekki og Sebastian er ekki enn í þessum síma.|Datamaskinen din svarer ikke, og Sebastian er ikke på denne telefonen ennå.|Tietokoneesi ei vastaa, eikä Sebastian ole vielä tässä puhelimessa.|你的电脑没有响应，而且这部手机上还没有 Sebastian。
+|Is Lesandi open there, and is it the same Wi-Fi?|Er Lesandi opið þar og er þetta sama Wi-Fi?|Er Lesandi åpen der, og er det samme Wi-Fi?|Onko Lesandi siellä auki, ja onko Wi-Fi sama?|电脑上的 Lesandi 是否打开？Wi-Fi 是否相同？
+|Sebastian is not on this phone yet. Download him once, and he reads everywhere.|Sebastian er ekki enn í þessum síma. Sæktu hann einu sinni og þá les hann alls staðar.|Sebastian er ikke på denne telefonen ennå. Last ham ned én gang, så leser han overalt.|Sebastian ei ole vielä tässä puhelimessa. Lataa hänet kerran, niin hän lukee kaikkialla.|这部手机上还没有 Sebastian。下载一次，他就能随处朗读。
+|Translate|Þýða|Oversett|Käännä|翻译
+|Color of the line|Litur línunnar|Farge på linjen|Viivan väri|线条颜色
+|On the phone, this opens your translate app.|Í símanum opnast þýðingarforritið þitt.|På telefonen åpnes oversettelsesappen din.|Puhelimessa tämä avaa käännössovelluksesi.|在手机上，这会打开你的翻译应用。
+|No translate app was found on this phone.|Ekkert þýðingarforrit fannst í þessum síma.|Fant ingen oversettelsesapp på denne telefonen.|Puhelimesta ei löytynyt käännössovellusta.|此手机上没有找到翻译应用。

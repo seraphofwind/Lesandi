@@ -1,9 +1,9 @@
 // What a phone does differently. Runs before app.js, so the options below are in place when the page is built.
 import {A,$,$$,api,follow,toast,shut} from '/core.js';import {OPTIONS,DEFAULTS} from '/options.js';
-import {library,art,keep,back,mini,up} from '/home.js';import {icon} from '/icons.js';import {extra,word,look as seekFiles} from '/pages.js';import {shutSide} from '/side.js';import {bar,player,voice,look,watch,around,reflow} from '/read.js';import {page,top} from '/sheet.js';
+import {library,art,keep,back,mini,up} from '/home.js';import {extra,look as seekFiles} from '/pages.js';import {hold} from '/hold.js';import {shutSide} from '/side.js';import {bar,player,voice,look,watch,around,reflow} from '/read.js';import {page,top,rise,fly,grow} from '/sheet.js';import {ask,away} from '/choose.js';
 const P=window.Phone;                                                                // the Android app around this page. Not there when the page is tested in a browser
 /* What the shared app asks the phone to draw in its place. touch is a light tap that the finger feels. */
-A.phone={library:k=>{library(k);shown()},art:paint,keep,back,bar,player,voice,look,watch,around,reflow,page,top,extra,word,sign:icon('word'),touch:(how='')=>P?.touch?.(how)};
+A.phone={library:k=>{library(k);shown()},art:paint,keep,back,bar,player,voice,look,watch,around,reflow,page,top,rise,fly,grow,ask,away,extra,hold,touch:(how='')=>P?.touch?.(how)};
 /* The app around the page knows where the clock is and how large the person likes text. It hears which theme is worn, for the next start. */
 if(P?.room)for(const[k,v]of Object.entries(JSON.parse(P.room())))document.documentElement.style.setProperty(k,v);
 let worn='';function paint(name,t,dark){art(name,t,dark);const n=document.documentElement.dataset.theme;if(n!==worn)P?.look?.(worn=n)}
@@ -12,6 +12,7 @@ let drawn=0;function shown(){if(drawn++)return;const first=$$('.lib img').slice(
 /* ---------- options that fit a phone ---------- */
 const set=(k,o)=>{for(const t of Object.values(OPTIONS))for(const g of Object.values(t.groups))for(const x of g)if(x.k===k){Object.assign(x,o);if('d'in o)DEFAULTS[k]=o.d}};
 const drop=(...K)=>{for(const t of Object.values(OPTIONS))for(const[n,g]of Object.entries(t.groups)){t.groups[n]=g.filter(x=>!K.includes(x.k));if(!t.groups[n].length)delete t.groups[n]}};
+const V=OPTIONS.Voice;delete V.groups['Your phone'];V.groups={Narrator:V.groups.Narrator,'Your computer':[{k:'_link',l:'Speech from my computer',t:'link'}],...V.groups};
 delete OPTIONS.Keys;drop('steps','cfg','scrollbar','zoom');DEFAULTS.scrollbar=false;DEFAULTS.goal=15;
 set('size',{d:21});set('coverSize',{d:140,min:80,max:300});set('cacheGb',{d:1,max:20});set('ahead',{d:4});set('barHide',{d:true});for(const k of['contents','bare','full','search','marks'])set('tb_'+k,{d:false});
 /* ---------- the app around the page ---------- */

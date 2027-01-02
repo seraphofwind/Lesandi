@@ -1,6 +1,6 @@
 """Library on disk: SQLite for books, places, marks and settings. The user's own files are only ever read."""
 import hashlib, json, os, re, sqlite3, threading, time, zlib
-import books
+import books, formats
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DATA = os.path.join(ROOT, 'data')
 for d in ('audio', 'covers', 'pages', 'ocr', 'voices', 'texts', 'exports'): os.makedirs(os.path.join(DATA, d), exist_ok=True)
 db = sqlite3.connect(os.path.join(DATA, 'library.db'), check_same_thread=False, isolation_level=None); L = threading.RLock()
@@ -10,7 +10,8 @@ create table if not exists sections(book text, n int, title text, words int, bod
 create table if not exists marks(id integer primary key, book text, kind text, at text, data text, made real);
 create table if not exists kv(k text primary key, v text);
 create table if not exists kept(key text, book text, primary key(key,book));
-create table if not exists days(day text primary key, seconds real, words int);''')
+create table if not exists days(day text primary key, seconds real, words int);
+create table if not exists heard(day text, hour int, book text, voice text, seconds real, words int, sound real, primary key(day,hour,book,voice));''')      # sound: how long it is at normal speed
 
 
 def q(sql, *a):
@@ -59,11 +60,17 @@ def fingerprint(path):
     with open(path, 'rb') as f: return f'{os.path.getsize(path)}-{zlib.crc32(f.read(1 << 20))}'
 
 
+def back(b):
+    """A book that lies in the trash comes back when it is added again."""
+    if meta(b).get('gone'): patch(b, gone=None)
+    return b
+
+
 def add(path, tags=()):
     path = os.path.abspath(path); b = hashlib.sha1(path.lower().encode()).hexdigest()[:12]
-    if meta(b): return b
+    if meta(b): return back(b)
     fp = fingerprint(path); twin = next((x['id'] for x in all_books() if fp and x.get('print') == fp), None)
-    if twin: return twin
+    if twin: return back(twin)
     doc = books.read_apart(path)
     m = {k: doc.get(k) for k in ('title', 'author', 'kind', 'pages', 'scanned')}
     if doc['kind'] == 'pdf' and (not re.search(r'[a-z] |^\w+$', m['title']) or re.search(r'#|\.(docx?|indd|pdf|qxd)\b|untitled|microsoft', m['title'], re.I)):
@@ -78,14 +85,17 @@ def add(path, tags=()):
     q('insert into books values(?,?,?)', b, path, json.dumps(m)); fill(b, doc); return b
 
 
+_late = set()
 def refresh(b):
     """Read a book again when its notes changed or importing got better."""
     r = q('select path,meta from books where id=?', b)
     if not r: return
     path, m = r[0][0], json.loads(r[0][1])
-    old = m.get('v') != books.VERSION and not os.path.isdir(os.path.join(DATA, 'ocr', b))
-    if os.path.exists(path) and (old or m['kind'] == 'notes' and stamp(path) > m['stamp']):
-        doc = books.read_apart(path); fill(b, doc); patch(b, ready=None, v=books.VERSION, stamp=stamp(path), words=sum(len(p['w']) for s in doc['sections'] for p in s['paras']))
+    old = m.get('v') != books.VERSION and not os.path.isdir(os.path.join(DATA, 'ocr', b)); soft = m.get('v') == 3          # since 3 the words are the same, only more is known about them
+    def again(**k): doc = books.read_apart(path); fill(b, doc); patch(b, v=books.VERSION, stamp=stamp(path), words=sum(len(p['w']) for s in doc['sections'] for p in s['paras']), **k)
+    if not os.path.exists(path): return
+    if m['kind'] == 'notes' and stamp(path) > m['stamp'] or old and not soft: again(ready=None)
+    elif old and b not in _late: _late.add(b); threading.Thread(target=again, daemon=True).start()       # nobody has to wait for it
 
 
 def starts(b):
@@ -113,7 +123,7 @@ def section(b, n):
 
 def find(path):
     """What a chosen file or folder should become: a list of (path, tags)."""
-    if os.path.isfile(path): return [(path, [])] if path.lower().endswith(('.pdf', '.epub', '.md', '.txt')) else []
+    if os.path.isfile(path): return [(path, [])] if path.lower().endswith(formats.ALL) else []
     out = []; name = os.path.basename(path.rstrip('/\\'))
     has_md = lambda d: any(f.endswith('.md') for r, _, fs in os.walk(d) for f in fs)
     if os.path.isdir(os.path.join(path, '.obsidian')):                # a vault: every top folder is a book
@@ -122,5 +132,5 @@ def find(path):
             if os.path.isdir(f) and not d.startswith('.') and has_md(f): out.append((f, [name]))
     elif has_md(path): out.append((path, []))
     for r, _, fs in os.walk(path):
-        out += [(os.path.join(r, f), [name]) for f in sorted(fs) if f.lower().endswith(('.pdf', '.epub'))]
+        out += [(os.path.join(r, f), [name]) for f in sorted(fs) if f.lower().endswith(('.pdf', '.epub') + formats.MORE)]
     return out

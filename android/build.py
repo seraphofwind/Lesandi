@@ -1,5 +1,5 @@
 """Makes dist/Lesandi.apk: Python, the app's own program and its light voice model, inside a small Android app.
-Run with Python 3.14, the same as on the phone: py -3.14 android/build.py [aarch64 | aarch64 test | x86_64]. The last two are for trying it out, not for sharing. Needs the Android SDK (build tools 35, platform 35) and Android Studio's Java.
+Run with Python 3.14, the same as on the phone: py -3.14 android/build.py [aarch64 | aarch64 test | x86_64]. The last two are for trying it out, not for sharing. Needs the Android SDK (build tools 35, platform 35, NDK 28.2), Android Studio's Java, and Rust with the targets aarch64-linux-android and x86_64-linux-android.
 The signing key is made once in %LOCALAPPDATA%/lesandi-build. Keep it: Android accepts an update only with the same key."""
 import compileall, glob, hashlib, io, json, os, py_compile, re, secrets, shutil, struct, subprocess, sys, time, urllib.request, zipfile
 import dictionary, parts
@@ -74,9 +74,21 @@ def take(url, name, sha):
     return f
 
 
+def natural():
+    """The player of the Natural voices, compiled from its source. Everything it needs stays in dist/android, and no folder name of this computer gets into it."""
+    so = os.path.join(HOME, 'libptts_ffi.so'); at = os.path.abspath(os.path.join(HOME, '..', 'phonon')); src = os.path.join(at, 'src'); t = ARCH + '-linux-android'
+    if os.path.exists(so): return so
+    if not os.path.exists(src): run('git', 'clone', '-q', '--depth', '1', '--branch', 'v0.10.2', 'https://github.com/gradium-ai/xn-ptts', src)
+    if subprocess.run(['git', '-C', src, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip() != '17250de1522f56e047f6ea9517011ab74c2481f8': raise RuntimeError('Wrong version of Phonon')
+    ndk = os.path.join(SDK, 'ndk', '28.2.13676358', 'toolchains', 'llvm', 'prebuilt', 'windows-x86_64', 'bin'); clang = os.path.join(ndk, t + '30-clang'); u = t.replace('-', '_')
+    flags = [f'--remap-path-prefix={at}=phonon', '-Cstrip=symbols', '-Clink-arg=-Wl,-z,max-page-size=16384', *(['-Ctarget-feature=+dotprod,+fp16'] if ARCH == 'aarch64' else [])]      # phone.py hides these voices on a phone whose chip is older
+    run('cargo', 'build', '-q', '--release', '--locked', '-j', '6', '-p', 'ptts-ffi', '--target', t, cwd=src, env=dict(os.environ, CARGO_HOME=os.path.join(at, 'cargo'), CARGO_TARGET_DIR=os.path.join(at, 'target'), CARGO_ENCODED_RUSTFLAGS='\x1f'.join(flags), **{f'CARGO_TARGET_{u.upper()}_LINKER': clang + '.cmd', 'CC_' + u: clang + '.cmd', 'CXX_' + u: clang + '++.cmd', 'AR_' + u: os.path.join(ndk, 'llvm-ar.exe')}))
+    shutil.copyfile(os.path.join(at, 'target', t, 'release', 'libptts_ffi.so'), so); return so
+
+
 def collect():
     shutil.rmtree(WORK, ignore_errors=True); skip = shutil.ignore_patterns('__pycache__', 'tests', '*.pyi', '*.a', '*.h', '*.pc')
-    app = os.path.join(APP, 'app'); shutil.copytree(os.path.join(ROOT, 'app'), app, ignore=shutil.ignore_patterns('__pycache__', 'voices', 'engine.py', 'fastvox.py', 'studio.py', 'st_*.ogg', 'main.py', 'voices.txt', 'icon.ico')); dress(app)
+    app = os.path.join(APP, 'app'); shutil.copytree(os.path.join(ROOT, 'app'), app, ignore=shutil.ignore_patterns('__pycache__', 'voices', 'engine.py', 'fastvox.py', 'studio.py', 'copied.py', 'st_*.ogg', 'small_sebastian.ogg', 'main.py', 'voices.txt', 'icon.ico', 'wide', 'wide.js', 'petals.webp')); dress(app)
     std = os.path.join(APP, 'python', 'lib', 'python3.14'); src = os.path.join(U, 'lib', 'python3.14')
     shutil.copytree(src, std, ignore=lambda d, fs: set(skip(d, fs)) | ({'site-packages', 'ensurepip', 'idlelib', 'test', 'unittest', 'venv', 'pydoc_data', '_pyrepl', 'curses', 'dbm', 'debpython', 'tkinter', 'turtledemo', 'config-3.14', f'config-3.14-{ARCH}-linux-android'} if d == src else {f for f in fs if re.match(r'(_test|_curses|_gdbm|_dbm|readline|xx|_xx|_ctypes_test)', f)} if d.endswith('lib-dynload') else set()))
     site = os.path.join(std, 'site-packages'); at = os.path.join(src, 'site-packages')
@@ -88,8 +100,10 @@ def collect():
         f = take(f'https://files.pythonhosted.org/packages/{path}/{name}', name, sha)
         with zipfile.ZipFile(f) as z: z.extractall(site, [n for n in z.namelist() if not re.search(r'\.pyi$|_test\.py$|__pyinstaller', n) and (not n.startswith('misaki/') or n == 'misaki/transcription.py')])
     open(os.path.join(site, 'misaki', '__init__.py'), 'w').close()
-    libraries([os.path.join(U, 'bin', 'python3.14'), *glob.glob(os.path.join(std, '**', '*.so'), recursive=True)], os.path.join(APP, 'lib')); shutil.copy(os.path.join(U, 'etc', 'tls', 'cert.pem'), os.path.join(APP, 'lib'))
+    libraries([os.path.join(U, 'bin', 'python3.14'), *glob.glob(os.path.join(std, '**', '*.so'), recursive=True)], os.path.join(APP, 'lib')); [shutil.copy(f, os.path.join(APP, 'lib')) for f in (os.path.join(U, 'etc', 'tls', 'cert.pem'), natural())]
     tiny = os.path.join(APP, 'models', 'tiny'); sys.path.insert(0, os.path.join(ROOT, 'app')); import packs; packs.ROOT = os.path.join(HOME, '..'); packs.fetch('tiny', lambda *a: None); shutil.copytree(os.path.join(packs.ROOT, 'models', 'tiny'), tiny)
+    quick = json.load(open(os.path.join(HERE, 'phone', 'app', 'models_phone.json')))['kokoro']; packs.MODELS['quick'] = dict(quick, files=[f for f in quick['files'] if f[0] == 'tokenizer.json']); packs.fetch('quick', lambda *a: None)      # Sebastian's own small part. The engine, 92 MB, is downloaded only when the reader asks for it
+    os.makedirs(os.path.join(APP, 'models', 'kokoro', 'voices')); shutil.copy(os.path.join(packs.ROOT, 'models', 'quick', 'tokenizer.json'), os.path.join(APP, 'models', 'kokoro')); shutil.copy(os.path.join(ROOT, 'app', 'voices', 'bm_sebastian.bin'), os.path.join(APP, 'models', 'kokoro', 'voices', 'bm_sebastian.bin'))
     speak = os.path.join(U, 'share', 'espeak-ng-data'); [shutil.copy(os.path.join(speak, f), (os.makedirs(os.path.join(tiny, 'espeak'), exist_ok=True), os.path.join(tiny, 'espeak'))[1]) for f in ('phondata', 'phonindex', 'phontab', 'intonations', 'en_dict', 'is_dict', 'no_dict', 'fi_dict')]
     for n in ('gmw/en', 'gmw/en-US', 'gmq/is', 'gmq/nb', 'urj/fi'): f = os.path.join(tiny, 'espeak', 'lang', *n.split('/')); os.makedirs(os.path.dirname(f), exist_ok=True); shutil.copy(os.path.join(speak, 'lang', *n.split('/')), f)
     tess = os.path.join(APP, 'models', 'tess'); os.makedirs(tess); [shutil.copy(take(f'https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/{l}.traineddata', l + '.traineddata', sha), tess) for l, sha in TESS.items()]
