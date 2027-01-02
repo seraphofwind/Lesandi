@@ -1,5 +1,5 @@
 ﻿; Makes the installer. Run build.py, which prepares the folder "stage" first and says which edition it is.
-#define Version "1.0.0"
+#define Version "1.2.0"
 [Setup]
 AppId={{7C0E3B52-5B0B-4E0E-9C7B-1E5A4D1F0A77}
 AppName=Lesandi

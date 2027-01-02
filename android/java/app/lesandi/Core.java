@@ -15,7 +15,7 @@ final class Core {
     static int port;
     static final String key = UUID.randomUUID().toString();
     private static Process process;
-    private static boolean starting;
+    private static boolean starting, mended;
 
     static boolean alive() { return process != null && process.isAlive() && port > 0; }
     static File home(Context c) { return new File(c.getFilesDir(), "lesandi"); }
@@ -23,7 +23,7 @@ final class Core {
     /** Unpacks the app after an update, starts Python and waits until it answers. */
     static synchronized void start(Context c) {
         if (starting) return;
-        if (alive()) { if (screen != null) screen.ready(); return; }
+        if (process != null && process.isAlive()) { if (port > 0 && screen != null) screen.ready(); return; }
         starting = true; port = 0;
         new Thread(() -> {
             try { unpack(c); run(c); }
@@ -32,7 +32,7 @@ final class Core {
         }).start();
     }
 
-    private static void unpack(Context c) throws IOException {
+    private static void unpack(Context c) throws Exception {
         File home = home(c), mark = new File(home, "build.txt"); String build = read(c.getAssets().open("build.txt"));
         if (mark.exists() && read(new FileInputStream(mark)).equals(build)) return;
         for (String old : new String[] {"app", "python", "lib", "models/tiny", "models/tess"}) delete(new File(home, old));
@@ -49,6 +49,7 @@ final class Core {
                 }
             }
         }
+        new ProcessBuilder("sync").start().waitFor();      // a phone that turns off now still has every file
         try (OutputStream o = new FileOutputStream(mark)) { o.write(build.getBytes()); }
     }
 
@@ -71,7 +72,11 @@ final class Core {
                     else if (m.has("pick")) answer(new JSONArray());
                 }
             } catch (Exception x) { android.util.Log.w("Lesandi", "reading", x); }
-            if (port == 0 && screen != null) screen.failed(last.length() > 600 ? last.substring(last.length() - 600) : last.toString());
+            if (port == 0 && process == mine && !mended) {      // a file may be damaged: unpack everything once more
+                mended = true; new File(home, "build.txt").delete(); while (starting) android.os.SystemClock.sleep(50);
+                start(c);
+            }
+            else if (port == 0 && screen != null) screen.failed(last.length() > 600 ? last.substring(last.length() - 600) : last.toString());
         });
         t.start();
     }

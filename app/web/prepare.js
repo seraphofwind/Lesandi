@@ -1,10 +1,10 @@
 // Making a whole book ahead of time, so listening needs no graphics card.
 import {A,$,$$,esc,api,ic,save,toast,dialog,mins,follow} from '/core.js';import {need} from '/voices.js';
-const speedOf=()=>A.voices.find(v=>v.id===A.S.voice)?.engine,rate=()=>({kokoro:2,tiny:4})[speedOf()]||{6:2.3,10:1.8,16:1.3}[A.S.steps]||1.8;
+const speedOf=()=>{const v=A.voices.find(v=>v.id===A.S.voice);return v?.engine==='big'?v.pack:v?.engine},rate=()=>({kokoro:2,tiny:4,studio:.85,max:.3})[speedOf()]||{6:2.3,10:1.8,16:1.3,20:1.5}[A.S.steps]||1.8;
 export function prepareBook(b){if(!need())return;
   const sound=b.words/2.5,g=dialog(`<h2>Prepare the whole book</h2><p>Lesandi makes all the speech for <b>${esc(b.title)}</b> and saves it. After that, listening needs almost nothing from your graphics card, at any speed.</p>
   <label class="f" style="margin-top:1em"><span>Voice</span><select id="pv">${A.voices.map(v=>`<option value="${v.id}" ${v.id===A.S.voice?'selected':''}>${esc(v.name)}: ${esc(v.about)}</option>`).join('')}</select></label>
-  <label class="f"><span>Voice quality</span><select id="pq">${[[6,'Quick'],[10,'Best'],[16,'Extra detail (slow)']].map(([n,l])=>`<option value="${n}" ${n===+A.S.steps?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="f"><span>Voice quality</span><select id="pq">${[[6,'Quick'],[10,'Normal'],[16,'Extra detail (slow)'],[20,'Storyteller (most natural)']].map(([n,l])=>`<option value="${n}" ${n===+A.S.steps?'selected':''}>${l}</option>`).join('')}</select></label>
   <p id="pe"></p><p style="color:var(--soft);margin-top:.7em">Choose the voice now. Changing the voice, the quality or the Skip options later means making the book again. Speed, pauses, fonts and colors can change any time.</p>
   <div class="row"><button class="btn" data-x>Cancel</button><button class="btn main" data-ok>${ic('down')}Start preparing</button></div>`);
   const est=()=>{$('#pe',g).innerHTML=`About <b>${mins(sound/rate())}</b> of work and ${Math.max(1,Math.round(sound/3600*28))} MB of space. You can pause, or close the app and continue another day.`};est();

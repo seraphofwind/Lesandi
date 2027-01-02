@@ -3,6 +3,7 @@ package app.lesandi;
 import android.app.Activity;
 import android.content.*;
 import android.content.pm.ApplicationInfo;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.*;
 import android.graphics.drawable.ColorDrawable;
@@ -21,33 +22,46 @@ public final class Main extends Activity implements Core.Screen {
     static Main now;
     private Page page;
     private FrameLayout root;
-    private boolean open, hidden, editing;
-    private int top, bottom;
+    private Cover cover;
+    private boolean open, hidden, editing, asked;
+    private volatile int top, bottom, side;
     private final List<Runnable> later = new ArrayList<>();
 
     @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
-        now = this; Core.screen = this; setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
+        wear(getPreferences(0).getString("theme", "Butter")); super.onCreate(state);
+        now = this; Core.screen = this; setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC); swift();
+        if (!Core.alive()) Core.start(getApplicationContext());      // it gets ready while the window is built
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         root = new FrameLayout(this); page = new Page(this); root.addView(page, new FrameLayout.LayoutParams(-1, -1)); setContentView(root);
         getWindow().setDecorFitsSystemWindows(false);
         SharedPreferences p = getPreferences(0); String bg = p.getString("bg", "#fdf5dc"); boolean dark = p.getBoolean("dark", false); tint(bg, dark);
         root.setOnApplyWindowInsetsListener((v, i) -> {
             Insets bars = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()), keys = i.getInsets(WindowInsets.Type.ime());
-            float d = getResources().getDisplayMetrics().density; top = Math.round(bars.top / d); bottom = keys.bottom > bars.bottom ? 0 : Math.round(bars.bottom / d);
+            float d = getResources().getDisplayMetrics().density; top = Math.round(bars.top / d); side = Math.round(Math.max(bars.left, bars.right) / d); bottom = keys.bottom > bars.bottom ? 0 : Math.round(bars.bottom / d);
             FrameLayout.LayoutParams l = (FrameLayout.LayoutParams) page.getLayoutParams(); int k = keys.bottom > bars.bottom ? keys.bottom : 0;
-            if (l.bottomMargin != k || l.leftMargin != bars.left || l.rightMargin != bars.right) { l.bottomMargin = k; l.leftMargin = bars.left; l.rightMargin = bars.right; page.setLayoutParams(l); }
+            if (l.bottomMargin != k) { l.bottomMargin = k; page.setLayoutParams(l); }
             room(); return WindowInsets.CONSUMED;
         });
-        page.loadUrl("file:///android_asset/start.html#bg=" + Uri.encode(bg) + (dark ? "&dark=1" : ""));
-        if (state == null) arrived(getIntent());
+        if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setOnExitAnimationListener(v -> v.remove());      // our cover shows the same picture
+        cover(); if (state == null) arrived(getIntent());
+    }
+
+    /** Many phones draw 60 pictures a second unless an app asks for all that the screen can show. */
+    private void swift() {
+        Display.Mode now = getDisplay().getMode(), best = now;
+        for (Display.Mode m : getDisplay().getSupportedModes()) if (m.getPhysicalWidth() == now.getPhysicalWidth() && m.getPhysicalHeight() == now.getPhysicalHeight() && m.getRefreshRate() > best.getRefreshRate()) best = m;
+        WindowManager.LayoutParams a = getWindow().getAttributes(); a.preferredDisplayModeId = best.getModeId(); getWindow().setAttributes(a);
     }
 
     /** Android may have ended Python while the app was away, so every return looks. */
     @Override protected void onResume() {
         super.onResume();
-        if (!open || !Core.alive()) { if (open) { open = false; page.loadUrl("file:///android_asset/start.html"); } Core.start(getApplicationContext()); }
+        if (!open || !Core.alive()) { open = false; cover(); Core.start(getApplicationContext()); }
+        if (asked) { asked = false; js("filesBack()"); }
     }
+
+    /** The size of the text was changed in Android's settings. */
+    @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); room(); }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); arrived(i); }
 
@@ -63,8 +77,26 @@ public final class Main extends Activity implements Core.Screen {
 
     void js(String code) { runOnUiThread(() -> { if (now == this && open) page.evaluateJavascript(code, null); }); }
 
-    /** How much of the page lies under the clock and under the bar for going back. */
-    private void room() { js("if(document.documentElement)for(const[k,v]of[['--top','" + top + "px'],['--bot','" + bottom + "px']])document.documentElement.style.setProperty(k,v)"); }
+    private void cover() {
+        if (cover != null) return;
+        SharedPreferences p = getPreferences(0); int logo = getResources().getIdentifier("talk_" + p.getString("theme", "Butter").toLowerCase(Locale.ROOT), "drawable", getPackageName());
+        cover = new Cover(this, Color.parseColor(p.getString("bg", "#fdf5dc")), p.getBoolean("dark", false), logo != 0 ? logo : R.drawable.talk_butter); root.addView(cover, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    private void uncover() {
+        View c = cover; if (c == null) return;
+        cover = null; c.animate().alpha(0).setDuration(280).withLayer().withEndAction(() -> root.removeView(c));
+    }
+
+    /** How much of the page lies under the clock, under the bar for going back and beside the camera, and how large the person likes text. */
+    private String sizes() { return "{\"--top\":\"" + top + "px\",\"--bot\":\"" + bottom + "px\",\"--cut\":\"" + side + "px\",\"--type\":" + getResources().getConfiguration().fontScale + "}"; }
+    private void room() { js("if(document.documentElement)for(const[k,v]of Object.entries(" + sizes() + "))document.documentElement.style.setProperty(k,v)"); }
+
+    /** The theme gives Android's own parts their color, such as the handles around a chosen word, and the picture that shows while the app opens. */
+    private void wear(String theme) {
+        int id = getResources().getIdentifier("App" + theme, "style", getPackageName()); if (id == 0) return;
+        setTheme(id); if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setSplashScreenTheme(id);
+    }
 
     private void tint(String bg, boolean dark) {
         int c = Color.parseColor(bg); getWindow().setBackgroundDrawable(new ColorDrawable(c)); page.setBackgroundColor(c);
@@ -73,8 +105,8 @@ public final class Main extends Activity implements Core.Screen {
     }
 
     // ---------- from Python ----------
-    @Override public void part(int percent) { runOnUiThread(() -> page.evaluateJavascript("part(" + percent + ")", null)); }
-    @Override public void failed(String why) { runOnUiThread(() -> page.evaluateJavascript("fail(" + JSONObject.quote(why) + ")", null)); }
+    @Override public void part(int percent) { runOnUiThread(() -> { if (cover != null) cover.part(percent); }); }
+    @Override public void failed(String why) { runOnUiThread(() -> { if (cover != null) cover.say(why); }); }
 
     @Override public void ready() {
         runOnUiThread(() -> {
@@ -111,7 +143,7 @@ public final class Main extends Activity implements Core.Screen {
     private void pick(boolean folder) {
         Intent i = folder ? new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
             : new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-                .putExtra(Intent.EXTRA_MIME_TYPES, new String[] {"application/pdf", "application/epub+zip", "text/markdown", "text/plain", "application/octet-stream"});
+                .putExtra(Intent.EXTRA_MIME_TYPES, new String[] {"application/pdf", "application/epub+zip", "text/markdown", "text/plain", "text/html", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/x-fictionbook+xml", "application/x-mobipocket-ebook", "application/octet-stream"});
         try { startActivityForResult(i, folder ? 2 : 1); } catch (ActivityNotFoundException e) { Core.answer(new JSONArray()); }
     }
 
@@ -142,7 +174,7 @@ public final class Main extends Activity implements Core.Screen {
         } catch (RuntimeException e) { android.util.Log.w("Lesandi", "name", e); }
         if (name == null) name = String.valueOf(u.getLastPathSegment());
         name = name.replaceAll("[\\\\/:*?\"<>|\\x00-\\x1f]", " ").trim(); String type = getContentResolver().getType(u);
-        if (!name.toLowerCase(Locale.ROOT).matches(".*\\.(pdf|epub|md|txt)")) name += "application/pdf".equals(type) ? ".pdf" : "application/epub+zip".equals(type) ? ".epub" : type != null && type.startsWith("text/") ? ".txt" : "";
+        if (!name.toLowerCase(Locale.ROOT).matches(".*\\.(pdf|epub|md|txt|docx|fb2|html?|mobi)")) name += "application/pdf".equals(type) ? ".pdf" : "application/epub+zip".equals(type) ? ".epub" : "text/html".equals(type) ? ".html" : type != null && type.endsWith("wordprocessingml.document") ? ".docx" : type != null && type.startsWith("text/") ? ".txt" : "";
         int dot = name.lastIndexOf('.'); String stem = dot > 0 ? name.substring(0, dot) : name, end = dot > 0 ? name.substring(dot) : "";
         if (stem.length() > 110) stem = stem.substring(0, 110);
         File f = new File(into, stem + end);
@@ -167,7 +199,7 @@ public final class Main extends Activity implements Core.Screen {
                 String child = c.getString(0), name = c.getString(1);
                 if (name == null || name.contains("/") || name.equals("..")) continue;
                 if (DocumentsContract.Document.MIME_TYPE_DIR.equals(c.getString(2))) { if (name.equals(".obsidian")) new File(into, name).mkdirs(); else if (!name.startsWith(".")) walk(t, child, new File(into, name), deep + 1); }
-                else if (name.toLowerCase(Locale.ROOT).matches(".*\\.(pdf|epub|md)")) copy(DocumentsContract.buildDocumentUriUsingTree(t, child), into);
+                else if (name.toLowerCase(Locale.ROOT).matches(".*\\.(pdf|epub|md|docx|fb2|mobi)")) copy(DocumentsContract.buildDocumentUriUsingTree(t, child), into);
             }
         }
     }
@@ -202,7 +234,7 @@ public final class Main extends Activity implements Core.Screen {
                     return true;
                 }
                 @Override public void onPageStarted(WebView v, String url, Bitmap b) { if (url.startsWith("http")) { open = true; room(); } }
-                @Override public void onPageFinished(WebView v, String url) { if (url.startsWith("http")) { room(); List<Runnable> l = new ArrayList<>(later); later.clear(); v.postDelayed(() -> l.forEach(Runnable::run), 700); } }
+                @Override public void onPageFinished(WebView v, String url) { if (url.startsWith("http")) { room(); v.postDelayed(Main.this::uncover, 4000); List<Runnable> l = new ArrayList<>(later); later.clear(); v.postDelayed(() -> l.forEach(Runnable::run), 700); } }
                 @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
             });
         }
@@ -228,5 +260,25 @@ public final class Main extends Activity implements Core.Screen {
     private final class Bridge {
         @JavascriptInterface public void reading(String json) { runOnUiThread(() -> { try { Player.reading(Main.this, new JSONObject(json)); } catch (JSONException e) { android.util.Log.w("Lesandi", "reading", e); } }); }
         @JavascriptInterface public void editing(boolean on) { editing = on; }
+        /** The page reads this before it draws, so nothing jumps. */
+        @JavascriptInterface public String room() { return sizes(); }
+        /** A light tap that the finger feels. Android leaves it out when the person turned it off. */
+        @JavascriptInterface public void touch(String how) {
+            int kind = how.equals("long") ? HapticFeedbackConstants.LONG_PRESS : how.equals("play") ? HapticFeedbackConstants.CONTEXT_CLICK : HapticFeedbackConstants.CLOCK_TICK;
+            runOnUiThread(() -> page.performHapticFeedback(kind));
+        }
+        /** Whether the app may look for books in the folders of the phone. */
+        @JavascriptInterface public boolean files() { return Environment.isExternalStorageManager(); }
+        @JavascriptInterface public void askFiles() {
+            runOnUiThread(() -> {
+                asked = true;
+                try { startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + getPackageName()))); }
+                catch (ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); }
+            });
+        }
+        @JavascriptInterface public void share(String text) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))); }
+        /** The library is drawn. */
+        @JavascriptInterface public void shown() { runOnUiThread(Main.this::uncover); }
+        @JavascriptInterface public void look(String theme) { getPreferences(0).edit().putString("theme", theme).apply(); runOnUiThread(() -> wear(theme)); }
     }
 }

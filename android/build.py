@@ -2,8 +2,8 @@
 Run with Python 3.14, the same as on the phone: py -3.14 android/build.py [aarch64 | aarch64 test | x86_64]. The last two are for trying it out, not for sharing. Needs the Android SDK (build tools 35, platform 35) and Android Studio's Java.
 The signing key is made once in %LOCALAPPDATA%/lesandi-build. Keep it: Android accepts an update only with the same key."""
 import compileall, glob, hashlib, io, json, os, py_compile, re, secrets, shutil, struct, subprocess, sys, time, urllib.request, zipfile
-import parts
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, 'android'); VERSION = '1.0.0'
+import dictionary, parts
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.join(ROOT, 'android'); VERSION = '1.2.0'
 ARCH = (sys.argv[1:] or ['aarch64'])[0]; ABI = {'aarch64': 'arm64-v8a', 'x86_64': 'x86_64'}[ARCH]; HOME = os.path.join(ROOT, 'dist', 'android', ARCH); U = os.path.join(HOME, 'usr')
 WORK = os.path.join(HOME, 'work'); APP = os.path.join(WORK, 'app'); TEST = ARCH == 'x86_64' or 'test' in sys.argv; OUT = os.path.join(ROOT, 'dist', f'Lesandi-{ARCH}.apk' if TEST else 'Lesandi.apk')
 LOCAL = os.environ['LOCALAPPDATA']; SDK = os.path.join(LOCAL, 'Android', 'Sdk'); TOOLS = os.path.join(SDK, 'build-tools', '35.0.0'); PLATFORM = os.path.join(SDK, 'platforms', 'android-35', 'android.jar'); JAVA = os.path.join(os.environ['ProgramFiles'], 'Android', 'Android Studio', 'jbr', 'bin')
@@ -76,7 +76,7 @@ def take(url, name, sha):
 
 def collect():
     shutil.rmtree(WORK, ignore_errors=True); skip = shutil.ignore_patterns('__pycache__', 'tests', '*.pyi', '*.a', '*.h', '*.pc')
-    app = os.path.join(APP, 'app'); shutil.copytree(os.path.join(ROOT, 'app'), app, ignore=shutil.ignore_patterns('__pycache__', 'voices', 'engine.py', 'fastvox.py', 'main.py', 'voices.txt', 'icon.ico')); dress(app)
+    app = os.path.join(APP, 'app'); shutil.copytree(os.path.join(ROOT, 'app'), app, ignore=shutil.ignore_patterns('__pycache__', 'voices', 'engine.py', 'fastvox.py', 'studio.py', 'st_*.ogg', 'main.py', 'voices.txt', 'icon.ico')); dress(app)
     std = os.path.join(APP, 'python', 'lib', 'python3.14'); src = os.path.join(U, 'lib', 'python3.14')
     shutil.copytree(src, std, ignore=lambda d, fs: set(skip(d, fs)) | ({'site-packages', 'ensurepip', 'idlelib', 'test', 'unittest', 'venv', 'pydoc_data', '_pyrepl', 'curses', 'dbm', 'debpython', 'tkinter', 'turtledemo', 'config-3.14', f'config-3.14-{ARCH}-linux-android'} if d == src else {f for f in fs if re.match(r'(_test|_curses|_gdbm|_dbm|readline|xx|_xx|_ctypes_test)', f)} if d.endswith('lib-dynload') else set()))
     site = os.path.join(std, 'site-packages'); at = os.path.join(src, 'site-packages')
@@ -93,6 +93,7 @@ def collect():
     speak = os.path.join(U, 'share', 'espeak-ng-data'); [shutil.copy(os.path.join(speak, f), (os.makedirs(os.path.join(tiny, 'espeak'), exist_ok=True), os.path.join(tiny, 'espeak'))[1]) for f in ('phondata', 'phonindex', 'phontab', 'intonations', 'en_dict', 'is_dict', 'no_dict', 'fi_dict')]
     for n in ('gmw/en', 'gmw/en-US', 'gmq/is', 'gmq/nb', 'urj/fi'): f = os.path.join(tiny, 'espeak', 'lang', *n.split('/')); os.makedirs(os.path.dirname(f), exist_ok=True); shutil.copy(os.path.join(speak, 'lang', *n.split('/')), f)
     tess = os.path.join(APP, 'models', 'tess'); os.makedirs(tess); [shutil.copy(take(f'https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/{l}.traineddata', l + '.traineddata', sha), tess) for l, sha in TESS.items()]
+    os.makedirs(os.path.join(APP, 'models', 'dict')); dictionary.make(take(dictionary.URL, 'wordnet.zip', dictionary.SHA), os.path.join(APP, 'models', 'dict', 'words.db'))
     open(os.path.join(APP, 'models', 'shipped'), 'w').write('phone'); [shutil.copy(os.path.join(ROOT, f), APP) for f in ('LICENSE', 'THIRD-PARTY.md')]
     # Compiled ahead, without this computer's folder names. The phone's own library needs no source beside it.
     keep = py_compile.PycInvalidationMode.UNCHECKED_HASH
@@ -102,11 +103,27 @@ def collect():
         b = open(f, 'rb').read(); open(f, 'wb').write(home(b))
 
 
+def opening(res):
+    """The picture that shows while the app opens: our bars in the colors of each theme, standing still for Android and moving for our own cover."""
+    xml, droid = '<?xml version="1.0" encoding="utf-8"?>\n', 'xmlns:android="http://schemas.android.com/apk/res/android"'; os.makedirs(os.path.join(res, 'animator'))
+    def write(f, s): open(os.path.join(res, f), 'w', encoding='utf8').write(xml + s + '\n')
+    for bar, ms, cut in zip('abcde', (430, 560, 650, 490, 600), (.4, .3, .27, .32, .38)):
+        one = lambda k, a, b: f'<propertyValuesHolder android:propertyName="trimPath{k}" android:valueType="floatType" android:valueFrom="{a}" android:valueTo="{b:.2f}"/>'
+        write(f'animator/talk_{bar}.xml', f'<objectAnimator {droid} android:duration="{ms}" android:repeatCount="-1" android:repeatMode="reverse" android:interpolator="@android:interpolator/fast_out_slow_in">{one("Start", 0, cut)}{one("End", 1, 1 - cut)}</objectAnimator>')
+    logo = open(os.path.join(res, 'drawable', 'logo.xml'), encoding='utf8').read(); styles = ''; themes = re.findall(r"^  (\w+): +\{bg:'(#\w{6})',panel:'#\w{6}',ink:'#\w{6}',accent:'(#\w{6})',on:'#\w{6}',word:'(#\w{6})'", open(os.path.join(ROOT, 'app', 'web', 'options.js'), encoding='utf8').read(), re.M); assert len(themes) == 15
+    for name, bg, accent, word in themes:
+        dark = int(bg[1:3], 16) < 115; n = name.lower(); write(f'drawable/logo_{n}.xml', logo.split('?>\n')[1].strip().replace('#4547D6', accent).replace('#FFC12E', '#FFC12E' if dark else word))
+        write(f'drawable/talk_{n}.xml', f'<animated-vector {droid} android:drawable="@drawable/logo_{n}">' + ''.join(f'<target android:name="{bar}" android:animation="@animator/talk_{bar}"/>' for bar in 'abcde') + '</animated-vector>')
+        styles += f'<style name="App{name}" parent="App"><item name="android:colorAccent">{accent}</item><item name="android:windowSplashScreenBackground">{bg}</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_{n}</item></style>\n'
+    write('values/themes.xml', f'<resources>\n{styles}</resources>')
+
+
 def package():
-    assets = os.path.join(WORK, 'assets'); shutil.copytree(os.path.join(HERE, 'assets'), assets); files = [os.path.join(d, f) for d, _, fs in os.walk(APP) for f in fs]
+    assets = os.path.join(WORK, 'assets'); os.makedirs(assets); files = [os.path.join(d, f) for d, _, fs in os.walk(APP) for f in fs]
     with zipfile.ZipFile(os.path.join(assets, 'app.zip'), 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z: [z.write(f, os.path.relpath(f, APP)) for f in sorted(files)]
     open(os.path.join(assets, 'build.txt'), 'w').write(time.strftime('%Y%m%d%H%M%S')); open(os.path.join(assets, 'size.txt'), 'w').write(str(sum(map(os.path.getsize, files))))
-    aapt, un = os.path.join(TOOLS, 'aapt2.exe'), os.path.join(WORK, 'unsigned.apk'); run(aapt, 'compile', '--dir', os.path.join(HERE, 'res'), '-o', os.path.join(WORK, 'res.zip'))
+    res = os.path.join(WORK, 'res'); shutil.copytree(os.path.join(HERE, 'res'), res); opening(res)
+    aapt, un = os.path.join(TOOLS, 'aapt2.exe'), os.path.join(WORK, 'unsigned.apk'); run(aapt, 'compile', '--dir', res, '-o', os.path.join(WORK, 'res.zip'))
     run(aapt, 'link', '-o', un, '-I', PLATFORM, '--manifest', os.path.join(HERE, 'AndroidManifest.xml'), '-A', assets, '-0', 'zip', *(['--debug-mode'] if TEST else []), '--java', os.path.join(WORK, 'gen'), '--min-sdk-version', '30', '--target-sdk-version', '34', '--version-code', str(int(time.time() // 60)), '--version-name', VERSION, os.path.join(WORK, 'res.zip'))
     run(os.path.join(JAVA, 'javac.exe'), '-encoding', 'UTF-8', '--release', '17', '-nowarn', '-cp', PLATFORM, '-d', os.path.join(WORK, 'classes'), *glob.glob(os.path.join(HERE, 'java', '**', '*.java'), recursive=True), *glob.glob(os.path.join(WORK, 'gen', '**', '*.java'), recursive=True))
     jar = lambda j, *a: run(os.path.join(JAVA, 'java.exe'), '-cp', os.path.join(TOOLS, 'lib', j), *a)

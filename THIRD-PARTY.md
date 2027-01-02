@@ -47,6 +47,9 @@ The Android app runs the same Python program. Its parts come ready-made from the
 | Certificates from Mozilla | MPL-2.0 |
 | Beautiful Soup, Soup Sieve, misaki, pypinyin, cn2an, proces, ordered-set, typing_extensions | MIT, MIT, Apache-2.0, MIT, MIT, MIT, MIT, PSF |
 | The English model of KittenTTS 2 Nano | Apache-2.0 |
+| The dictionary: [Open English WordNet](https://github.com/globalwordnet/english-wordnet) 2026, made from Princeton WordNet. `android/dictionary.py` packs it into one file | CC BY 4.0, WordNet License |
+
+The page with free books gets each book from [Project Gutenberg](https://www.gutenberg.org) when you touch it. These books are in the public domain in the USA.
 
 ## Fonts
 
@@ -62,6 +65,9 @@ Some of this is in the installer and the phone app, as listed above. The app dow
 | KittenTTS 2 Nano (the light voices) | huggingface.co/KittenML | Apache-2.0 |
 | eSpeak NG | github.com/espeak-ng/espeak-ng | GPL-3.0 |
 | misaki (its table of sounds is used in `app/tiny.py`) | github.com/hexgrad/misaki | Apache-2.0 |
+| Fish Audio Drama 3 (Studio Max) | huggingface.co/LattifAI/Drama-3-GGUF, made from huggingface.co/fishaudio/drama-3 | Fish Audio Community License. Built with Fish Audio |
+| Fish Audio S2 Pro (Studio) | huggingface.co/ggml-org/s2-pro-GGUF, made from huggingface.co/fishaudio/s2-pro | Fish Audio Research License, not for business. Built with Fish Audio |
+| llama.cpp (runs the Studio voices) | github.com/ggml-org/llama.cpp | MIT |
 | Kokoro-82M (Quick and Chinese voices) | huggingface.co/hexgrad, and for the phone huggingface.co/onnx-community | Apache-2.0 |
 | Piper voices (Icelandic, Norwegian, Finnish) | huggingface.co/rhasspy/piper-voices | MIT, trained on the recordings below |
 | Talrómur, Icelandic recordings, Reykjavík University | hdl.handle.net/20.500.12537/104 | CC BY 4.0 |

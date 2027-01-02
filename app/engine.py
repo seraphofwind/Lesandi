@@ -1,6 +1,8 @@
 """Voice engine. Reads one JSON job per line on stdin, answers one JSON line on stdout.
 say:    {id, op:'say', voice:{engine,ref|name,text}, words:[...], out, steps, cfg} -> {id, ok, dur, times:[[start,end]|null], score}
-design: {id, op:'design', desc, text, out}                                        -> {id, ok, dur}"""
+        with parts:[[...],...] and outs:[...] it speaks several sentences in one breath and answers many:[{dur, times, score}], one for each
+design: {id, op:'design', desc, text, out}                                        -> {id, ok, dur}
+clone:  {id, op:'clone', voice:{engine,ref,lang}, text, out}  ref is a clip of a voice -> {id, ok, dur}"""
 import json, os, re, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 if os.environ.get('LESANDI_LIB'): sys.path.insert(0, os.environ['LESANDI_LIB'])      # PyTorch and friends, downloaded by packs.py
@@ -10,10 +12,10 @@ REPLY = os.fdopen(os.dup(1), 'w', encoding='utf8', buffering=1); sys.stdout = sy
 import warnings; warnings.filterwarnings('ignore')
 import numpy as np, soundfile as sf, torch
 import books
-from sound import polish, save
+from sound import pieces, polish, save
 torch.set_num_threads(4); GPU = torch.cuda.is_available()
 import torchaudio.functional as AF
-_ref = {}; _eng = {}
+_ref = {}; _eng = {}; even = lambda n: 64000 if n <= 256000 else 192000
 
 
 # ---------- word timing ----------
@@ -56,7 +58,7 @@ def align(wav, sr, words, lang='en'):
     model, vocab = aligner(); n = len(words); dur = len(wav) / sr
     x = AF.resample(torch.from_numpy(wav), sr, 16000); x = (x - x.mean()) / (x.std() + 1e-7)
     frames = len(x) // 320
-    if GPU: x = torch.nn.functional.pad(x, (0, -len(x) % 64000)).cuda()      # few fixed lengths, see fixed_shapes
+    if GPU: x = torch.nn.functional.pad(x, (0, -len(x) % even(len(x)))).cuda()      # few fixed lengths, see fixed_shapes
     lp = torch.log_softmax(model(x[None]).logits.float(), -1).cpu()[:, :frames]
     ids, owner = [], []
     for i, w in enumerate(words):
@@ -101,7 +103,8 @@ def say_vox(text, v, steps, cfg, seed):
         saved = v['ref'] + '.pt'                                   # encoding a narrator is slow, so keep the result
         if os.path.exists(saved) and os.path.getmtime(saved) >= os.path.getmtime(v['ref']): _ref[v['ref']] = torch.load(saved, map_location='cpu')
         else:
-            _ref[v['ref']] = tm.build_prompt_cache(prompt_text=v['text'], prompt_wav_path=v['ref'], reference_wav_path=v['ref']); torch.save(_ref[v['ref']], saved)
+            known = dict(prompt_text=v['text'], prompt_wav_path=v['ref']) if v['text'] else {}
+            _ref[v['ref']] = tm.build_prompt_cache(reference_wav_path=v.get('clip') or v['ref'], **known); torch.save(_ref[v['ref']], saved)
     torch.manual_seed(seed)
     wav, _, _ = tm.generate_with_prompt_cache(target_text=text, prompt_cache=_ref[v['ref']], inference_timesteps=steps, cfg_value=cfg, max_len=700)
     return wav.squeeze().float().cpu().numpy(), tm.sample_rate
@@ -124,15 +127,23 @@ def say_piper(text, v, *_):
     return AF.resample(torch.from_numpy(w), p.config.sample_rate, 24000).numpy(), 24000      # Opus files know only some rates
 
 
+SPEAK = dict(vox=say_vox, kokoro=say_kokoro, piper=say_piper)
 def say(j):
-    text = books.join(j['words']); best = None
-    fn = dict(vox=say_vox, kokoro=say_kokoro, piper=say_piper)[j['voice']['engine']]
-    for attempt in range(3 if fn is say_vox else 1):                # listen back; if words went missing, say it again
+    parts = j.get('parts') or [j['words']]; words = [w for p in parts for w in p]; text = books.join(words); best = None
+    fn = SPEAK[j['voice']['engine']]
+    for attempt in range(1 if fn in (say_kokoro, say_piper) else 3):  # listen back; if words went missing, say it again
         w, sr = fn(text, j['voice'], j.get('steps', 10), j.get('cfg', 2.0), (zlib.crc32(text.encode()) + attempt) % 2**31)
-        w = polish(w, sr); times, score, lost = align(w, sr, j['words'], j['voice'].get('lang', 'en'))
+        w = polish(w, sr); times, score, lost = align(w, sr, words, j['voice'].get('lang', 'en'))
         if best is None or (lost, -score) < best[0]: best = ((lost, -score), w, sr, times, score, lost)
         if lost < 2 and score > (.45 if j['voice'].get('lang', 'en') == 'en' else .25): break      # other languages are matched less exactly
     _, w, sr, times, score, lost = best
+    if j.get('parts'):
+        if None in times or lost > 2:                              # not clear enough to cut: one sentence at a time
+            many = [say(dict(voice=j['voice'], words=p, out=o, steps=j.get('steps', 10), cfg=j.get('cfg', 2.0))) for p, o in zip(parts, j['outs'])]
+        else:
+            many = []
+            for (s, t), o in zip(pieces(w, sr, times, [len(p) for p in parts]), j['outs']): save(o, s, sr); many.append(dict(dur=round(len(s) / sr, 3), times=t, score=round(score, 3)))
+        return dict(dur=sum(m['dur'] for m in many), many=many, score=round(score, 3), lost=lost, tries=attempt + 1)
     save(j['out'], w, sr)
     return dict(dur=round(len(w) / sr, 3), times=times, score=round(score, 3), lost=lost, tries=attempt + 1)
 
@@ -144,13 +155,41 @@ def design(j):
     return dict(dur=len(w) / m.tts_model.sample_rate)
 
 
-if __name__ == '__main__':
+@torch.inference_mode()
+def heard(path):
+    """What is said in a clip, in plain letters. English only, and roughly."""
+    model, vocab = aligner(); w, sr = sf.read(path, dtype='float32'); x = AF.resample(torch.from_numpy(w), sr, 16000); x = (x - x.mean()) / (x.std() + 1e-7)
+    ids = model(x[None].to('cuda' if GPU else 'cpu')).logits[0].argmax(-1).tolist(); back = {i: c for c, i in vocab.items()}
+    return ''.join(back[a] for a, b in zip(ids, [None] + ids) if a != b and len(back[a]) == 1).replace('|', ' ').strip().capitalize() + '.'
+
+
+def tone(w, sr):
+    """The color and the height of a voice, for comparing two recordings."""
+    x = AF.resample(torch.from_numpy(np.asarray(w, np.float32)), sr, 16000); p = torch.stft(x, 1024, 256, window=torch.hann_window(1024), return_complex=True).abs() ** 2
+    m = torch.log(AF.melscale_fbanks(513, 60., 7600., 40, 16000).T @ p + 1e-7); loud = p.sum(0); m = m[:, loud > loud.max() * 1e-3].mean(1)
+    return m - m.mean(), torch.log2(AF.detect_pitch_frequency(x[None], 16000).median())
+
+
+def clone(j):
+    """A narrator with the voice from a clip: it reads a known sentence a few times, and the take that is closest to the clip stays."""
+    v = dict(j['voice'], text=None); lang = v['lang']; words = books.cut(j['text'].split()); c, r = sf.read(v['ref'], dtype='float32'); color, high = tone(c, r); best = None
+    for n in range(4):
+        w, sr = SPEAK[v['engine']](j['text'], v, 16, 2.0, 11 + n); w = polish(w, sr); _, score, lost = align(w, sr, words, lang); a, b = tone(w, sr)
+        far = float((a - color).pow(2).mean().sqrt() + 2 * abs(b - high)); print('take', n, 'lost', lost, 'score', round(score, 2), 'far', round(far, 2))
+        if best is None or (lost, far) < best[0]: best = ((lost, far), w, sr)
+    sf.write(j['out'], best[1], best[2]); return dict(dur=len(best[1]) / best[2])
+
+
+def serve():
     print(json.dumps(dict(ready=True, gpu=torch.cuda.is_available())), file=REPLY)
     for line in sys.stdin:
         j = json.loads(line); t = time.time()
         try:
-            r = dict(ok=True, **(design if j['op'] == 'design' else say)(j))
+            r = dict(ok=True, **dict(design=design, clone=clone).get(j['op'], say)(j))
             if torch.cuda.is_available(): free, total = torch.cuda.mem_get_info(); r['vram'] = round((total - free) / 1e9, 2)
         except Exception as e:
             import traceback; traceback.print_exc(); r = dict(ok=False, error=f'{type(e).__name__}: {e}')
         print(json.dumps(dict(id=j['id'], took=round(time.time() - t, 2), **r)), file=REPLY)
+
+
+if __name__ == '__main__': serve()

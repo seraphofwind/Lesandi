@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Lesandi")]
 [assembly: AssemblyProduct("Lesandi")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 static class Program {
     [STAThread] static void Main() {
         string root = AppDomain.CurrentDomain.BaseDirectory, python = Path.Combine(root, @"python\pythonw.exe");

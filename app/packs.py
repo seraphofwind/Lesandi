@@ -1,8 +1,8 @@
 """Voices are not part of the program. This downloads them from their makers: Hugging Face, PyTorch, AMD and PyPI."""
-import hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request
+import ctypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(ROOT, 'engine'); TMP = os.path.join(ROOT, 'downloads'); MODELS = json.load(open(os.path.join(HERE, 'models.json')))
-NEED = {'quick': ('align', 'kokoro'), 'human': ('align', 'VoxCPM2'), 'is': ('align', 'is'), 'nb': ('align', 'nb'), 'fi': ('align', 'fi'), 'zh': ('align', 'kokoro', 'zh', 'jieba')}
+NEED = {'max': ('align', 'llama', 'drama'), 'studio': ('align', 'llama', 's2'), 'human': ('align', 'VoxCPM2'), 'quick': ('align', 'kokoro'), 'is': ('align', 'is'), 'nb': ('align', 'nb'), 'fi': ('align', 'fi'), 'zh': ('align', 'kokoro', 'zh', 'jieba')}
 SOURCE = os.path.isdir(os.path.join(ROOT, 'runtime'))                 # running from source: its own Python already has PyTorch
 TORCH = dict(cpu=['--index-url', 'https://download.pytorch.org/whl/cpu', 'torch==2.15.0', 'torchaudio==2.11.0'],
              nvidia=['--index-url', 'https://download.pytorch.org/whl/cu132', '--extra-index-url', 'https://download.pytorch.org/whl/cpu', 'torch==2.15.0+cu132', 'torchaudio==2.11.0+cpu'],
@@ -36,6 +36,17 @@ def gpu():
     return best
 
 
+def memory():
+    """The computer's own memory in GB."""
+    m = (ctypes.c_ulonglong * 8)(); ctypes.c_ulong.from_buffer(m).value = 64; ctypes.windll.kernel32.GlobalMemoryStatusEx(m); return round(m[1] / 2**30)
+
+
+def fits(g, ram):
+    """How well each group runs on this computer: good, slow or no. Groups that are not named here run on any computer."""
+    n = g['gb']                                                         # the big models are 20 and 6 GB. They use the card as far as it goes, and normal memory for the rest. Measured: studio makes 0.9 s of speech per second on an RX 7700 XT with 12 GB. The other limits are estimates from that
+    return dict(human='good' if g['kind'] else 'no', max='good' if n >= 31 else 'slow' if n >= 6 and n + ram >= 36 else 'no', studio='good' if n >= 15 else 'slow' if n >= 6 else 'no')
+
+
 def libs(): return [k for k in ('amd', 'nvidia', 'cpu') if os.path.exists(os.path.join(LIB, k, 'ready'))]
 def lib():
     """Folder with PyTorch for the voice engine, or None."""
@@ -63,7 +74,8 @@ def status():
     g = gpu(); size = lambda d: 0 if EDITION == 'full' and d == 'align' else sum(f[1] for f in MODELS[d]['files']) / 1e9
     gb = lambda kind, l: round(sum(map(left, NEED[kind])) / 1e9 + (0 if SOURCE or l in libs() or kind != 'human' and libs() else LIB_GB[l]), 3)
     kinds = {k: 'cpu' if k != 'human' else g['kind'] or 'amd' for k in NEED}
-    return dict(source=SOURCE, full={k: round(sum(size(d) for d in NEED[k]) + LIB_GB[l], 1) for k, l in kinds.items()}, have=[k for k in NEED if have(k)], own=OWN, gpu=g, size={k: gb(k, l) for k, l in kinds.items()}, free=round(shutil.disk_usage(ROOT).free / 1e9))
+    ram = memory() if g['gb'] else 0; fit = fits(g, ram)
+    return dict(source=SOURCE, ram=ram, fit=fit, full={k: round(sum(size(d) for d in NEED[k]) + LIB_GB[l], 1) for k, l in kinds.items()}, have=[k for k in NEED if have(k)], own=OWN, gpu=g, size={k: gb(k, l) for k, l in kinds.items()}, free=round(shutil.disk_usage(ROOT).free / 1e9))
 
 
 def check():
@@ -76,8 +88,9 @@ def fetch(d, tell):
     for path, size, sha, *src in m['files']:
         f = os.path.join(home, *path.split('/')); os.makedirs(os.path.dirname(f), exist_ok=True); part = f + '.part'
         if os.path.exists(f) and os.path.getsize(f) == size: continue
-        for attempt in range(6):
-            at = os.path.getsize(part) if os.path.exists(part) else 0
+        attempt = far = 0
+        while attempt < 6:                                             # a big file may break many times, as long as it gets further each time
+            at = os.path.getsize(part) if os.path.exists(part) else 0; attempt = 0 if at > far + 5e7 else attempt; far = max(far, at)
             if at > size: os.remove(part); at = 0
             tell(at)
             try:
@@ -93,10 +106,12 @@ def fetch(d, tell):
                 if h.hexdigest() == sha: os.replace(part, f); break
                 if at >= size: os.remove(part)                        # damaged: take it again
             except OSError as e: err = e
-            check(); tell(-at); time.sleep(1 + attempt * 2)
+            check(); tell(-at); time.sleep(1 + attempt * 2); attempt += 1
         else: raise RuntimeError('The download did not finish. Check your internet connection and try again.')
     if path.endswith('.tar.gz'):
         with tarfile.open(f) as z: z.extractall(home, filter='data')
+    if path.endswith('.zip'):
+        with zipfile.ZipFile(f) as z: z.extractall(home)
     open(os.path.join(home, 'ready'), 'w').close()
 
 
@@ -148,8 +163,8 @@ def get(kind, tell, sleep):
     g = gpu(); l = 'cpu' if kind != 'human' else g['kind']
     if not l: raise RuntimeError('This computer has no graphics card that can run the most human voices.')
     if kind != 'human' and libs(): l = libs()[0]                       # the bigger engine can do both
-    need = status()['size'][kind]; free = shutil.disk_usage(ROOT).free / 1e9
-    if free < need * 2.5 + 1: raise RuntimeError(f'Not enough space. This needs about {need * 2.5 + 1:.0f} GB free while installing, and the disk has {free:.0f} GB.')
+    need = status()['size'][kind]; free = shutil.disk_usage(ROOT).free / 1e9; room = need + 4 if kind in ('max', 'studio') else need * 2.5 + 1      # these files are not unpacked
+    if free < room: raise RuntimeError(f'Not enough space. This needs about {room:.0f} GB free while installing, and the disk has {free:.0f} GB.')
     got = 0; total = need * 1e9 or 1; text = 'Starting'
     def add(n, note=None):
         nonlocal got, text

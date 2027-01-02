@@ -17,6 +17,46 @@ def polish(w, sr):
     return w.astype(np.float32)
 
 
+def pieces(w, sr, times, sizes, pause=.25):
+    """Cut speech that was made in one go into its sentences, in the quiet between them: [(sound, word times)]. The player adds a pause after each one; when the narrator waited longer than that, the rest stays."""
+    n = sr // 100; e = np.sqrt(np.convolve(w ** 2, np.ones(n) / n, 'same')); low = max(e.max() * .02, 1e-4); out = []; a = i = 0
+    for k in sizes:
+        t = times[i:i + k]; i += k; b = z = len(w)
+        if i < len(times):
+            x = max(int((t[-1][1] - .06) * sr), a + n); y = min(max(int((times[i][0] + .06) * sr), x + n), len(w)); q = e[x:y] < low
+            if q.any():                                                 # the longest quiet stretch between the two sentences
+                edge = np.flatnonzero(np.diff(np.concatenate([[0], q, [0]]))).reshape(-1, 2); u, v = edge[np.argmax(edge[:, 1] - edge[:, 0])] + x
+                z = min(u + int(.1 * sr), v) + max(0, min(int((v - u) - (pause + .14) * sr), int(.7 * sr))); b = max(v - int(.04 * sr), u)
+            else: b = z = x + int(np.argmin(e[x:y]))
+        s = w[a:z].copy(); f = min(int(sr * .008), len(s) // 2); d = len(s) / sr
+        if f: s[:f] *= np.linspace(0, 1, f, dtype=s.dtype); s[-f:] *= np.linspace(1, 0, f, dtype=s.dtype)
+        out.append((s, [[round(min(max(p - a / sr, 0), d), 3) for p in x] for x in t])); a = b
+    return out
+
+
+def clearest(path, out, want=20):
+    """The best part of a recording for copying a voice, saved as its own file: much speech, little noise, cut in the quiet. Long recordings are looked at in thirty places. Returns (start, end) in seconds."""
+    with sf.SoundFile(path) as f:
+        sr = f.samplerate; total = f.frames / sr; n = sr // 20; best = None
+        if total < 3: raise ValueError('The clip is too short. It needs at least 5 seconds of speech.')
+        def read(a, d): f.seek(int(a * sr)); return f.read(int(d * sr), dtype='float32', always_2d=True).mean(1)
+        for at in np.arange(0, max(total - 60, 0) + 1, max(40, (total - 60) / 30)):
+            w = read(at, 60); w = w[:len(w) // n * n].reshape(-1, n)
+            if not len(w): continue
+            db = 20 * np.log10(np.sqrt((w ** 2).mean(1)) + 1e-5); peak = abs(w).max(1); size = min(want * 20, len(db))
+            for i in range(0, len(db) - size + 1, 20):
+                d = db[i:i + size]; top = np.percentile(d, 90); talk = (d > top - 25).mean()
+                s = min(top - np.percentile(d, 8), 50) - 60 * max(.6 - talk, 0) - 200 * (peak[i:i + size] > .995).mean() - 2 * max(-35 - top, 0)
+                if size == want * 20 or best is None:
+                    if best is None or s > best[0]: best = (s, at + i / 20, size / 20, top)
+        _, a, d, top = best
+        if top < -60: raise ValueError('There is no speech to hear in this clip.')
+        w = read(a, d); m = sr // 50; e = np.sqrt(np.convolve(w ** 2, np.ones(m) / m, 'same'))
+        if total > want:                                            # start and end between words, not in the middle of one
+            k = min(2 * sr, len(w) // 4); x, y = int(np.argmin(e[:k])), len(w) - k + int(np.argmin(e[-k:])); w = w[x:y]; a += x / sr
+    w = polish(w - w.mean(), sr); sf.write(out, w, sr); return round(a, 1), round(a + len(w) / sr, 1)
+
+
 def save(path, w, sr):
     tmp = path + '.part'
     with sf.SoundFile(tmp, 'w', sr, 1, format='OGG', subtype='OPUS') as f:

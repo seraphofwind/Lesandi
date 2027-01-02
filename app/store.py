@@ -4,7 +4,7 @@ import books
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DATA = os.path.join(ROOT, 'data')
 for d in ('audio', 'covers', 'pages', 'ocr', 'voices', 'texts', 'exports'): os.makedirs(os.path.join(DATA, d), exist_ok=True)
 db = sqlite3.connect(os.path.join(DATA, 'library.db'), check_same_thread=False, isolation_level=None); L = threading.RLock()
-db.executescript('''pragma journal_mode=wal;
+db.executescript('''pragma journal_mode=wal; pragma synchronous=normal;
 create table if not exists books(id text primary key, path text, meta text);
 create table if not exists sections(book text, n int, title text, words int, body blob, primary key(book,n));
 create table if not exists marks(id integer primary key, book text, kind text, at text, data text, made real);

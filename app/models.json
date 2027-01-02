@@ -1,4 +1,12 @@
 {
+"llama": {"url": "https://github.com/ggml-org/llama.cpp/releases/download/b13893/llama-b13893-bin-win-vulkan-x64.zip", "files": [
+  ["llama.zip", 31272679, "90d733d15737958f1b200f20464428cb27a81f02ca54c6caade8c75b407544c1"]]},
+"drama": {"repo": "LattifAI/Drama-3-GGUF", "rev": "d29e871a09fbf4eb5250a509dfcda69537877967", "files": [
+  ["voice.gguf", 2171976224, "db560d3c5ff124a19b188f8b4eea2775ef340f8322daa1247751cdb019bd54b5", "mmproj-drama3-q8_0.gguf"],
+  ["model.gguf", 17337111936, "1b17612adea1d2b70e3608c4d3f6da5b51490703b28e5541d337432d8ac361f7", "drama3-4bpw-k256.gguf"]]},
+"s2": {"repo": "ggml-org/s2-pro-GGUF", "rev": "9328989ae2daa49da5ae2da76d63c75a06f26c25", "files": [
+  ["voice.gguf", 2045798720, "ecb53fd8d0ca3df51b92983bbb5b69da2589a1e30dceb3da02dd5c04f16ab883", "mmproj-s2-pro-BF16.gguf"],
+  ["model.gguf", 4290962464, "b7dc9183a192b2a0314d938fa7ead37ed8527fd55800d213681a8fdd07be21d6", "s2-pro-Q8_0.gguf"]]},
 "tiny": {"repo": "KittenML/kitten-tts-2-nano", "rev": "0843ae614780b04e4260c91b601e374c4b81250d", "files": [
   ["kitten_tts_2_nano_en.onnx", 17364795, "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e"],
   ["voices_en.npz", 5224846, "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e"],

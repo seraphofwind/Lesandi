@@ -23,7 +23,7 @@ export const OPTIONS = {
   Voice:{icon:'voice',groups:{
     'Narrator':[{k:'voice',l:'Who reads to you',d:'warm_man',t:'voice'}],
     'Speed and sound':[R('speed','Speed',1,.5,4.5,.05,'x'),R('volume','Volume',1,0,1,.05),
-      S('steps','Voice quality',10,{6:'Quick',10:'Best',16:'Extra detail (slow)'},'For the most human voices. Quick is made faster, so it suits high speeds.'),
+      S('steps','Voice quality',10,{6:'Quick',10:'Normal',16:'Extra detail (slow)',20:'Storyteller (most natural)'},'For the most human voices. Quick is made faster, so it suits high speeds. Storyteller reads whole paragraphs at once, so it flows like a person, but it starts later.'),
       R('cfg','Steadiness',2,1.4,3,.1,'','Lower is freer and livelier. Higher sticks closer to the narrator.')],
     'Pauses':[R('pauseSentence','After a sentence',.25,0,2,.05,'s'),R('pauseParagraph','After a paragraph',.6,0,4,.1,'s'),R('pauseHeading','After a heading',.9,0,4,.1,'s'),T('pauseScale','Shorter pauses at high speed',true)],
     'Playing':[T('autoNext','Go on to the next chapter',true),R('rewind','Step back when you resume',0,0,5,1,' sentences'),S('repeat','Repeat',0,{0:'Off',1:'Each sentence twice',2:'Each sentence three times',99:'Keep repeating this sentence'}),

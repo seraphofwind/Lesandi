@@ -43,4 +43,52 @@ Man, deep and calm|Karl, djúp og róleg rödd|Mann, dyp og rolig|Mies, syvä ja
 Young man, clear and friendly|Ungur karl, skýr og vingjarnlegur|Ung mann, klar og vennlig|Nuori mies, selkeä ja ystävällinen|年轻男声，清晰友好
 Woman, warm and calm|Kona, hlý og róleg|Kvinne, varm og rolig|Nainen, lämmin ja rauhallinen|女声，温暖平静
 Young woman, bright and clear|Ung kona, björt og skýr|Ung kvinne, lys og klar|Nuori nainen, kirkas ja selkeä|年轻女声，明亮清晰
+Storyteller (most natural)|Sögumaður (eðlilegast)|Historieforteller (mest naturlig)|Tarinankertoja (luonnollisin)|讲故事（最自然）
+Studio Max|Hljóðver Max|Studio Max|Studio Max|录音室 Max
+Studio Max: men|Hljóðver Max: karlar|Studio Max: menn|Studio Max: miehet|录音室 Max：男声
+Studio Max: women|Hljóðver Max: konur|Studio Max: kvinner|Studio Max: naiset|录音室 Max：女声
+Studio Max: Norwegian|Hljóðver Max: norska|Studio Max: norsk|Studio Max: norja|录音室 Max：挪威语
+Studio Max: Finnish|Hljóðver Max: finnska|Studio Max: finsk|Studio Max: suomi|录音室 Max：芬兰语
+Studio Max: Chinese|Hljóðver Max: kínverska|Studio Max: kinesisk|Studio Max: kiina|录音室 Max：中文
+The biggest and most lifelike voices. They read whole paragraphs at once, like a storyteller.|Stærstu og eðlilegustu raddirnar. Þær lesa heilar málsgreinar í einu, eins og sögumaður.|De største og mest levende stemmene. De leser hele avsnitt om gangen, som en historieforteller.|Suurimmat ja aidoimmat äänet. Ne lukevat kokonaisia kappaleita kerralla kuin tarinankertoja.|最大、最逼真的语音。它们像讲故事的人一样，一次朗读整段。
+Big voices that read whole paragraphs at once, like a storyteller.|Stórar raddir sem lesa heilar málsgreinar í einu, eins og sögumaður.|Store stemmer som leser hele avsnitt om gangen, som en historieforteller.|Suuret äänet, jotka lukevat kokonaisia kappaleita kerralla kuin tarinankertoja.|大型语音，像讲故事的人一样，一次朗读整段。
+They need a graphics card with 32 GB of memory to keep up. With less, they also need 32 GB of normal memory.|Þær þurfa skjákort með 32 GB minni til að halda í við lesturinn. Með minna þurfa þær líka 32 GB af venjulegu minni.|De trenger et skjermkort med 32 GB minne for å holde følge. Med mindre trenger de også 32 GB vanlig minne.|Ne tarvitsevat näytönohjaimen, jossa on 32 Gt muistia, pysyäkseen mukana. Pienemmällä ne tarvitsevat myös 32 Gt tavallista muistia.|要跟上朗读速度，需要 32 GB 显存的显卡。显存较小时，还需要 32 GB 电脑内存。
+They need a graphics card with 16 GB of memory to keep up.|Þær þurfa skjákort með 16 GB minni til að halda í við lesturinn.|De trenger et skjermkort med 16 GB minne for å holde følge.|Ne tarvitsevat näytönohjaimen, jossa on 16 Gt muistia, pysyäkseen mukana.|要跟上朗读速度，需要 16 GB 显存的显卡。
+For your own use, not for business. Never use them to copy a real person without permission. Built with Fish Audio.|Til eigin nota, ekki í atvinnuskyni. Notaðu þær aldrei til að herma eftir raunverulegri manneskju án leyfis. Built with Fish Audio.|Til eget bruk, ikke for bedrifter. Bruk dem aldri til å etterligne en virkelig person uten tillatelse. Built with Fish Audio.|Omaan käyttöön, ei liiketoimintaan. Älä koskaan jäljittele niillä oikeaa ihmistä ilman lupaa. Built with Fish Audio.|仅供个人使用，不得用于商业。未经许可，切勿用来模仿真人。Built with Fish Audio.
+Studio|Hljóðver|Studio|Studio|录音室
+Studio: men|Hljóðver: karlar|Studio: menn|Studio: miehet|录音室：男声
+Studio: women|Hljóðver: konur|Studio: kvinner|Studio: naiset|录音室：女声
+Studio: Norwegian|Hljóðver: norska|Studio: norsk|Studio: norja|录音室：挪威语
+Studio: Finnish|Hljóðver: finnska|Studio: finsk|Studio: suomi|录音室：芬兰语
+Studio: Chinese|Hljóðver: kínverska|Studio: kinesisk|Studio: kiina|录音室：中文
+Your graphics card: {}, {} GB.|Skjákortið þitt: {}, {} GB.|Skjermkortet ditt: {}, {} GB.|Näytönohjaimesi: {}, {} Gt.|你的显卡：{}，{} GB。
+This computer has no graphics card of its own.|Þessi tölva hefur ekki sérstakt skjákort.|Denne datamaskinen har ikke eget skjermkort.|Tässä tietokoneessa ei ole erillistä näytönohjainta.|这台电脑没有独立显卡。
+Best voices for this computer: {}.|Bestu raddirnar fyrir þessa tölvu: {}.|Beste stemmer for denne datamaskinen: {}.|Parhaat äänet tälle tietokoneelle: {}.|最适合这台电脑的语音：{}。
+Best for this computer|Best fyrir þessa tölvu|Best for denne datamaskinen|Paras tälle tietokoneelle|最适合这台电脑
+Works well on this computer|Virkar vel í þessari tölvu|Fungerer bra på denne datamaskinen|Toimii hyvin tällä tietokoneella|在这台电脑上运行良好
+Slow on this computer|Hægvirkt í þessari tölvu|Tregt på denne datamaskinen|Hidas tällä tietokoneella|在这台电脑上较慢
+Too heavy for this computer|Of þungt fyrir þessa tölvu|For tungt for denne datamaskinen|Liian raskas tälle tietokoneelle|这台电脑带不动
+They can fall behind while you listen. Prepare the book first, or choose {}.|Þær geta dregist aftur úr á meðan þú hlustar. Undirbúðu bókina fyrst eða veldu {}.|De kan henge etter mens du lytter. Klargjør boken først, eller velg {}.|Ne voivat jäädä jälkeen kuunnellessasi. Valmistele kirja ensin tai valitse {}.|聆听时它们可能跟不上。请先预先生成整本书，或选择{}。
+Choose {} instead.|Veldu {} í staðinn.|Velg {} i stedet.|Valitse sen sijaan {}.|请改选{}。
+Download anyway, about {} GB|Sækja samt, um {} GB|Last ned likevel, ca. {} GB|Lataa silti, noin {} Gt|仍然下载，约 {} GB
+Hear the narrators|Hlusta á sögumennina|Hør fortellerne|Kuuntele kertojia|试听朗读者
+These samples are made with the Most human voices. The big voices copy the same narrators.|Þessi sýnishorn eru gerð með mannlegustu röddunum. Stóru raddirnar herma eftir sömu sögumönnum.|Disse prøvene er laget med de mest menneskelige stemmene. De store stemmene etterligner de samme fortellerne.|Nämä näytteet on tehty aidoimmilla äänillä. Suuret äänet jäljittelevät samoja kertojia.|这些试听由“最自然”的语音生成。大型语音模仿同样的朗读者。
+Terms|Skilmálar|Vilkår|Ehdot|条款
+Voice from a clip|Rödd úr upptöku|Stemme fra et opptak|Ääni äänitteestä|用录音制作语音
+Choose a recording of a voice, and you get a narrator that sounds like it.|Veldu upptöku af rödd og þú færð sögumann sem hljómar eins.|Velg et opptak av en stemme, så får du en forteller som høres lik ut.|Valitse äänite jostakin äänestä, niin saat kertojan, joka kuulostaa samalta.|选择一段人声录音，就能得到声音相似的朗读者。
+The clip|Upptakan|Opptaket|Äänite|录音
+Choose a clip|Velja upptöku|Velg et opptak|Valitse äänite|选择录音
+It can be any length. One person talking, without music or noise, works best. The clearest part is found for you.|Hún má vera hve löng sem er. Best er að ein manneskja tali, án tónlistar og hávaða. Skýrasti hlutinn er fundinn fyrir þig.|Det kan være så langt du vil. Best er én person som snakker, uten musikk eller støy. Den tydeligste delen blir funnet for deg.|Se voi olla minkä pituinen tahansa. Paras on yhden ihmisen puhe ilman musiikkia tai hälyä. Selkein kohta etsitään puolestasi.|长度不限。最好是一个人说话，没有音乐和噪音。会自动找出最清晰的部分。
+Hear the part that is used|Hlusta á hlutann sem er notaður|Hør delen som brukes|Kuuntele käytettävä kohta|试听所用的部分
+Language of the books it reads|Tungumál bókanna sem hún les|Språket i bøkene den leser|Kirjojen kieli, joita se lukee|所读书籍的语言
+This is my own voice, or the person gave me permission.|Þetta er mín eigin rödd, eða manneskjan gaf mér leyfi.|Dette er min egen stemme, eller personen har gitt meg lov.|Tämä on oma ääneni, tai sain luvan tältä ihmiseltä.|这是我自己的声音，或者本人已同意。
+Listening to the clip…|Hlusta á upptökuna…|Lytter til opptaket…|Kuunnellaan äänitettä…|正在听录音……
+The clearest part is used: {} to {}.|Skýrasti hlutinn er notaður: {} til {}.|Den tydeligste delen brukes: {} til {}.|Selkein kohta käytetään: {}–{}.|使用最清晰的部分：{} 到 {}。
+This file could not be opened. Try an MP3 or WAV file.|Ekki tókst að opna þessa skrá. Prófaðu MP3- eða WAV-skrá.|Denne filen kunne ikke åpnes. Prøv en MP3- eller WAV-fil.|Tiedostoa ei voitu avata. Kokeile MP3- tai WAV-tiedostoa.|无法打开此文件。请试试 MP3 或 WAV 文件。
+The clip is too short. It needs at least 5 seconds of speech.|Upptakan er of stutt. Það þarf að minnsta kosti 5 sekúndur af tali.|Opptaket er for kort. Det trengs minst 5 sekunder med tale.|Äänite on liian lyhyt. Siinä pitää olla vähintään 5 sekuntia puhetta.|录音太短。至少需要 5 秒的说话声。
+There is no speech to hear in this clip.|Ekkert tal heyrist í þessari upptöku.|Det høres ingen tale i dette opptaket.|Tässä äänitteessä ei kuulu puhetta.|这段录音里听不到说话声。
+From your clip|Úr upptökunni þinni|Fra opptaket ditt|Omasta äänitteestäsi|来自你的录音
+Remove this voice|Fjarlægja þessa rödd|Fjern denne stemmen|Poista tämä ääni|删除这个语音
+Remove this voice?|Fjarlægja þessa rödd?|Fjerne denne stemmen?|Poistetaanko tämä ääni?|删除这个语音？
+The voice and its recording are deleted for good.|Röddinni og upptöku hennar er eytt fyrir fullt og allt.|Stemmen og opptaket slettes for godt.|Ääni ja sen äänite poistetaan pysyvästi.|语音和录音将被永久删除。
 `;

@@ -43,7 +43,7 @@ def fixed_shapes(tm, bucket=48):
     """The AMD driver compiles each new audio length once (seconds each). Pad to a few lengths so that stays rare."""
     vae = tm.audio_vae; raw = vae.decode
     def decode(z, *a, **k):
-        n = z.shape[-1]; m = -(-n // bucket) * bucket
+        n = z.shape[-1]; b = bucket if n <= 8 * bucket else 4 * bucket; m = -(-n // b) * b      # whole paragraphs are long: even fewer lengths
         out = raw(torch.nn.functional.pad(z, (0, m - n)), *a, **k)
         return out[..., :out.shape[-1] // m * n]
     vae.decode = decode

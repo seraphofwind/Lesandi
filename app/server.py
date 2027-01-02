@@ -78,7 +78,7 @@ def tint(t):
 
 def api(method, parts, query, body):
     a = parts[0]; s = {**settings(), **(body.get('settings') or {})} if isinstance(body, dict) else settings()
-    if a == 'state': return dict(books=store.all_books(), settings=settings(), voices=speech.voices(), packs=packs.status(), presets=store.get('presets', {}), days=store.q('select day,seconds,words from days order by day desc limit 400'), fresh=not store.q('select 1 from books limit 1'))
+    if a == 'state': return dict(books=store.all_books(), settings=settings(), voices=speech.listed(), packs=packs.status(), presets=store.get('presets', {}), days=store.q('select day,seconds,words from days order by day desc limit 400'), fresh=not store.q('select 1 from books limit 1'))
     if a == 'status': return dict(E.status(), tasks=list(tasks.values()))
     if a == 'packs':                                                   # voices are downloaded from their makers
         if body.get('cancel'): packs.cancel(); return {}
@@ -152,7 +152,10 @@ def api(method, parts, query, body):
     if a == 'sleep': E.pause(); E.wanted = []; threading.Thread(target=E.sleep, daemon=True).start(); return {}
     if a == 'voice':
         if method == 'DELETE':
-            store.put('myvoices', [v for v in store.get('myvoices', []) if v['id'] != parts[1]]); return {}
+            i = re.sub(r'^(mx|st)_|\W', '', parts[1]); mine = store.get('myvoices', [])
+            if any(v['id'] == i for v in mine):
+                store.put('myvoices', [v for v in mine if v['id'] != i]); forget(i)
+            return {}
         if parts[1] == 'try':                                          # a short preview line in any voice
             v = speech.spec(body['voice']); words = books.cut((body.get('text') or speech.HELLO[v.get('lang', 'en')]).split())
             k = 'try' + hashlib.sha1(json.dumps([v, words, s.get('steps', 10), s.get('cfg', 2)]).encode()).hexdigest()[:17]; f = os.path.join(speech.AUDIO, k + '.ogg')
@@ -165,6 +168,13 @@ def api(method, parts, query, body):
             r = E.special(dict(key=i, op='design', desc=re.sub(r'[()]', ' ', body['desc']), text=speech.NARRATOR, seed=int(time.time()) % 10000, out=f))
             if not os.path.exists(f): return r
             store.put('myvoices', store.get('myvoices', []) + [dict(id=i, name=body.get('name') or 'My voice', about=body['desc'], engine='vox', group='Made by you', ref=f)]); return dict(id=i)
+        if parts[1] == 'clip':                                         # a narrator that sounds like a clip
+            p = next((p for p in ('human', 'studio', 'max') if packs.have(p)), None); lang = body.get('lang') if body.get('lang') in speech.NARRATORS else 'en'; c = os.path.join(store.DATA, 'voices', re.sub(r'\W', '', body['clip']) + '.wav')
+            if not p: return dict(error='This voice is not downloaded yet. Open Options, Voice, Get voices.')
+            i = re.sub('clip$', '', re.sub(r'\W', '', body['clip'])); f = os.path.join(store.DATA, 'voices', i + '.wav'); big = next((x for x in speech.BIG if x[4] == p), None)
+            r = E.special(dict(key=i, op='clone', voice=dict(engine='big' if big else 'vox', model=big and big[2], pack=p, ref=c, lang=lang), text=speech.NARRATORS[lang], out=f), 900)
+            if not os.path.exists(f): return r
+            store.put('myvoices', store.get('myvoices', []) + [dict(id=i, name=body.get('name') or 'My voice', about='From your clip', engine='vox', group='Made by you', ref=f, clip=c, **({} if lang == 'en' else dict(lang=lang)))]); return dict(id=(big[0] if big else '') + i)
     if a == 'cache':
         if method == 'DELETE': [os.remove(e.path) for e in os.scandir(speech.AUDIO)]
         return dict(bytes=sum(e.stat().st_size for e in os.scandir(speech.AUDIO)))
@@ -173,13 +183,34 @@ def api(method, parts, query, body):
     return None
 
 
+def forget(i=None):
+    """Deletes the recordings of voice i, or the clips that never became a voice."""
+    used = {v['id'] for v in store.get('myvoices', [])}; d = os.path.join(store.DATA, 'voices')
+    for n in os.listdir(d):
+        m = re.match(r'(my\d+)(clip)?\.', n); f = os.path.join(d, n)
+        if m and (m[1] == i or m[2] and m[1] not in used and time.time() - os.path.getmtime(f) > 3600): os.remove(f)
+
+
+def clip(rfile, n):
+    """A recording the user chose, of any length. Only its clearest part is kept."""
+    import sound, soundfile as sf
+    forget(); d = os.path.join(store.DATA, 'voices'); i = f'my{int(time.time())}clip'; whole = os.path.join(d, i + '.part')
+    try:
+        with open(whole, 'wb') as f:
+            while n > 0 and (b := rfile.read(min(n, 1 << 20))): f.write(b); n -= len(b)
+        a, z = sound.clearest(whole, os.path.join(d, i + '.wav')); return dict(clip=i, start=a, end=z)
+    except sf.LibsndfileError: return dict(unknown=True)               # the page opens the other formats itself
+    except ValueError as e: return dict(error=str(e))
+    finally: os.path.exists(whole) and os.remove(whole)
+
+
 class H(BaseHTTPRequestHandler):
-    protocol_version = 'HTTP/1.1'
+    protocol_version = 'HTTP/1.1'; disable_nagle_algorithm = True; wbufsize = -1      # an answer leaves in one piece, and at once
     def log_message(self, *a): pass
     def send(self, code, data, kind, extra=()):
         self.send_response(code); self.send_header('Content-Type', kind); self.send_header('Content-Length', len(data))
         for k, v in extra: self.send_header(k, v)
-        self.end_headers(); self.wfile.write(data)
+        self.end_headers(); self.wfile.write(data); self.wfile.flush()
 
     def handle_any(self):
         try:
@@ -187,8 +218,9 @@ class H(BaseHTTPRequestHandler):
             u = urlparse(self.path); parts = [unquote(x) for x in u.path.strip('/').split('/')]; query = parse_qs(u.query)
             if parts[0] == 'api':
                 if self.headers.get('X-Lesandi') != '1': return self.send(403, b'', 'text/plain')     # other websites cannot send this header
-                n = int(self.headers.get('Content-Length') or 0); body = json.loads(self.rfile.read(n)) if n else {}
-                r = api(self.command, parts[1:], query, body)
+                n = int(self.headers.get('Content-Length') or 0)
+                if parts[1:] == ['voice', 'file']: r = clip(self.rfile, n)
+                else: r = api(self.command, parts[1:], query, json.loads(self.rfile.read(n)) if n else {})
                 return self.send(200 if r is not None else 404, json.dumps(r).encode(), 'application/json', [('Cache-Control', 'no-store')])
             if parts[0] == 'page': return self.send(200, page_png(re.sub(r'\W', '', parts[1]), int(parts[2]), min(int(query['w'][0]), 2600)), 'image/png', [('Cache-Control', 'max-age=86400')])
             if parts[0] == 'audio': f = os.path.join(speech.AUDIO, os.path.basename(parts[1]))

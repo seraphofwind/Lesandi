@@ -1,5 +1,5 @@
 """Decides what the voice engine makes next: what you are hearing first, prepared chapters after that."""
-import hashlib, json, os, subprocess, sys, threading, time
+import hashlib, json, os, re, subprocess, sys, threading, time
 import books, store, packs
 ROOT = store.ROOT; AUDIO = os.path.join(store.DATA, 'audio')
 NARRATOR = "Every book is a conversation with someone who took the time to think. Settle in, take a breath, and let us begin."
@@ -99,37 +99,72 @@ VOICES = [B('warm_man', 'Arthur', 'Warm man, calm and deep', engine='vox', group
           B('zm_yunxi', 'Yunxi', 'Man', engine='kokoro', lang='zh', kname='zm_yunxi', group='Chinese'),
           B('zm_yunxia', 'Yunxia', 'Young boy', engine='kokoro', lang='zh', kname='zm_yunxia', group='Chinese'),
           B('zm_yunyang', 'Yunyang', 'Man', engine='kokoro', lang='zh', kname='zm_yunyang', group='Chinese')]
+BIG = (('mx_', 'Max', 'drama', 'Studio Max', 'max'), ('st_', 'Studio', 's2', 'Studio', 'studio'))      # the same narrators, spoken by the strongest models: see studio.py
+if packs.EDITION != 'phone':
+    VOICES += [dict(v, id=i + v['id'], name=f"{v['name']} {n}", engine='big', model=m, group=v['group'].replace('Most human', g)) for i, n, m, g, _ in BIG for v in VOICES if v['engine'] == 'vox']
 if packs.EDITION in ('small', 'phone'):
     VOICES += [B('tiny_' + k, n, d, engine='tiny', kname=k, group='Small and light') for k, n, d in zip(packs.SMALL, ('Vincent', 'Otis', 'Danny', 'Max', 'Eleanor', 'Martha', 'Serena', 'Iris', 'Hope', 'Edith'),
                ('Quiet man, like a museum guide', 'Deep, rumbling man', 'Cheerful man', 'Lively, energetic man', 'Serious woman, like a historian', 'Experienced woman, like a radio host', 'Gentle, calm woman', 'Quiet woman, like a museum guide', 'Soothing, kind woman', 'Soft older woman'))]
 HELLO = dict(en='Hello. I can read your books to you, one clear sentence at a time.', **{'is': 'Halló. Ég get lesið bækurnar þínar fyrir þig, eina skýra setningu í einu.'},
              nb='Hei. Jeg kan lese bøkene dine for deg, én tydelig setning om gangen.', fi='Hei. Voin lukea kirjasi sinulle, yhden selkeän virkkeen kerrallaan.', zh='你好。我可以为你朗读书籍，一句一句，清清楚楚。')
 for v in VOICES:
-    v['pack'] = dict(vox='human', tiny='tiny').get(v['engine']) or v.get('lang') or 'quick'      # which download it belongs to
-    v['mb'] = packs.weight(dict(vox='VoxCPM2', kokoro='kokoro', tiny='tiny').get(v['engine']) or v['lang'], v.get('model', ''))
+    v['pack'] = dict(vox='human', tiny='tiny').get(v['engine']) or dict(drama='max', s2='studio').get(v.get('model')) or v.get('lang') or 'quick'      # which download it belongs to
+    v['mb'] = packs.weight(dict(vox='VoxCPM2', kokoro='kokoro', tiny='tiny', big=v.get('model')).get(v['engine']) or v['lang'], v.get('model', ''))
 
 
-def voices(): return VOICES + [dict(v, pack='human') for v in store.get('myvoices', [])]
+def voices():
+    mine = [dict(v, pack='human') for v in store.get('myvoices', [])]
+    return VOICES + mine + [dict(v, id=i + v['id'], name=f"{v['name']} {n}", engine='big', model=m, pack=p) for i, n, m, _, p in BIG if mine and packs.have(p) for v in mine]
+def listed():
+    """The same for the list on the screen: the ones you made first, then voices on this computer, then those that would run well on it."""
+    P = packs.status(); return sorted(voices(), key=lambda v: (v['group'] != 'Made by you', v['pack'] not in P['have'] and v['id'] not in P['own'], P['fit'].get(v['pack'], 'good') != 'good'))
 def spec(vid):
     v = next((x for x in voices() if x['id'] == vid), VOICES[0])
     if v['engine'] == 'kokoro': return dict(engine='kokoro', id=v['id'], name=v['kname'], pack=v['pack'], lang=v.get('lang', 'en'))
     if v['engine'] == 'tiny': return dict(engine='tiny', id=v['id'], name=v['kname'], pack=v['pack'], lang='en')
     if v['engine'] == 'piper': return dict(engine='piper', id=v['id'], model=v['model'], sid=v['sid'], pack=v['pack'], lang=v['lang'])
-    return dict(engine='vox', ref=v.get('ref') or os.path.join(ROOT, 'app', 'voices', v['id'] + '.wav'), text=NARRATORS[v.get('lang', 'en')], lang=v.get('lang', 'en'))
+    return dict(engine=v['engine'], model=v.get('model'), pack=v['pack'], ref=v.get('ref') or os.path.join(ROOT, 'app', 'voices', re.sub('^(mx|st)_', '', v['id']) + '.wav'), text=NARRATORS[v.get('lang', 'en')], lang=v.get('lang', 'en'), **(dict(clip=v['clip']) if v.get('clip') else {}))
+
+
+STORY = 20                                                          # the Voice quality that reads whole paragraphs
+_breaths = (None, {})
+def breath(b, sec, S, c):
+    """The sentences that are spoken in one go with sentence c: (first, end). A paragraph, in even parts when it is long, together with its neighbours when it is short."""
+    global _breaths
+    have, at = _breaths
+    if have is not S:
+        C = S['chunks']; size = [sum(len(w[0]) + 1 for w in S['paras'][p]['w'][a:e]) for p, a, e in C]; out = []; i = 0
+        while i < len(C):
+            p = C[i][0]; j = next((k for k in range(i, len(C)) if C[k][0] != p), len(C)); total = sum(size[i:j]); goal = total / -(-total // 420); start = i; n = 0; mine = []
+            for k in range(i, j):
+                if n and n + size[k] / 2 > goal: mine.append((start, k)); start = k; n = 0
+                n += size[k]
+            mine.append((start, j)); q = C[i - 1][0]; plain = lambda p: S['paras'][p]['k'] != 'h'
+            if i and len(mine) == 1 and plain(p) and plain(q) and sum(size[out[-1][0]:i]) + total <= 300: out[-1] = (out[-1][0], j)
+            else: out += mine
+            i = j
+        at = {k: g for g in out for k in range(*g)}; _breaths = (S, at)
+    return at[c]
 
 
 def job(b, sec, c, s):
     """The engine job for one sentence, or None when the skip rules leave nothing to say."""
     S = store.section(b, sec)
     if not S or c >= len(S['chunks']): return None
-    p, a, e = S['chunks'][c]; para = S['paras'][p]
-    if s.get('skipHeadings') and para['k'] == 'h': return None
-    say = books.spoken([w[0] for w in para['w'][a:e]], s)
-    if not say: return None
+    def say(c):
+        p, a, e = S['chunks'][c]; para = S['paras'][p]
+        return [] if s.get('skipHeadings') and para['k'] == 'h' else [(a + i, w) for i, w in books.spoken([w[0] for w in para['w'][a:e]], s)]
+    me = say(c)
+    if not me: return None
     v = spec(s.get('voice')); steps = int(s.get('steps', 10)) if v['engine'] == 'vox' else 0; cfg = float(s.get('cfg', 2.0)) if v['engine'] == 'vox' else 0
-    words = [w for _, w in say]
-    key = hashlib.sha1(json.dumps([v.get('name') or s.get('voice'), steps, cfg, words]).encode()).hexdigest()[:20]
-    return dict(key=key, op='say', voice=v, words=words, idx=[a + i for i, _ in say], steps=steps, cfg=cfg)
+    words = [w for _, w in me]; name = v.get('name') or s.get('voice'); sign = lambda *what: hashlib.sha1(json.dumps([name, steps, cfg, *what]).encode()).hexdigest()[:20]
+    j = dict(key=sign(words), op='say', voice=v, words=words, idx=[i for i, _ in me], steps=steps, cfg=cfg)
+    if v['engine'] == 'big' or steps == STORY:
+        near = {k: [w for _, w in say(k)] for k in range(*breath(b, sec, S, c))}; near = {k: w for k, w in near.items() if w}; parts = list(near.values()); C = S['chunks']
+        for k, w in near.items():                                   # a line without an end mark, such as in a list, must not run into the next one
+            if k + 1 in near and C[k + 1][0] != C[k][0] and not re.search(r'[.,;:!?\u2026\u3001\u3002\uff0c\uff1b\uff1a\uff01\uff1f]\W*$', w[-1]): w[-1] += '\u3002' if v.get('lang') == 'zh' else '.'
+        keys = [sign(parts, n) for n in range(len(parts))]; j.update(key=keys[list(near).index(c)], parts=parts, keys=keys, outs=[os.path.join(AUDIO, k + '.ogg') for k in keys])
+    return j
 
 
 def ready(key):
@@ -137,7 +172,7 @@ def ready(key):
     except (OSError, ValueError): return None
 
 
-SCRIPT = dict(tiny='tiny.py')                                       # the program that speaks each kind of voice; engine.py does the rest
+SCRIPT = dict(tiny='tiny.py', big='studio.py')                                       # the program that speaks each kind of voice; engine.py does the rest
 class Engine:
     def __init__(self):
         self.p = self.script = None; self.cv = threading.Condition(); self.wanted = []; self.extra = []; self.failed = {}; self.queue = []; self.soon = False; self.pace = 4.
@@ -149,7 +184,7 @@ class Engine:
         if not packs.here(v.get('pack', 'human'), v.get('id')): raise RuntimeError('This voice is not downloaded yet. Open Options, Voice, Get voices.')
         script = SCRIPT.get(v.get('engine'), 'engine.py')
         if self.p and self.p.poll() is None and self.script == script: return
-        self.sleep(); self.state = 'waking'; self.script = script
+        self.sleep(); self.state = 'waking'; self.script = script; self.base = 99
         self.p = subprocess.Popen([sys.executable.replace('pythonw', 'python'), '-W', 'ignore', os.path.join(ROOT, 'app', script)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=open(os.path.join(store.DATA, 'engine.log'), 'w', encoding='utf8'), text=True, encoding='utf8', creationflags=0x08000000 if os.name == 'nt' else 0, env={**os.environ, 'LESANDI_LIB': packs.lib() or ''})
         if not self.p.stdout.readline(): raise RuntimeError('The voice engine did not start. Details are in data/engine.log')
@@ -211,9 +246,9 @@ class Engine:
             try:
                 r = self.run(j)
                 if j['op'] == 'say':
-                    self.pace = .95 * self.pace + .05 * min(r['took'], 15)
+                    many = r.get('many') or [r]; self.pace = .95 * self.pace + .05 * min(r['took'] / len(many), 15)
                     self.rate[j['voice']['engine']] = .8 * self.rate.get(j['voice']['engine'], r['dur'] / r['took']) + .2 * r['dur'] / r['took']
-                    f = os.path.join(AUDIO, j['key'] + '.json'); json.dump(dict(dur=r['dur'], times=r['times'], score=r['score']), open(f + '.part', 'w')); os.replace(f + '.part', f)
+                    for k, x in zip(j.get('keys') or [j['key']], many): f = os.path.join(AUDIO, k + '.json'); json.dump(dict(dur=x['dur'], times=x['times'], score=x['score']), open(f + '.part', 'w')); os.replace(f + '.part', f)
                 else: j['result'] = r
             except Exception as e: 
                 self.failed[j['key']] = str(e); print('engine:', e, flush=True)

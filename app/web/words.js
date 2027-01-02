@@ -92,7 +92,7 @@ and saves it. After that, listening needs almost nothing from your graphics card
 Voice|Rödd|Stemme|Ääni|语音
 Voice quality|Raddgæði|Stemmekvalitet|Äänenlaatu|语音质量
 Quick|Hraðar|Raske|Nopeat|快速
-Best|Best|Best|Paras|最佳
+Normal|Venjuleg|Normal|Tavallinen|标准
 Extra detail (slow)|Aukin nákvæmni (hægt)|Ekstra detaljer (sakte)|Erityisen tarkka (hidas)|更精细（较慢）
 Choose the voice now. Changing the voice, the quality or the Skip options later means making the book again. Speed, pauses, fonts and colors can change any time.|Veldu röddina núna. Ef þú breytir rödd, gæðum eða því sem er sleppt síðar þarf að búa bókina til aftur. Hraða, hléum, letri og litum má breyta hvenær sem er.|Velg stemmen nå. Endrer du stemme, kvalitet eller hva som hoppes over senere, må boken lages på nytt. Hastighet, pauser, skrift og farger kan endres når som helst.|Valitse ääni nyt. Jos vaihdat myöhemmin ääntä, laatua tai ohitusasetuksia, kirja on tehtävä uudelleen. Nopeutta, taukoja, fontteja ja värejä voi muuttaa milloin vain.|请现在选好语音。之后更改语音、质量或跳过选项，都需要重新生成。速度、停顿、字体和颜色可随时更改。
 Start preparing|Byrja undirbúning|Start klargjøring|Aloita valmistelu|开始生成
@@ -225,7 +225,6 @@ Most human|Mannlegastar|Mest menneskelige|Aidoimmat|最自然
 {} voice|{} rödd|{} stemme|{} ääni|{} 个语音
 English, and they sound like real people. They will use your {}.|Enskar og hljóma eins og alvöru fólk. Þær nota {} í tölvunni þinni.|Engelske, og de høres ut som ekte mennesker. De bruker {} i maskinen din.|Englanninkielisiä, ja ne kuulostavat oikeilta ihmisiltä. Ne käyttävät näytönohjainta {}.|英语，听起来像真人。将使用你的 {}。
 English, and they sound like real people. They need a strong graphics card: NVIDIA or AMD with 10 GB of memory or more.|Enskar og hljóma eins og alvöru fólk. Þær þurfa öflugt skjákort: NVIDIA eða AMD með 10 GB minni eða meira.|Engelske, og de høres ut som ekte mennesker. De trenger et kraftig skjermkort: NVIDIA eller AMD med 10 GB minne eller mer.|Englanninkielisiä, ja ne kuulostavat oikeilta ihmisiltä. Ne tarvitsevat tehokkaan näytönohjaimen: NVIDIA tai AMD, vähintään 10 Gt muistia.|英语，听起来像真人。需要较强的显卡：显存 10 GB 或以上的 NVIDIA 或 AMD。
-Yours is {}, {} GB.|Þitt er {}, {} GB.|Ditt er {}, {} GB.|Sinulla on {}, {} Gt.|你的显卡是 {}，{} GB。
 English, clear and light. They work on any computer.|Enskar, skýrar og léttar. Þær virka á hvaða tölvu sem er.|Engelske, klare og lette. De virker på alle datamaskiner.|Englanninkielisiä, selkeitä ja kevyitä. Ne toimivat millä tahansa tietokoneella.|英语，清晰轻快，任何电脑都能使用。
 For books in this language. They work on any computer.|Fyrir bækur á þessu tungumáli. Virka á hvaða tölvu sem er.|For bøker på dette språket. De virker på alle datamaskiner.|Tämänkielisille kirjoille. Toimivat millä tahansa tietokoneella.|用于该语言的图书，任何电脑都能使用。
 Icelandic|Íslenska|Islandsk|Islanti|冰岛语
@@ -304,7 +303,7 @@ Narrator|Upplesari|Oppleser|Lukija|朗读者
 Who reads to you|Hver les fyrir þig|Hvem som leser for deg|Kuka lukee sinulle|谁为你朗读
 Speed and sound|Hraði og hljóð|Hastighet og lyd|Nopeus ja ääni|速度与声音
 Volume|Hljóðstyrkur|Volum|Äänenvoimakkuus|音量
-For the most human voices. Quick is made faster, so it suits high speeds.|Fyrir mannlegustu raddirnar. Hraðasta stillingin hentar vel fyrir mikinn hraða.|For de mest menneskelige stemmene. Rask lages fortere og passer til høy hastighet.|Aidoimmille äänille. Nopea valmistuu nopeammin ja sopii suuriin nopeuksiin.|用于最自然的语音。“快速”生成更快，适合高倍速。
+For the most human voices. Quick is made faster, so it suits high speeds. Storyteller reads whole paragraphs at once, so it flows like a person, but it starts later.|Fyrir mannlegustu raddirnar. Hraðasta stillingin hentar vel fyrir mikinn hraða. Sögumaður les heilar málsgreinar í einu og hljómar því eðlilegar, en byrjar seinna.|For de mest menneskelige stemmene. Rask lages fortere og passer til høy hastighet. Historieforteller leser hele avsnitt om gangen, så det flyter som hos et menneske, men den starter senere.|Aidoimmille äänille. Nopea valmistuu nopeammin ja sopii suuriin nopeuksiin. Tarinankertoja lukee kokonaisia kappaleita kerralla, joten puhe soljuu kuin ihmisellä, mutta se alkaa myöhemmin.|用于最自然的语音。“快速”生成更快，适合高倍速。“讲故事”一次朗读整段，像真人一样流畅，但开始得较晚。
 Steadiness|Stöðugleiki|Stødighet|Tasaisuus|稳定度
 Lower is freer and livelier. Higher sticks closer to the narrator.|Lægra er frjálsara og líflegra. Hærra fylgir upplesaranum betur.|Lavere er friere og livligere. Høyere holder seg nærmere oppleseren.|Pienempi on vapaampi ja eloisampi. Suurempi pysyy lähempänä lukijaa.|越低越自由生动，越高越贴近朗读者。
 Pauses|Hlé|Pauser|Tauot|停顿

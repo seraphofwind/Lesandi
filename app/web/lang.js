@@ -2,12 +2,14 @@
 import WORDS from '/words.js';import MORE from '/voicewords.js';
 export const LANGS={is:'Íslenska',nb:'Norsk',fi:'Suomi',zh:'中文',en:'English'};
 const RAW='[translate=no],.scroll,.big,#sect,.rtop .t b,.cover,.card h3,.card p,.rowb span,.hero h1,.hero h1 + p,.item,.brand,textarea,.prepbox span,.voice b,.fontp button,[data-fontall],[data-preset],[data-k=tag],[data-k=series],dialog p:not(#pe) b,.toasts b',OWN='.toc [data-sec]',ATTR=['title','aria-label','placeholder','alt'];
-let words=null,forms=[],colon=': ';const made=new WeakMap();
+let words=null,forms=[],colon=': ';const made=new WeakMap(),known=new Map();      // known: what was looked up before
 const clean=s=>s.replace(/\s+/g,' ').trim();
 /* "Name: description" comes first when the description is in the list. "{}: {}" fits almost anything, so it counts only when it changes a part. */
 /* One phrase in the chosen language, or the same text when it is not in the list. */
 export function T(s){
-  if(!words||!s)return s;const k=clean(s);if(!k)return s;let t=words.get(k);const c=k.indexOf(': ');
+  if(!words||!s)return s;if(known.has(s))return known.get(s);if(known.size>3000)known.clear();const t=find(s);known.set(s,t);return t}
+function find(s){
+  const k=clean(s);if(!k)return s;let t=words.get(k);const c=k.indexOf(': ');
   if(t===undefined&&c>0&&words.has(k.slice(c+2)))t=T(k.slice(0,c))+colon+words.get(k.slice(c+2));
   if(t===undefined)for(const[re,to,,any]of forms){const m=k.match(re);if(!m)continue;const got=m.slice(1).map(T);if(any&&got.every((x,i)=>x===m[i+1]))break;t=to.reduce((a,b,i)=>a+got[i-1]+b);break}
   return t===undefined?s:s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]}

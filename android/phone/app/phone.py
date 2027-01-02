@@ -12,7 +12,7 @@ import packs
 # No phone can run the most human voices. The others come as smaller models that need no PyTorch: see more.py.
 packs.MODELS.update(json.load(open(os.path.join(APP, 'models_phone.json')))); packs.NEED = {'quick': ('kokoro',), 'is': ('is',), 'nb': ('nb',), 'fi': ('fi',), 'zh': ('kokoro', 'zh', 'jieba')}
 packs.gpu = lambda: dict(name='', gb=0, kind=None, gfx=None); packs.libs = lambda: ['cpu']; packs.LIB_GB = dict.fromkeys(packs.LIB_GB, 0)
-import store, speech, server
+import store, speech, server, shelf
 speech.VOICES[:] = [v for v in speech.VOICES if v['engine'] != 'vox']; speech.SCRIPT.update(kokoro='more.py', piper='more.py')
 BOOKS = os.path.join(store.DATA, 'books'); os.makedirs(BOOKS, exist_ok=True)
 
@@ -42,6 +42,15 @@ def install(*a):
     try: get_voices(*a)
     finally: stay('voices', False)
 packs.install = install
+book_task = server.task
+def task(name, do):
+    """Many books at once take some minutes."""
+    def go(part):
+        stay(name, True)
+        try: return do(part)
+        finally: stay(name, False)
+    return book_task(name, go if name == 'add' else do)
+server.task = task
 
 
 since = time.time()
@@ -76,4 +85,5 @@ if __name__ == '__main__':
     try: server.serve()
     except OSError: server.PORT = 0; s = server.serve(); server.PORT = s.server_address[1]      # another app has our usual number
     tell(ready=server.PORT); speech.tidy(float(server.settings().get('cacheGb', 1)))
+    time.sleep(20); shelf.tidy_covers()
     while True: time.sleep(3600)

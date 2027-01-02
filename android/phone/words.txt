@@ -1,5 +1,5 @@
 How much shows through the buttons and menus. Solid is easiest on a slow computer.|How much shows through the buttons and menus. Solid is easiest on a slow phone.|Hve mikið sést í gegnum hnappa og valmyndir. Ógegnsætt er léttast fyrir hægan síma.|Hvor mye som synes gjennom knapper og menyer. Ugjennomsiktig er lettest for en treg telefon.|Kuinka paljon painikkeiden ja valikoiden läpi näkyy. Umpinainen on kevyin hitaalle puhelimelle.|按钮和菜单的透明程度。较慢的手机适合选择不透明。
-leaves Lesandi, with its bookmarks and notes. The file on your computer stays where it is.|leaves Lesandi, with its bookmarks and notes. Your own file stays where it is.|fer úr Lesanda ásamt bókamerkjum og glósum. Þín eigin skrá verður áfram á sínum stað.|fjernes fra Lesandi med bokmerker og notater. Din egen fil blir liggende der den er.|poistuu Lesandista kirjanmerkkeineen ja muistiinpanoineen. Oma tiedostosi pysyy paikallaan.|将从 Lesandi 中移除，包括书签和笔记。你自己的文件会留在原处。
+leaves Lesandi, with its bookmarks and notes. The file on your computer stays where it is.|goes to the trash, with its bookmarks and notes. You can bring it back from there.|fer í ruslakistuna ásamt bókamerkjum og glósum. Þú getur endurheimt hana þaðan.|legges i papirkurven med bokmerker og notater. Du kan hente den tilbake derfra.|siirtyy roskakoriin kirjanmerkkeineen ja muistiinpanoineen. Voit palauttaa sen sieltä.|将移到回收站，包括书签和笔记。你可以从那里恢复。
 Preparing started. Keep Lesandi open. You can make its window small.|Preparing started. It goes on while you use other apps.|Undirbúningur er hafinn. Hann heldur áfram á meðan þú notar önnur forrit.|Klargjøringen har startet. Den fortsetter mens du bruker andre apper.|Valmistelu alkoi. Se jatkuu, vaikka käytät muita sovelluksia.|已开始准备。你使用其他应用时也会继续。
 and saves it. After that, listening needs almost nothing from your graphics card, at any speed.|and saves it. After that, listening uses very little battery, at any speed.|og vistar það. Eftir það notar hlustun mjög lítið rafmagn, á hvaða hraða sem er.|og lagrer den. Etter det bruker lyttingen svært lite batteri, uansett hastighet.|ja tallentaa sen. Sen jälkeen kuuntelu kuluttaa hyvin vähän akkua millä tahansa nopeudella.|并保存下来。之后无论以什么速度收听，都只消耗很少的电量。
 ready. Your graphics card is free again.|ready. You can listen to it now.
@@ -24,3 +24,164 @@ Start it from the three dots, or press A.|Start it from the three dots.|Byrjaðu
 Save all options under a name, and switch in one click|Save all options under a name, and switch in one touch|Vistaðu allar stillingar undir nafni og skiptu með einni snertingu|Lagre alle valg under et navn, og bytt med ett trykk|Tallenna kaikki asetukset nimellä ja vaihda yhdellä kosketuksella|将所有设置保存为一个名称，一触即可切换
 'Computer':[|'Battery and space':[
 |Battery and space|Rafmagn og pláss|Batteri og plass|Akku ja tila|电量与空间
+|Books|Bækur|Bøker|Kirjat|图书
+|Listening|Hlustun|Lytting|Kuuntelu|收听
+|Today|Í dag|I dag|Tänään|今天
+|Timer|Tímastillir|Timer|Ajastin|定时
+|Back|Til baka|Tilbake|Takaisin|返回
+|Back to the book|Aftur í bókina|Tilbake til boken|Takaisin kirjaan|返回图书
+|Text and colors|Texti og litir|Tekst og farger|Teksti ja värit|文字和颜色
+|All options|Allar stillingar|Alle innstillinger|Kaikki asetukset|全部设置
+|No books here yet.|Engar bækur hér ennþá.|Ingen bøker her ennå.|Täällä ei ole vielä kirjoja.|这里还没有图书。
+|When you start a book, you find it here.|Þegar þú byrjar á bók finnur þú hana hér.|Når du begynner på en bok, finner du den her.|Kun aloitat kirjan, löydät sen täältä.|开始读一本书后，就能在这里找到它。
+|No book with that name.|Engin bók með þessu nafni.|Ingen bok med det navnet.|Tällä nimellä ei löydy kirjaa.|没有这个名字的图书。
+|Lesandi reads it to you and lights up every sentence.|Lesandi les hana fyrir þig og lýsir upp hverja setningu.|Lesandi leser den for deg og lyser opp hver setning.|Lesandi lukee sen sinulle ja korostaa jokaisen virkkeen.|Lesandi 会读给你听，并点亮每一个句子。
+|Voices|Raddir|Stemmer|Äänet|声音
+|Menu|Valmynd|Meny|Valikko|菜单
+|Browse|Skoða|Bla|Selaa|浏览
+|More books|Fleiri bækur|Flere bøker|Lisää kirjoja|更多图书
+|To read|Ætla að lesa|Skal leses|Lukulista|想读
+|Read later|Lesa seinna|Les senere|Lue myöhemmin|稍后阅读
+|Take off To read|Taka af leslista|Fjern fra leselisten|Poista lukulistalta|从“想读”中移除
+|Ready to listen|Tilbúnar til hlustunar|Klare til lytting|Valmiina kuunneltavaksi|可立即收听
+|Your best rated|Þær bestu að þínu mati|Dine best vurderte|Parhaiksi arvioimasi|你评分最高的
+|Surprise me|Komdu mér á óvart|Overrask meg|Yllätä minut|随机选一本
+|Authors|Höfundar|Forfattere|Kirjailijat|作者
+|Unknown author|Óþekktur höfundur|Ukjent forfatter|Tuntematon kirjailija|未知作者
+|Collections|Söfn|Samlinger|Kokoelmat|书单
+|New collection|Nýtt safn|Ny samling|Uusi kokoelma|新建书单
+|Name of the collection|Nafn safnsins|Navn på samlingen|Kokoelman nimi|书单名称
+|Book series|Bókaflokkar|Bokserier|Kirjasarjat|丛书
+|Formats|Skráarsnið|Formater|Tiedostomuodot|格式
+|Formats and length|Skráarsnið og lengd|Format og lengde|Muoto ja pituus|格式与长度
+|Short and long books|Stuttar og langar bækur|Korte og lange bøker|Lyhyet ja pitkät kirjat|短篇与长篇
+|Under one hour|Undir einni klukkustund|Under én time|Alle tunti|不到 1 小时
+|1 to 5 hours|1 til 5 klukkustundir|1 til 5 timer|1–5 tuntia|1 到 5 小时
+|5 to 12 hours|5 til 12 klukkustundir|5 til 12 timer|5–12 tuntia|5 到 12 小时
+|Over 12 hours|Yfir 12 klukkustundir|Over 12 timer|Yli 12 tuntia|超过 12 小时
+|Word file|Word-skjal|Word-fil|Word-tiedosto|Word 文档
+|Web page|Vefsíða|Nettside|Verkkosivu|网页
+|1 book|1 bók|1 bok|1 kirja|1 本书
+|{} books|{} bækur|{} bøker|{} kirjaa|{} 本书
+|1 file|1 skrá|1 fil|1 tiedosto|1 个文件
+|{} files|{} skrár|{} filer|{} tiedostoa|{} 个文件
+|See all|Sjá allt|Se alle|Näytä kaikki|查看全部
+|Keep reading|Lesa áfram|Les videre|Jatka lukemista|继续阅读
+|Recently added|Nýlega bætt við|Nylig lagt til|Viimeksi lisätyt|最近添加
+|From your notes|Úr glósunum þínum|Fra notatene dine|Muistiinpanoistasi|来自你的笔记
+|Your notes|Glósurnar þínar|Notatene dine|Omat merkinnät|你的笔记
+|With a note|Með glósu|Med notat|Muistiinpanon kanssa|带笔记
+|All|Allt|Alle|Kaikki|全部
+|Save all as a file|Vista allt sem skrá|Lagre alt som en fil|Tallenna kaikki tiedostoksi|全部存为文件
+|Saved|Vistað|Lagret|Tallennettu|已保存
+|Go to this place|Fara á þennan stað|Gå til dette stedet|Siirry tähän kohtaan|前往此处
+|Share|Deila|Del|Jaa|分享
+|Hold a finger on words in a book, and choose a color. Everything you highlight stands here.|Haltu fingri á orðum í bók og veldu lit. Allt sem þú merkir birtist hér.|Hold en finger på ord i en bok, og velg en farge. Alt du markerer, finner du her.|Pidä sormea sanojen päällä kirjassa ja valitse väri. Kaikki korostamasi löytyy täältä.|在书中长按文字并选择颜色。你标记的内容都会显示在这里。
+|Open Bookmarks in a book to keep a place. You find it here again.|Opnaðu Bókamerki í bók til að geyma stað. Þú finnur hann aftur hér.|Åpne Bokmerker i en bok for å ta vare på et sted. Du finner det igjen her.|Avaa kirjassa Kirjanmerkit ja tallenna kohta. Löydät sen täältä uudelleen.|在书中打开“书签”保存位置。之后可在这里找到。
+|Your words|Orðin þín|Ordene dine|Sanasi|你的单词
+|Your word|Orðið þitt|Ordet ditt|Sanasi|你的单词
+|Look up an English word|Fletta upp ensku orði|Slå opp et engelsk ord|Hae englannin sana|查英文单词
+|Practice|Æfing|Øvelse|Harjoittelu|练习
+|Practice {} words|Æfa {} orð|Øv på {} ord|Harjoittele {} sanaa|练习 {} 个单词
+|Show the meaning|Sýna merkinguna|Vis betydningen|Näytä merkitys|显示释义
+|I knew it|Ég vissi það|Jeg kunne det|Tiesin sen|我认识
+|Not yet|Ekki enn|Ikke ennå|En vielä|还不认识
+|{} of {} known|{} af {} rétt|{} av {} riktige|{}/{} oikein|认识 {} 个，共 {} 个
+|You know them all.|Þú kannt þau öll.|Du kan alle.|Osaat ne kaikki.|你全都认识。
+|The others come back next time.|Hin koma aftur næst.|De andre kommer igjen neste gang.|Muut tulevat uudelleen ensi kerralla.|其余的下次再练。
+|Done|Lokið|Ferdig|Valmis|完成
+|What it means|Hvað það þýðir|Hva det betyr|Mitä se tarkoittaa|释义
+|This word is not in the dictionary.|Þetta orð er ekki í orðabókinni.|Dette ordet er ikke i ordboken.|Tätä sanaa ei ole sanakirjassa.|词典中没有这个词。
+|Keep this word|Geyma þetta orð|Ta vare på dette ordet|Tallenna tämä sana|收藏这个词
+|Forget this word|Gleyma þessu orði|Glem dette ordet|Unohda tämä sana|移除这个词
+|Where you met it|Þar sem þú sást það|Der du møtte det|Missä kohtasit sen|出处
+|Open the book there|Opna bókina þar|Åpne boken der|Avaa kirja siitä kohdasta|在书中打开
+|Hold a finger on a word in a book and choose the book with the A. You see what it means, and you can keep it here.|Haltu fingri á orði í bók og veldu bókina með A. Þú sérð hvað orðið þýðir og getur geymt það hér.|Hold en finger på et ord i en bok og velg boken med A. Du ser hva det betyr, og kan ta vare på det her.|Pidä sormea sanan päällä kirjassa ja valitse kirja, jossa on A. Näet sanan merkityksen ja voit tallentaa sen tänne.|在书中长按一个词，再点带 A 的书本图标。你会看到释义，并可把它收藏在这里。
+|noun|nafnorð|substantiv|substantiivi|名词
+|verb|sagnorð|verb|verbi|动词
+|adjective|lýsingarorð|adjektiv|adjektiivi|形容词
+|adverb|atviksorð|adverb|adverbi|副词
+|On this phone|Í símanum|På telefonen|Tässä puhelimessa|在此手机上
+|Found on this phone|Fannst í símanum|Funnet på telefonen|Löytyi puhelimesta|在手机上找到
+|Folders|Möppur|Mapper|Kansiot|文件夹
+|Main folder|Aðalmappa|Hovedmappe|Pääkansio|主文件夹
+|Folders with book files stand here.|Möppur með bókaskrám birtast hér.|Mapper med bokfiler vises her.|Kansiot, joissa on kirjatiedostoja, näkyvät täällä.|包含图书文件的文件夹会显示在这里。
+|Downloads|Niðurhal|Nedlastinger|Lataukset|下载
+|Find the books on this phone|Finna bækurnar í símanum|Finn bøkene på telefonen|Etsi puhelimessa olevat kirjat|查找手机上的图书
+|Find books on this phone|Finna bækur í símanum|Finn bøker på telefonen|Etsi kirjoja puhelimesta|在手机上查找图书
+|Lesandi can look for PDF, EPUB, Word and other book files by itself. Android asks for your permission once. Nothing leaves your phone.|Lesandi getur sjálfur leitað að PDF-, EPUB-, Word- og öðrum bókaskrám. Android biður einu sinni um leyfi. Ekkert fer úr símanum þínum.|Lesandi kan selv lete etter PDF, EPUB, Word og andre bokfiler. Android ber om tillatelse én gang. Ingenting forlater telefonen din.|Lesandi voi itse etsiä PDF-, EPUB-, Word- ja muita kirjatiedostoja. Android pyytää lupaa kerran. Mitään ei lähde puhelimestasi.|Lesandi 可以自动查找 PDF、EPUB、Word 等图书文件。Android 只会请求一次权限。任何内容都不会离开你的手机。
+|Allow|Leyfa|Tillat|Salli|允许
+|Searching|Leitar|Leter|Etsitään|正在查找
+|Search again|Leita aftur|Søk igjen|Etsi uudelleen|重新查找
+|Looking through your folders.|Leitar í möppunum þínum.|Leter gjennom mappene dine.|Käydään kansioita läpi.|正在查看你的文件夹。
+|All book files on this phone are in your library.|Allar bókaskrár í símanum eru í safninu þínu.|Alle bokfiler på telefonen er i biblioteket ditt.|Kaikki puhelimen kirjatiedostot ovat kirjastossasi.|手机上的所有图书文件都已在你的书库中。
+|All book files in this folder are in your library.|Allar bókaskrár í þessari möppu eru í safninu þínu.|Alle bokfiler i denne mappen er i biblioteket ditt.|Kaikki tämän kansion kirjatiedostot ovat kirjastossasi.|此文件夹中的所有图书文件都已在你的书库中。
+|Add all {}|Bæta við öllum {}|Legg til alle {}|Lisää kaikki {}|全部添加（{}）
+|Add them all?|Bæta þeim öllum við?|Legge til alle?|Lisätäänkö kaikki?|全部添加吗？
+|Add them|Bæta þeim við|Legg til|Lisää|添加
+|Lesandi reads {} books once to prepare their text. That can take some minutes. You can go on reading meanwhile.|Lesandi fer einu sinni yfir {} bækur til að undirbúa textann. Það getur tekið nokkrar mínútur. Þú getur lesið áfram á meðan.|Lesandi går gjennom {} bøker én gang for å klargjøre teksten. Det kan ta noen minutter. Du kan lese videre imens.|Lesandi käy {} kirjaa kerran läpi ja valmistelee tekstin. Siihen voi mennä muutama minuutti. Voit jatkaa lukemista sillä välin.|Lesandi 会读取 {} 本书一次以准备文字，可能需要几分钟。你可以继续阅读。
+|Add to the library|Bæta í safnið|Legg til i biblioteket|Lisää kirjastoon|加入书库
+|Hide this file|Fela þessa skrá|Skjul denne filen|Piilota tämä tiedosto|隐藏此文件
+|Opening the book|Opnar bókina|Åpner boken|Avataan kirjaa|正在打开图书
+|1 book found on this phone|1 bók fannst í símanum|1 bok funnet på telefonen|1 kirja löytyi puhelimesta|在手机上找到 1 本书
+|{} books found on this phone|{} bækur fundust í símanum|{} bøker funnet på telefonen|{} kirjaa löytyi puhelimesta|在手机上找到 {} 本书
+|1 new book found on this phone|1 ný bók fannst í símanum|1 ny bok funnet på telefonen|1 uusi kirja löytyi puhelimesta|在手机上找到 1 本新书
+|{} new books found on this phone|{} nýjar bækur fundust í símanum|{} nye bøker funnet på telefonen|{} uutta kirjaa löytyi puhelimesta|在手机上找到 {} 本新书
+|Free books|Ókeypis bækur|Gratis bøker|Ilmaiset kirjat|免费图书
+|Getting the book|Sækir bókina|Henter boken|Haetaan kirjaa|正在获取图书
+|Great books that belong to everyone. Touch one and it comes to your library. This needs internet, once for each book. They come from Project Gutenberg.|Frábærar bækur sem tilheyra öllum. Snertu eina og hún kemur í safnið þitt. Það þarf nettengingu einu sinni fyrir hverja bók. Þær koma frá Project Gutenberg.|Gode bøker som tilhører alle. Trykk på en, så kommer den til biblioteket ditt. Det krever internett én gang for hver bok. De kommer fra Project Gutenberg.|Hienoja kirjoja, jotka kuuluvat kaikille. Kosketa kirjaa, niin se tulee kirjastoosi. Jokainen kirja tarvitsee internetin kerran. Kirjat tulevat Project Gutenbergistä.|属于所有人的好书。点一下即可加入你的书库。每本书只需联网一次。图书来自 Project Gutenberg。
+|Great novels|Miklar skáldsögur|Store romaner|Suuria romaaneja|经典小说
+|Love and family|Ást og fjölskylda|Kjærlighet og familie|Rakkaus ja perhe|爱情与家庭
+|Adventure|Ævintýri|Eventyr og spenning|Seikkailu|冒险
+|For all ages|Fyrir alla aldurshópa|For alle aldre|Kaikenikäisille|老少皆宜
+|Mystery and horror|Ráðgátur og hrollvekjur|Mysterier og grøss|Jännitys ja kauhu|悬疑与恐怖
+|Science fiction|Vísindaskáldskapur|Science fiction|Tieteiskirjat|科幻
+|Ideas and wisdom|Hugmyndir og viska|Ideer og visdom|Ajatuksia ja viisautta|思想与智慧
+|Old tales|Gamlar sögur|Gamle fortellinger|Vanhat tarinat|古老故事
+|Trash|Ruslakista|Papirkurv|Roskakori|回收站
+|Empty the trash|Tæma ruslakistuna|Tøm papirkurven|Tyhjennä roskakori|清空回收站
+|Empty the trash?|Tæma ruslakistuna?|Tømme papirkurven?|Tyhjennetäänkö roskakori?|清空回收站吗？
+|These books and their notes are deleted for good. Files that Lesandi found in your own folders stay where they are.|Þessum bókum og glósum þeirra verður eytt fyrir fullt og allt. Skrár sem Lesandi fann í þínum eigin möppum verða áfram á sínum stað.|Disse bøkene og notatene deres slettes for godt. Filer som Lesandi fant i dine egne mapper, blir liggende der de er.|Nämä kirjat ja niiden muistiinpanot poistetaan lopullisesti. Tiedostot, jotka Lesandi löysi omista kansioistasi, pysyvät paikallaan.|这些图书及其笔记将被永久删除。Lesandi 在你自己的文件夹中找到的文件会留在原处。
+|Bring back|Endurheimta|Hent tilbake|Palauta|恢复
+|The book is back in your library.|Bókin er komin aftur í safnið þitt.|Boken er tilbake i biblioteket ditt.|Kirja on taas kirjastossasi.|图书已回到你的书库。
+|Books you remove wait here, with their notes, until you empty the trash.|Bækur sem þú fjarlægir bíða hér, ásamt glósum, þar til þú tæmir ruslakistuna.|Bøker du fjerner, venter her med notatene sine til du tømmer papirkurven.|Poistamasi kirjat odottavat täällä muistiinpanoineen, kunnes tyhjennät roskakorin.|你移除的图书会连同笔记保留在这里，直到你清空回收站。
+|The paintings|Málverkin|Maleriene|Maalaukset|名画
+|Each look of Lesandi has a painting of an old master. Touch one to wear it.|Hvert útlit Lesanda á sér málverk eftir gamlan meistara. Snertu eitt til að nota það.|Hvert utseende i Lesandi har et maleri av en gammel mester. Trykk på et for å bruke det.|Jokaisella Lesandin ulkoasulla on vanhan mestarin maalaus. Kosketa maalausta, niin se tulee käyttöön.|Lesandi 的每种外观都配有一幅大师名画。点一下即可使用。
+|The Harvesters|Kornskurðarfólkið|Kornhøsten|Elonkorjaajat|收割者
+|Hunters in the Snow|Veiðimenn í snjónum|Jegere i snøen|Metsästäjät lumessa|雪中猎人
+|The Tower of Babel|Babelsturninn|Babels tårn|Baabelin torni|巴别塔
+|The School of Athens|Skólinn í Aþenu|Skolen i Athen|Ateenan koulu|雅典学院
+|Annunciation|Boðun Maríu|Marias budskapsdag|Marian ilmestys|天使报喜
+|Saint Jerome in His Study|Heilagur Híerónýmus í vinnuherbergi sínu|Den hellige Hieronymus i arbeidsrommet|Pyhä Hieronymus työhuoneessaan|书房中的圣哲罗姆
+|The Battle of Alexander|Orrusta Alexanders|Alexanderslaget|Aleksanterin taistelu|亚历山大之战
+|The Calling of Saint Matthew|Köllun heilags Matteusar|Kallelsen av den hellige Matteus|Pyhän Matteuksen kutsuminen|圣马太蒙召
+|Landscape with Saint John the Baptist|Landslag með Jóhannesi skírara|Landskap med døperen Johannes|Maisema ja Johannes Kastaja|有施洗者约翰的风景
+|{} of {} min today|{} af {} mín. í dag|{} av {} min i dag|{}/{} min tänään|今天 {} / {} 分钟
+|1 day in a row|1 dagur í röð|1 dag på rad|1 päivä peräkkäin|连续 1 天
+|{} days in a row|{} dagar í röð|{} dager på rad|{} päivää peräkkäin|连续 {} 天
+|A little every day makes a habit.|Smávegis á hverjum degi verður að vana.|Litt hver dag blir en vane.|Vähän joka päivä kasvaa tavaksi.|每天一点点，就会成为习惯。
+|Your goal for each day|Markmið þitt fyrir hvern dag|Målet ditt for hver dag|Päivittäinen tavoitteesi|你的每日目标
+|No goal|Ekkert markmið|Ingen mål|Ei tavoitetta|无目标
+|days in a row at best|dagar í röð þegar best gekk|dager på rad på det beste|päivää peräkkäin parhaimmillaan|最长连续天数
+|days with a book|dagar með bók|dager med en bok|päivää kirjan parissa|有阅读的天数
+|The last four months|Síðustu fjórir mánuðir|De siste fire månedene|Viimeiset neljä kuukautta|最近四个月
+|Days on which you listened|Dagar sem þú hlustaðir|Dager du lyttet|Päivät, jolloin kuuntelit|你收听的日子
+|Milestones|Áfangar|Milepæler|Virstanpylväät|里程碑
+|First book finished|Fyrsta bókin kláruð|Første bok fullført|Ensimmäinen kirja luettu|读完第一本书
+|{} books finished|{} bækur kláraðar|{} bøker fullført|{} kirjaa luettu|读完 {} 本书
+|1 hour listened|1 klukkustundar hlustun|1 time lyttet|1 tunti kuunneltu|收听 1 小时
+|{} hours listened|{} klukkustunda hlustun|{} timer lyttet|{} tuntia kuunneltu|收听 {} 小时
+|First note|Fyrsta glósan|Første notat|Ensimmäinen muistiinpano|第一条笔记
+|{} notes|{} glósur|{} notater|{} muistiinpanoa|{} 条笔记
+|First word kept|Fyrsta orðið geymt|Første ord lagret|Ensimmäinen sana tallennettu|收藏第一个单词
+|{} words kept|{} orð geymd|{} ord lagret|{} sanaa tallennettu|收藏 {} 个单词
+|How about this one?|Hvað með þessa?|Hva med denne?|Miten olisi tämä?|这本怎么样？
+|{} of listening|{} af hlustun|{} med lytting|{} kuunneltavaa|收听时长 {}
+|Another one|Aðra bók|En annen|Jokin toinen|换一本
+|Books that belong together stand here. Write the name of the series in the details of a book.|Bækur sem eiga saman birtast hér. Skrifaðu nafn ritraðarinnar í upplýsingar um bók.|Bøker som hører sammen, står her. Skriv navnet på serien i detaljene for en bok.|Yhteen kuuluvat kirjat näkyvät täällä. Kirjoita sarjan nimi kirjan tietoihin.|同一系列的图书会显示在这里。请在图书详情中填写系列名称。
+|Make your own shelves, such as School, Summer or Before sleep.|Búðu til þínar eigin hillur, til dæmis Skóli, Sumar eða Fyrir svefninn.|Lag dine egne hyller, for eksempel Skole, Sommer eller Før du sover.|Tee omia hyllyjä, kuten Koulu, Kesä tai Ennen nukkumaanmenoa.|创建自己的书架，例如“学校”“夏天”或“睡前”。
+|Hold a finger on a book and choose Read later. Then it waits for you here.|Haltu fingri á bók og veldu Lesa seinna. Þá bíður hún þín hér.|Hold en finger på en bok og velg Les senere. Da venter den på deg her.|Pidä sormea kirjan päällä ja valitse Lue myöhemmin. Kirja odottaa sinua täällä.|长按一本书并选择“稍后阅读”。它会在这里等你。
+|Hold a finger on a book and choose Add to favorites.|Haltu fingri á bók og veldu Bæta við uppáhald.|Hold en finger på en bok og velg Legg til i favoritter.|Pidä sormea kirjan päällä ja valitse Lisää suosikkeihin.|长按一本书并选择“加入收藏”。
+|Books you finish stand here.|Bækur sem þú klárar birtast hér.|Bøker du fullfører, står her.|Loppuun lukemasi kirjat näkyvät täällä.|你读完的图书会显示在这里。
+|Hold a finger on a book and choose Prepare the whole book. Then it plays at once and saves battery.|Haltu fingri á bók og veldu Undirbúa alla bókina. Þá spilast hún strax og sparar rafmagn.|Hold en finger på en bok og velg Klargjør hele boken. Da spilles den med en gang og sparer batteri.|Pidä sormea kirjan päällä ja valitse Valmistele koko kirja. Silloin se soi heti ja säästää akkua.|长按一本书并选择“准备整本书”。之后可立即播放并节省电量。
+|Give a book four or five stars in its details, and you find it here.|Gefðu bók fjórar eða fimm stjörnur í upplýsingunum og þú finnur hana hér.|Gi en bok fire eller fem stjerner i detaljene, så finner du den her.|Anna kirjalle neljä tai viisi tähteä sen tiedoissa, niin löydät sen täältä.|在图书详情中评四星或五星，就能在这里找到它。
