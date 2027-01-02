@@ -4,7 +4,7 @@
 
 Lesandi is a text-to-speech reader for Windows and Android. It reads books and documents aloud and highlights the text as it is read. It runs on the device and works offline.
 
-**Download:** [Windows](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.exe) (208 MB) | [Android](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.apk) (193 MB) | [Release notes](https://github.com/seraphofwind/Lesandi/releases/latest)
+**Download:** [Windows](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.exe) (209 MB) | [Android](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.apk) (193 MB) | [Release notes](https://github.com/seraphofwind/Lesandi/releases/latest)
 
 ![Library](docs/library.webp)
 

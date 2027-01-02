@@ -4,7 +4,7 @@
 
 Lesandi er upplestrarforrit fyrir Windows og Android. Það les bækur og skjöl upphátt og litar textann um leið og hann er lesinn. Forritið keyrir á tækinu sjálfu og virkar án nets.
 
-**Niðurhal:** [Windows](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.exe) (208 MB) | [Android](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.apk) (193 MB) | [Um útgáfuna](https://github.com/seraphofwind/Lesandi/releases/latest)
+**Niðurhal:** [Windows](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.exe) (209 MB) | [Android](https://github.com/seraphofwind/Lesandi/releases/latest/download/Lesandi.apk) (193 MB) | [Um útgáfuna](https://github.com/seraphofwind/Lesandi/releases/latest)
 
 ![Bókasafn](docs/library.webp)
 
