@@ -1,105 +1,105 @@
 # Lesandi
 
-**Íslenska** | [English](README.en.md)
+**English** | [Íslenska](README.is.md)
 
-Hlustaðu á bókina um leið og þú lest hana. Lesandi opnar PDF-skjöl, EPUB-bækur og Obsidian-glósur, og í síma líka Word-skjöl og fleira. Forritið les textann upphátt með eðlilegri rödd og fylgir orðunum á síðunni. Allt keyrir á þinni eigin tölvu eða síma: enginn aðgangur, engin áskrift og bækurnar þínar fara aldrei neitt.
+Listen to a book while you read it. Lesandi opens your PDFs, EPUBs and Obsidian notes, and on a phone also Word files and more. It reads them aloud in a natural voice, and follows the words on the page. Everything runs on your own computer or phone: no account, no subscription, and your books never leave it.
 
-![Bókasafnið þitt](docs/library.webp)
+![Your library](docs/library.webp)
 
-Forritið er til á íslensku, norsku, finnsku, kínversku og ensku. Tungumálinu er breytt efst í **Stillingum**.
+The app speaks Icelandic, Norwegian, Finnish, Chinese and English. Change the language at the top of **Options**.
 
-## Að byrja
+## Get it
 
-Báðar skrárnar eru í [nýjustu útgáfunni](https://github.com/seraphofwind/Lesandi/releases/latest), ásamt SHA-256 gildum ef þú vilt staðfesta þær fyrst. Hvorri fylgir eitt létt raddlíkan, tíu enskar raddir sem virka á öllum tækjum, og þar má sækja allar raddirnar sem eru taldar upp hér fyrir neðan.
+Both files are in the [latest release](https://github.com/seraphofwind/Lesandi/releases/latest), with their SHA-256 values if you want to check them first. Each comes with one light voice model, ten English voices that run on any device, and can download all the voices listed for it below.
 
-**Í tölvu:** Windows 10 eða 11, 64 bita
+**On a computer:** Windows 10 or 11, 64-bit
 
-1. Sæktu **Lesandi.exe** (um 157 MB) og keyrðu skrána. Windows gæti sýnt viðvörunina „Windows protected your PC“ af því að uppsetningarskráin er ekki undirrituð. Veldu þá **More info** og síðan **Run anyway**.
-2. Opnaðu Lesandi, bættu við bók og veldu **Hlusta**.
+1. Download **Lesandi.exe** (about 157 MB) and run it. Windows may say "Windows protected your PC", because the installer is not signed. Choose **More info**, then **Run anyway**.
+2. Open Lesandi, add a book and press **Listen**.
 
-**Í síma eða spjaldtölvu:** Android 11 eða nýrra, 64 bita ARM, sem á við um nær alla síma síðustu ára
+**On a phone or tablet:** Android 11 or newer, 64-bit ARM, which is nearly every phone from the last years
 
-1. Sæktu **Lesandi.apk** (um 137 MB) í símann og opnaðu skrána. Android spyr einu sinni hvort vafrinn eða skráaforritið megi setja upp forrit. Leyfðu það og veldu síðan uppsetningu.
-2. Opnaðu Lesandi og ýttu á **Finna bækur í símanum**. Leyfðu það einu sinni og þá finnur Lesandi bókaskrárnar þínar sjálfur. Þú getur líka valið bækur, eða deilt bók til Lesanda úr öðru forriti.
+1. Download **Lesandi.apk** (about 137 MB) on the phone and open it. Android asks once whether your browser or file app may install apps. Allow it, then choose **Install**.
+2. Open Lesandi and press **Find books on this phone**. Allow it once, and Lesandi finds your book files by itself. You can also choose books, or share a book to Lesandi from another app.
 
-Ertu með eldri útgáfu í símanum? Settu nýju skrána upp yfir hana. Bækurnar þínar og staðurinn í þeim haldast.
+Already have an older version on the phone? Install the new file over it. Your books and your places stay.
 
-![Lesandi í síma](docs/phone.webp)
+![Lesandi on a phone](docs/phone.webp)
 
-## Raddirnar
+## Voices
 
-Raddirnar sem fylgja forritinu virka án nets. Þú getur bætt við fleiri röddum í forritinu. Þær koma beint frá þeim sem bjuggu þær til og þú sækir þær aðeins einu sinni.
+The voices that come with the app work without internet. You can add more inside the app. They come straight from the people who made them, and you download them once.
 
-| Raddir | Hljómur | Niðurhal í tölvu | Niðurhal í síma |
+| Voices | Sound | Download on a computer | Download on a phone |
 |---|---|---|---|
-| Enska: 10 léttar raddir | Einfaldar og léttar | fylgja forritinu | fylgja forritinu |
-| Íslenska, 8 raddir | Skýrar og léttar | 1,4 GB | 0,4 GB |
-| Norska, 11 raddir | Skýrar og léttar | 1,1 GB | 0,1 GB |
-| Finnska, 1 rödd | Skýr og létt | 1,0 GB | 0,1 GB |
-| Kínverska, 8 raddir | Skýrar og léttar | 1,3 GB | 0,1 GB |
-| Enska: Hraðar, 28 raddir | Skýrar og léttar | 1,3 GB | 0,1 GB |
-| Mannlegastar: 25 enskar, 4 norskar, 4 finnskar, 4 kínverskar | Líkjast alvöru upplesara | um 7 GB, með NVIDIA- eða AMD-skjákorti með 10 GB minni eða meira | ekki í síma |
-| Hljóðver (Studio), sömu 37 upplesarar | Les heilar efnisgreinar í einu, eins og sögumaður | um 7 GB, best með 16 GB skjáminni | ekki í síma |
-| Hljóðver Max (Studio Max), sömu 37 upplesarar | Stærsta líkanið | um 21 GB, best með 32 GB skjáminni | ekki í síma |
+| English: 10 light voices | Simple and light | comes with the app | comes with the app |
+| English: Quick, 28 voices | Clear and light | 1.3 GB | 0.1 GB |
+| Icelandic, 8 voices | Clear and light | 1.4 GB | 0.4 GB |
+| Norwegian, 11 voices | Clear and light | 1.1 GB | 0.1 GB |
+| Finnish, 1 voice | Clear and light | 1.0 GB | 0.1 GB |
+| Chinese, 8 voices | Clear and light | 1.3 GB | 0.1 GB |
+| Most human: 25 English, 4 Norwegian, 4 Finnish, 4 Chinese | Close to a real narrator | about 7 GB, with an NVIDIA or AMD graphics card that has 10 GB of memory or more | not on phones |
+| Studio, the same 37 narrators | Reads whole paragraphs at once, like a storyteller | about 7 GB, best with 16 GB of graphics memory | not on phones |
+| Studio Max, the same 37 narrators | The largest model | about 21 GB, best with 32 GB of graphics memory | not on phones |
 
-Í tölvu er um 1 GB af hverri tölu sjálf raddvélin. Hún er aðeins sótt einu sinni, svo næstu raddir eru miklu minni.
+On a computer, about 1 GB of each number is the voice engine. It is downloaded only once, so the next voices are much smaller.
 
-Stutt sýnishorn af hverri rödd fylgir forritinu. Ýttu á myndina af röddinni til að heyra hana áður en þú sækir nokkuð. Hljóðver Max spilar sýnishorn mannlegustu raddanna.
+Every voice has a short sample in the app. Press its picture to hear it before you download anything. Studio Max plays the samples of the Most human voices.
 
-**Sækja raddir** skoðar tölvuna þína og segir þér hvaða raddir virka vel í henni. Rödd sem er of hæg til að fylgja lestrinum getur samt undirbúið bók fyrst. Hljóðver nær um 0,85-földum venjulegum hraða á RX 7700 XT. Merkingar fyrir stærri kort eru áætlaðar og Hljóðver Max hefur ekki verið prófað enn. Báðum fylgja eigin skilmálar: Hljóðver er ekki til notkunar í atvinnuskyni. Sjá [THIRD-PARTY.md](THIRD-PARTY.md).
+**Get voices** looks at your computer and tells you which voices work well on it. A voice that is too slow to follow can still prepare a book first. Studio keeps up at about 0.85 times normal speed on an RX 7700 XT. The marks for larger cards are estimates, and Studio Max has not been tested yet. Both come with their own terms: Studio is not for business use. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
-**Rödd úr upptöku.** Ef mannlegustu raddirnar eða raddirnar úr Hljóðveri eru í tölvunni geturðu búið til upplesara úr upptöku af þinni eigin rödd, eða af rödd einhvers sem hefur gefið leyfi. Hann les enskar, norskar, finnskar og kínverskar bækur.
+**Voice from a clip.** With the Most human or Studio voices on your computer, you can make a narrator from a recording of your own voice, or of a person who said yes. It reads English, Norwegian, Finnish and Chinese books.
 
-Studd AMD-kort: RX 6700 til 6950, 7700 til 7900 og 9060 til 9070, ef þau hafa 10 GB minni eða meira. Mannlegustu raddirnar hafa aðeins verið prófaðar á RX 7700 XT. Ef þær virka ekki á þínu korti máttu endilega láta vita undir „Issues“.
+Supported AMD cards: RX 6700 to 6950, 7700 to 7900, and 9060 to 9070, as long as they have 10 GB or more. The most human voices have been tested on an RX 7700 XT only. If they do not work on your card, please open an issue.
 
-![Lestur](docs/reading.webp)
+![Reading](docs/reading.webp)
 
-## Hvað forritið gerir
+## What it does
 
-- **Fylgir röddinni.** Línan, setningin eða efnisgreinin sem verið er að lesa er lituð, í þeim lit sem þú velur. Smelltu á orð til að hlusta þaðan.
-- **PDF sem venjulegur texti.** PDF-skjal opnast sem samfelldur texti sem þú getur stækkað, litað og gefið meira bil. Upprunalegu síðurnar eru einum takka frá. Skannaðar bækur er líka hægt að lesa.
-- **Gert fyrir þægilegan lestur.** Letur á borð við OpenDyslexic, Lexend og Atkinson Hyperlegible, auk stillinga fyrir stærð, bil, breidd, þemu, lestrarstiku og dofnun. Stillingarnar eru um 90 talsins.
-- **Bara lestur.** Feldu allt nema textann eða láttu síðuna skruna sjálfa.
-- **Undirbúið fyrir fram.** Breyttu heilli bók í hljóð fyrst og hlustaðu svo án þess að nota skjákortið.
-- **Geymdu það sem þú finnur.** Bókamerki, yfirstrikanir, glósur, leit og yfirlit yfir hlustunartíma.
-- **Taktu það með þér.** Vistaðu PDF sem EPUB eða bók sem MP3.
-- **Hlustaðu með slökkt á skjánum.** Í síma heldur lesturinn áfram í vasanum, með hnöppum á lásskjánum og í heyrnartólunum. Þegar þú ferð úr bókinni heldur lítill spilari lestrinum áfram neðst á skjánum.
+- **Follows the voice.** The line, sentence or paragraph being read is highlighted, in any color. Click a word to hear the book from there.
+- **PDFs as real text.** A PDF opens as flowing text you can resize, recolor and space out. The original pages are one key away. Scanned books can be read too.
+- **Made for comfortable reading.** Fonts such as OpenDyslexic, Lexend and Atkinson Hyperlegible, plus size, spacing, width, themes, a reading ruler and fading. There are about 90 options.
+- **Just reading.** Hide everything but the text, or let Auto Scroll move the page.
+- **Prepare ahead.** Turn a whole book into audio first, then listen without using the graphics card.
+- **Keep what you find.** Bookmarks, highlights, notes, search, and your listening time.
+- **Take it with you.** Save a PDF as an EPUB, or a book as MP3.
+- **Listen with the screen off.** On a phone the reading goes on in your pocket, with buttons on the lock screen and on your headphones. When you leave the book, a small player keeps reading at the bottom of the screen.
 
-### Heilt bókasafn í símanum
+### A whole library on the phone
 
-Snertu merkið efst til vinstri. Í valmyndinni er allt:
+Touch the logo at the top left. The menu holds everything:
 
-- **Hillurnar þínar.** Bækur í lestri, á leslista, í uppáhaldi, ekki byrjaðar og kláraðar. Höfundar, bókaflokkar, skráarsnið, lengd, þær bestu að þínu mati og þín eigin söfn.
-- **Bækur sem finnast sjálfar.** Lesandi leitar í möppum símans að PDF-, EPUB-, Word-, FB2-, MOBI-, vefsíðu- og textaskrám í hvert sinn sem þú opnar forritið.
-- **Ókeypis bækur.** Um 90 frábærar bækur á ensku, íslensku, norsku, finnsku og kínversku, með einni snertingu, frá Project Gutenberg.
-- **Orðabók sem virkar án nets.** Haltu fingri á ensku orði til að sjá hvað það þýðir. Geymdu orðið og æfðu það seinna.
-- **Allar glósurnar á einum stað.** Hver yfirstrikun, glósa og bókamerki úr öllum bókum, tilbúið til að deila eða vista sem skrá.
-- **Hlustunin þín.** Markmið fyrir hvern dag, fjögurra mánaða dagatal og áfangar.
-- **Ruslakista.** Bók sem þú fjarlægir bíður þar með glósunum sínum þar til þú tæmir hana.
+- **Your shelves.** Reading now, to read, favorites, not started and finished. Authors, series, formats, length, your best rated, and your own collections.
+- **Books that find you.** Lesandi looks through the folders of the phone for PDF, EPUB, Word, FB2, MOBI, web pages and text files, each time you open it.
+- **Free books.** About 90 great books in English, Icelandic, Norwegian, Finnish and Chinese, one touch away, from Project Gutenberg.
+- **A dictionary that works without internet.** Hold a finger on an English word to see what it means. Keep the word, and practice it later.
+- **All your notes in one place.** Every highlight, note and bookmark from every book, ready to share or save as a file.
+- **Your listening.** A goal for each day, a calendar of four months, and milestones.
+- **A trash.** A book you remove waits there with its notes, until you empty it.
 
-## Þín gögn eru þín
+## Private
 
-Lesandi fer aðeins á netið þegar þú biður það um að sækja raddir: frá Hugging Face, PyPI, PyTorch, GitHub og AMD. Í síma sækir það líka ókeypis bók frá Project Gutenberg þegar þú snertir hana. Bókasafnið, staðsetning þín í bókunum og hljóðið geymast í möppunni þar sem þú settir forritið upp. Í síma geymist allt inni í forritinu og hverfur því með því ef þú eyðir forritinu. Lesandi leitar aðeins að bókaskrám ef þú leyfir það og ekkert um þær fer úr símanum.
+Lesandi goes online only when you ask it to download more voices: from Hugging Face, PyPI, PyTorch, GitHub and AMD. On a phone it also gets a free book from Project Gutenberg when you touch one. Your library, places and audio stay in the folder where you installed it. On a phone they stay inside the app, so removing the app removes them too. Lesandi looks for book files only if you allow it, and nothing about them leaves the phone.
 
-## Að smíða forritið
+## Build it yourself
 
-Með Python 3.12 og [Inno Setup 6](https://jrsoftware.org/isinfo.php) á Windows:
+With Python 3.12 and [Inno Setup 6](https://jrsoftware.org/isinfo.php) on Windows:
 
 ```
 python build/build.py small
 python build/build.py full
 ```
 
-Skipanirnar búa til `dist/Lesandi.exe` og `dist/Lesandi-Setup.exe` (1,1 GB) með sjö röddum á fimm tungumálum.
+This makes `dist/Lesandi.exe`, and `dist/Lesandi-Setup.exe` (1.1 GB), which already holds seven voices in five languages.
 
-Fyrir símann þarf Python 3.14, Java-þróunarpakka (JDK) og Android SDK:
+For the phone, with Python 3.14, a Java development kit and the Android SDK:
 
 ```
 python android/build.py aarch64
 ```
 
-Skipunin býr til `dist/Lesandi.apk`. Fyrsta smíðin býr til sinn eigin undirskriftarlykil.
+This makes `dist/Lesandi.apk`. The first build makes its own signing key.
 
-## Leyfi
+## Licence
 
-[AGPL-3.0](LICENSE). Lesandi byggir á verkum margra annarra: sjá [THIRD-PARTY.md](THIRD-PARTY.md).
+[AGPL-3.0](LICENSE). Lesandi uses a lot of work by other people: see [THIRD-PARTY.md](THIRD-PARTY.md).
